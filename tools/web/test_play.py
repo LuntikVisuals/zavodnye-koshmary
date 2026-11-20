@@ -6,9 +6,10 @@ import ww, json, sys, os, time, random
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HARN=open(os.path.join(ROOT,'tools/web/harness.js')).read()
 MAPS=['pizza','park','anime','winslow','aqua']
-PORT=7792
+PORT=int(os.environ.get('WW_PORT','7792'))
+SHARD=os.environ.get('WW_SHARD','0/1'); SH_I,SH_N=map(int,SHARD.split('/'))
 def new():
-    p=ww.launch(1280,720,1,port=PORT,log='logs/play_%d.log'%int(time.time()))
+    p=ww.launch(1280,720,1,port=PORT,log='logs/play_%d_%d.log'%(PORT,int(time.time())))
     w=ww.WW(PORT); w.wait(30); w.ev(HARN); return p,w
 def run(w,o,maxsteps=12000,chunk=1500,render=60):
     info=w.ev('__T.start(%s)'%json.dumps(o))
@@ -42,11 +43,12 @@ def suites(names,K,H):
         for i in range(4): yield 'modes',{'role':'s','opt':{'ev':True}}
 def main():
     names=sys.argv[1:] or ['skill','kplayer','surv','modes']
-    ww.xvfb(); os.system('pkill -f WindupWonderland.x86_64 >/dev/null 2>&1'); time.sleep(1)
+    ww.xvfb()
     p,w=new(); L=w.ev('__T.lists()'); K=[k for k in L['K']]; H=L['H']
     print('killers',len(K),K); print('survivors',len(H),H)
     res=[];bad=[];t0=time.time();per=0
-    for suite,o in suites(names,K,H):
+    for idx,(suite,o) in enumerate(suites(names,K,H)):
+        if idx%SH_N!=SH_I: continue
         if per>=40:
             w.quit(); p.wait(15); p,w=new(); per=0
         try: r=run(w,o)
@@ -64,6 +66,6 @@ def main():
         print(('OK ' if ok else 'BAD'),suite,json.dumps(o,ensure_ascii=False),'->',info.get('you'),info.get('map'),'over=%s t=%s gens=%s/%s surv=%s'%(e.get('over'),e.get('t'),e.get('gd'),e.get('gn'),e.get('surv')),flush=True)
         if not ok: bad.append(r); print('   ',json.dumps(r,ensure_ascii=False)[:1500],flush=True)
     w.quit(); p.wait(15)
-    json.dump(res,open(os.path.join(ROOT,'logs','play_%s.json'%'_'.join(names)),'w'),ensure_ascii=False,indent=0)
+    json.dump(res,open(os.path.join(ROOT,'logs','play_%s_%d.json'%('_'.join(names),SH_I)),'w'),ensure_ascii=False,indent=0)
     print('PLAY total=%d bad=%d time=%.0fs'%(len(res),len(bad),time.time()-t0))
 if __name__=='__main__': main()
