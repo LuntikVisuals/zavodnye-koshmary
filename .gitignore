@@ -1,0 +1,11 @@
+Library/
+Temp/
+Logs/
+logs/
+UserSettings/
+Builds/
+obj/
+*.csproj
+*.sln
+shots/*.mp4
+shots/raw/
