@@ -221,8 +221,6 @@ namespace WW
             c.globalAlpha = 1; c.textBaseline = "alphabetic";
         }
         // final dispatchers (v3.x+ wrappers fold in here as their art is transliterated)
-        public static void drawSurvTop(Cv c, Surv s, float t) => drawSurvTopBase(c, s, t);
-        public static void drawKillTop(Cv c, Killer k, float t) => drawKillTopBase(c, k, t);
         public static void drawCocoon(Cv c, Surv s, float t) { }
     }
 }

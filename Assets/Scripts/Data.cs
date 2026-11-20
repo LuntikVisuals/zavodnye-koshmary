@@ -5,8 +5,8 @@ using UnityEngine;
 
 namespace WW
 {
-    public class Abil { public string name, desc; public float cd; }
-    public class Ch
+    public partial class Abil { public string name, desc; public float cd; }
+    public partial class Ch
     {
         public string id, name, nick, sur, title, col, col2, hair, skin, eye, item, pas, desc, fx;
         public float price, spd = 1, sta = 1, rep = 1, stealth = 1, light = 1, vis = 1, detect = 1, hp;
@@ -14,9 +14,11 @@ namespace WW
         public Abil abil, pow;
         public bool isKiller;
         public Dictionary<string, object> raw;
+        public Ch @base; public string skinId; public float msStage;
+        public Ch Clone() => (Ch)MemberwiseClone();
     }
-    public class ItemDef { public string id, name, desc, col; public int uses; }
-    public class Tier { public string name; public float kSpd, kVis, kReact, kSearch, sRep, sSmart, time, ghost, coin, aim, mist; public int legacy; }
+    public partial class ItemDef { public string id, name, desc, col; public int uses; }
+    public partial class Tier { public string name; public float kSpd, kVis, kReact, kSearch, sRep, sSmart, time, ghost, coin, aim, mist; public int legacy; }
 
     public static class DB
     {

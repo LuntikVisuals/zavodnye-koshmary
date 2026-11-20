@@ -6,10 +6,10 @@ using static WW.JS;
 
 namespace WW
 {
-    public class Room { public string id, name, floor, wall; public int x, y, w, h; }
-    public class Door { public int x, y, i; public bool open, broken, vert; public float push, last, anim, hitT = -9, bangT; public Surv brace; }
-    public class Lamp { public float x, y, r, i, ph, cur, on; public int type; public string col; public float[] pts; }
-    public class GateDef { public List<int[]> tiles; public int side; public string name; }
+    public partial class Room { public string id, name, floor, wall; public int x, y, w, h; }
+    public partial class Door { public int x, y, i; public bool open, broken, vert; public float push, last, anim, hitT = -9, bangT; public Surv brace; }
+    public partial class Lamp { public float x, y, r, i, ph, cur, on; public int type; public string col; public float[] pts; }
+    public partial class GateDef { public List<int[]> tiles; public int side; public string name; }
 
     public static class M
     {

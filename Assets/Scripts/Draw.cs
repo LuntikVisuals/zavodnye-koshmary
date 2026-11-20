@@ -103,7 +103,7 @@ c.save();c.globalAlpha=0.6f+0.3f*Mathf.Sin(t*6);c.strokeCol=col;c.lineWidth=2.5f
         {
 c.fillCol="rgba(0,0,0,.6)";c.beginPath();c.arc(x,y,9,0,TAU);c.fill();c.strokeCol=col;c.lineWidth=3;c.beginPath();c.arc(x,y,7,-PI/2,-PI/2+TAU*clamp(f,0,1));c.stroke();
         }
-        public static void drawCarried(Cv c, Killer k, float t)
+        public static void drawCarried(Cv c, Ent k, float t)
         {
 var s=k.carry;c.save();c.translate(k.x,k.y);c.rotate(k.face);c.fillCol=s.ch.col;c.beginPath();c.ellipse(-2,0,6,14,0,0,TAU);c.fill();c.fillCol=s.ch.skin;c.beginPath();c.arc(-2,-13,5,0,TAU);c.fill();c.restore();
         }
