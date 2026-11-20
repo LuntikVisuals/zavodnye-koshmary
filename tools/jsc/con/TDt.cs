@@ -1,6 +1,6 @@
 using WWJS; using WWGen; using System; using System.IO;
 public static class Prog {
-  const string W = "/workspace/ww-unity/Assets/StreamingAssets/ww";
+  const string W = "/workspace/ww-native/Assets/StreamingAssets/ww";
   static V CallG(string name, params V[] a) => R.CallA(Realm.Global.Get(PK.Of(name)), V.Undef, a);
   public static int Main(string[] argv) {
     Realm.Init();

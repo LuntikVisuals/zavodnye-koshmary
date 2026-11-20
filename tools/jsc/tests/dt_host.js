@@ -24,7 +24,7 @@ globalThis.__dt_hash=()=>{const h=(hash>>>0).toString(16);hash=0x811c9dc5|0;retu
 const store={};
 globalThis.__WWHost={
  log:(l,m)=>{__dt_log(['I','W','E'][l]+': '+m)}, now:()=>vt,
- exec:(buf,strs)=>{nexec++;if(globalThis.__dt_verbose){let h2=0x811c9dc5|0;const u2=new Uint8Array(buf);for(let i=0;i<u2.length;i++)h2=Math.imul(h2^u2[i],16777619);__dt_log('X '+nexec+' '+u2.length+' '+(h2>>>0).toString(16)+' '+String(strs).slice(0,3000))}const u=new Uint8Array(buf);for(let i=0;i<u.length;i++)hash=Math.imul(hash^u[i],16777619);hs(String(strs))},
+ exec:(buf,strs)=>{nexec++;if(globalThis.__dt_nohash)return;if(globalThis.__dt_verbose){let h2=0x811c9dc5|0;const u2=new Uint8Array(buf);for(let i=0;i<u2.length;i++)h2=Math.imul(h2^u2[i],16777619);__dt_log('X '+nexec+' '+u2.length+' '+(h2>>>0).toString(16)+' '+String(strs).slice(0,3000))}const u=new Uint8Array(buf);for(let i=0;i<u.length;i++)hash=Math.imul(hash^u[i],16777619);hs(String(strs))},
  measure:(font,text)=>{const m=/(\d*\.?\d+)px/.exec(font);const sz=m?+m[1]:10;let w=0;for(let i=0;i<text.length;i++){const c=text.charCodeAt(i);w+=c<128?(c===32?0.28:0.55):(c>=0xd800&&c<0xdc00?1.2:c>=0xdc00&&c<0xe000?0:0.62)}w*=sz;return [w,0.75*sz,0.2*sz,0,w,0.93*sz,0.24*sz,0].join(',')},
  getImageData:(id,x,y,w,h)=>new ArrayBuffer(w*h*4),putImageData:()=>{},toDataURL:()=>'data:image/png;base64,',
  showKeyboard:()=>{},hideKeyboard:()=>{},touchSupported:()=>true,vibrate:()=>{},clipboardSet:()=>{},clipboardGet:()=>'',
