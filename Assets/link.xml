@@ -1,0 +1,13 @@
+<linker>
+  <assembly fullname="mscorlib">
+    <type fullname="System.Type" preserve="all"/>
+    <type fullname="System.RuntimeType" preserve="all"/>
+    <type fullname="System.Reflection.*" preserve="all"/>
+    <type fullname="System.Array" preserve="all"/>
+    <type fullname="System.String" preserve="all"/>
+    <type fullname="System.Delegate" preserve="all"/>
+    <type fullname="System.MulticastDelegate" preserve="all"/>
+  </assembly>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+  <assembly fullname="SkiaSharp" preserve="all"/>
+</linker>

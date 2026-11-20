@@ -75,3 +75,5 @@ p('done');
 setTimeout(function(){},0);
 function finish(){ return out.concat(pr).join('\n'); }
 p(new Date(2020,0,2)-new Date(2020,0,1), typeof (new Date()+1), +new Date(5));
+p(/^[\p{L}\p{N} _\-.]+$/u.test("Вася_1 x.y"), /^[\p{L}\p{N} _\-.]+$/u.test("a★"), /^[\p{L}\p{N} _\-.]+$/u.test("日本ā٣"));
+p("ab😀c".match(/./gu).length, "ab😀c".match(/./g).length);

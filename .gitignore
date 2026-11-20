@@ -10,3 +10,6 @@ obj/
 shots/*.mp4
 shots/native/
 shots/raw/
+tools/jsc/node_modules/
+ArtBaked/
+build/

@@ -1,0 +1,23 @@
+{
+"menu": "",
+"lobby": "openLobby()",
+"coll_s": "openColl('h')",
+"coll_k": "openColl('k')",
+"stats": "openStats()",
+"settings": "openSettings()",
+"profile": "openProfile()",
+"shop": "openShop()",
+"pass": "openPass()",
+"ach": "openAch()",
+"hallo": "openHallo()",
+"story": "openStory()",
+"terr": "openTerr()",
+"about": "show('about')",
+"lan": "lanOpen()",
+"friends": "frOpen()",
+"chlog": "openChlog()",
+"confirm": "confirmBox('Тест?',()=>{})",
+"game_s": "window.__forceKiller='chorist';window.__forceMap='pizza';ZK.startNight('s');ZK.beginGame()",
+"game_k": "window.__forceKiller='freddy';window.__forceMap='park';ZK.startNight('k');ZK.beginGame()",
+"pause": "window.__forceMap='anime';ZK.startNight('s');ZK.beginGame();pauseGame()"
+}

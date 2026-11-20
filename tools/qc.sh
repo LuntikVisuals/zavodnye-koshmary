@@ -1,9 +1,6 @@
 #!/bin/bash
-# quick C# compile check with Unity's own references (no editor launch)
-cd /workspace/ww-native
-RSP=$(ls Library/Bee/artifacts/*/Assembly-CSharp.rsp | head -1)
-grep -v '^"Assets/\|^-out:\|^-refout:\|^-analyzer' $RSP > /tmp/qc.rsp
-find Assets -name "*.cs" -not -path "*/Editor/*" | sed 's/.*/"&"/' >> /tmp/qc.rsp
-echo '-out:/tmp/qc.dll' >> /tmp/qc.rsp
-U=/home/box/unity/editors/6000.3.28f1/Editor/Data
-$U/NetCoreRuntime/dotnet $U/DotNetSdkRoslyn/csc.dll @/tmp/qc.rsp 2>&1 | grep -E "error" | sed 's#/workspace/ww-native/Assets/Scripts/##' | sort -u
+# quick compile check of everything Unity compiles for the player (runtime + generated program + host), outside Unity
+cd "$(dirname "$0")/.."; U=/home/box/unity/editors/6000.3.28f1/Editor/Data
+REFS="-r:$U/NetStandard/ref/2.1.0/netstandard.dll $(ls $U/Managed/UnityEngine/*.dll | grep -v 'UnityEngine/UnityEditor' | sed 's/^/-r:/' | tr '\n' ' ') -r:Assets/Plugins/SkiaSharp/SkiaSharp.dll -r:Assets/Plugins/Audio/NLayer.dll -r:Assets/Plugins/Audio/NVorbis.dll"
+$U/NetCoreRuntime/dotnet $U/DotNetSdkRoslyn/csc.dll -nologo -nostdlib -noconfig -langversion:9 -nowarn:CS0162,CS0168,CS0219,CS0164,CS8321,CS0649,CS0414,CS0169,CS0618,CS0108 -unsafe -target:library -out:/tmp/qc.dll $REFS $(find Assets/Scripts -name '*.cs') 2>&1 | grep -E "error" | head -${MAXERR:-40}
+echo "qc done"

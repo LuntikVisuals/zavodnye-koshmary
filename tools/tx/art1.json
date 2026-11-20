@@ -1,2 +1,0 @@
-{"files":["c_map.js","d_draw.js","d2_art.js"],"fns":["jackO","drawAnimFace","drawHunterFace","chevron","drawJasonFace","drawPumpkinAnim","skinPortraitFX","gearShape","skinTopFX","drawPumpkinHeadTop","drawJasonTop"],"out":"Assets/Scripts/Gen/ArtD.g.cs",
-"rep":[["T(NEWK[id])","NEWK.Contains(id)"]]}

@@ -22,7 +22,7 @@ namespace WWJS
                 {
                     var opt = RegexOptions.CultureInvariant; if (ignoreCase) opt |= RegexOptions.IgnoreCase; if (multiline) opt |= RegexOptions.Multiline;
                     string net;
-                    try { net = Translate(src, dotAll, multiline); } catch (Exception e) { throw R.SyntaxErr("Invalid regular expression: /" + src + "/: " + e.Message); }
+                    try { net = Translate(src, dotAll, multiline, flags.IndexOf('u') >= 0); } catch (Exception e) { throw R.SyntaxErr("Invalid regular expression: /" + src + "/: " + e.Message); }
                     try { pair = new[] { new Regex(net, opt), new Regex("\\G(?:" + net + ")", opt) }; }
                     catch (ArgumentException e) { throw R.SyntaxErr("Invalid regular expression: /" + src + "/: " + e.Message); }
                     cache[key] = pair;
@@ -33,7 +33,7 @@ namespace WWJS
         }
         public static JsRegExp Make(string src, string flags) => new JsRegExp(src, flags);
         public int LastIndex { get => (int)R.ToInteger(Get(K.lastIndex)); set => Set(K.lastIndex, value); }
-        static string Translate(string s, bool dotAll, bool multiline)
+        static string Translate(string s, bool dotAll, bool multiline, bool uni = false)
         {
             var sb = new StringBuilder(); bool inCls = false; int n = s.Length;
             for (int i = 0; i < n; i++)
@@ -68,6 +68,7 @@ namespace WWJS
                     if (i + 1 < n && s[i + 1] == ']') { sb.Append("\\]"); i++; }
                     continue;
                 }
+                if (c == '.' && uni) { sb.Append(dotAll ? "(?:[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]|[\\s\\S])" : "(?:[\\uD800-\\uDBFF][\\uDC00-\\uDFFF]|[^\\n\\r\\u2028\\u2029])"); continue; }
                 if (c == '.' && !dotAll) { sb.Append("[^\\n\\r\\u2028\\u2029]"); continue; }
                 if (c == '$' && !multiline) { sb.Append("(?!\\n)$"); continue; }
                 if (c == '(' && i + 2 < n && s[i + 1] == '?' && s[i + 2] == '<' && i + 3 < n && s[i + 3] != '=' && s[i + 3] != '!') { sb.Append("(?<"); i += 2; continue; }

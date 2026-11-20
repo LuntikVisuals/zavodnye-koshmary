@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,minimum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Windup Wonderland</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:#eee;font-family:'Trebuchet MS',Roboto,'Segoe UI',Arial,sans-serif;touch-action:none;overscroll-behavior:none;position:fixed;inset:0}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.hidden{display:none!important}
+.screen{position:absolute;inset:0;z-index:20;display:flex;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left))}
+.btn{font-family:inherit;background:linear-gradient(#4a1222,#22060f);border:2px solid #b8323f;color:#ffe9c9;font-weight:bold;font-size:15px;padding:9px 16px;border-radius:10px;letter-spacing:1px;text-transform:uppercase;box-shadow:0 0 14px rgba(255,40,60,.25),inset 0 1px 0 rgba(255,255,255,.15);cursor:pointer;touch-action:manipulation}
+.btn:active{transform:scale(.96);filter:brightness(1.3)}
+.btn.alt{background:linear-gradient(#20242e,#0d0f14);border-color:#56607a}
+.btn.gold{background:linear-gradient(#6b4a0c,#2c1c03);border-color:#e0a82a;color:#fff3c4}
+.btn.dis{opacity:.45;pointer-events:none}
+.btn.small{font-size:12px;padding:6px 10px}
+.coins{color:#ffd45a;font-weight:bold;text-shadow:0 0 8px rgba(255,200,40,.5)}
+.coin-ico{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6b0,#e6a81c 55%,#8a5a06);vertical-align:-1px;margin-right:3px;box-shadow:0 0 6px #e6a81c}
+/* menu */
+#menu{flex-direction:row;align-items:stretch}
+#menu .left{display:flex;flex-direction:column;justify-content:center;gap:7px;width:min(46%,380px);z-index:2;padding-bottom:30px}
+.title{font-family:Impact,'Arial Black','Trebuchet MS',sans-serif;font-size:clamp(30px,8.5vh,58px);line-height:.95;color:#f2e6d0;letter-spacing:2px;text-shadow:0 0 6px #ff2a3a,0 0 22px rgba(255,30,50,.6),3px 3px 0 #2a0008;animation:flick 4s infinite}
+.sub{color:#c9a27a;font-size:13px;letter-spacing:2px;margin:2px 0 8px;text-transform:uppercase}
+@keyframes flick{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.35}}
+#menu .mbtns{display:flex;flex-direction:column;gap:5px;max-width:260px}
+#menu .mbtns .btn{padding:7px 14px;font-size:14px}
+#menu .topbar{position:absolute;top:max(10px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));font-size:18px;z-index:3}
+.ver{position:absolute;bottom:6px;right:12px;font-size:10px;color:#665}
+.credit{position:absolute;left:max(14px,env(safe-area-inset-left));right:56px;bottom:max(5px,env(safe-area-inset-bottom));font-size:9.5px;line-height:1.3;color:#b8a888;background:rgba(0,0,0,.55);border-left:2px solid #8a6a2a;padding:3px 7px;border-radius:4px;z-index:3}
+.abouttxt{font-size:13px;color:#ddc;line-height:1.45;display:flex;flex-direction:column;gap:7px;margin-top:6px}
+.creditbox{background:#1d1608;border:1px solid #8a6a2a;border-radius:8px;padding:7px 9px;color:#f0d8a0}
+.fnaf-tag{display:inline-block;font-size:9px;background:#3a2a0a;border:1px solid #8a6a2a;color:#f0c870;border-radius:5px;padding:0 4px;margin-left:4px;vertical-align:1px}
+/* panels */
+.panel{margin:auto;background:linear-gradient(#17121a,#0b080d);border:2px solid #5a2430;border-radius:14px;box-shadow:0 0 40px rgba(0,0,0,.9),0 0 20px rgba(160,20,40,.25);padding:10px 14px;max-height:100%;overflow:auto;width:min(100%,780px)}
+.panel h2{font-family:Impact,'Arial Black',sans-serif;letter-spacing:2px;color:#ffd9b0;font-weight:normal;font-size:24px;text-shadow:0 0 10px rgba(255,40,60,.5)}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+.tabs{display:flex;gap:6px;margin:6px 0}
+.tab{padding:6px 12px;border-radius:8px;border:1px solid #553;background:#141016;color:#bba;font-weight:bold;font-size:13px}
+.tab.on{background:#3a1222;border-color:#c33;color:#fff}
+/* collection */
+#coll .panel{display:flex;flex-direction:column;height:100%}
+.collbody{display:flex;gap:10px;flex:1;min-height:0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;overflow:auto;width:50%;align-content:start;padding-right:4px}
+.card{position:relative;background:#120e14;border:2px solid #332830;border-radius:10px;padding:3px;text-align:center;font-size:10.5px;color:#ccb;line-height:1.25}
+.card canvas{width:100%;aspect-ratio:1;display:block;border-radius:6px;background:#050406}
+.card.sel{border-color:#ffcf4a;box-shadow:0 0 10px rgba(255,200,60,.4)}
+.card.cur{border-color:#ff4a5a}
+.card .lock{position:absolute;top:6px;right:6px;font-size:10px;background:rgba(0,0,0,.75);padding:2px 5px;border-radius:6px;color:#ffd45a}
+.card.locked canvas{filter:grayscale(1) brightness(.45)}
+.detail{flex:1;display:flex;flex-direction:column;gap:4px;font-size:12px;color:#ddc;overflow:auto}
+.detail .dh{display:flex;gap:10px;align-items:center}
+.detail canvas{width:96px;height:96px;border-radius:10px;background:#050406;border:1px solid #333}
+.detail .nm{font-size:20px;font-weight:bold;color:#fff}
+.detail .tt{color:#e89;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.bar{height:7px;background:#222;border-radius:4px;overflow:hidden;flex:1}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#c33,#fc6)}
+.stat{display:flex;gap:6px;align-items:center}
+.stat b{width:92px;font-weight:normal;color:#aa9}
+.abil{background:#1d1420;border:1px solid #4a2a3a;border-radius:8px;padding:5px 7px}
+.abil b{color:#ffcf6a}
+/* lobby */
+#lobby .panel{text-align:center}
+.lob{display:flex;gap:14px;justify-content:center;margin:8px 0}
+.lcard{background:#120e14;border:2px solid #3a2832;border-radius:12px;padding:6px;width:180px}
+.lcard canvas{width:110px;height:110px;display:block;margin:0 auto;border-radius:8px;background:#050406}
+.lcard .side{font-size:11px;letter-spacing:2px;text-transform:uppercase}
+.lcard .nm{font-size:16px;font-weight:bold;margin:2px 0}
+.qmark{font-family:Impact,'Arial Black',sans-serif;font-size:44px;color:#ff3a4a;align-self:center;text-shadow:0 0 14px #f00;animation:flick 2s infinite}
+.dsel{display:inline-flex;gap:4px}
+.dsel span{padding:4px 9px;border-radius:7px;border:1px solid #444;font-size:12px;color:#aaa}
+.dsel span.on{border-color:#e33;color:#fff;background:#3a1020}
+/* reveal */
+#reveal{z-index:30;background:#000;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+#revPre{color:#aa9;letter-spacing:4px;font-size:14px;text-transform:uppercase}
+#revRole{font-family:Impact,'Arial Black',sans-serif;font-size:clamp(44px,15vh,96px);letter-spacing:6px;margin:4px 0}
+#revRole.s{color:#7fe0ff;text-shadow:0 0 18px #2bb4ff,0 0 50px #0a5aa0}
+#revRole.k{color:#ff3344;text-shadow:0 0 18px #ff0022,0 0 60px #900}
+#revInfo{display:flex;gap:16px;align-items:center;opacity:0;transition:opacity .5s}
+#revInfo.on{opacity:1}
+#revInfo canvas{width:120px;height:120px;border-radius:12px;border:2px solid #444;background:#050406}
+#revText{text-align:left;max-width:420px;font-size:13px;color:#ddc}
+#revText .nm{font-size:22px;font-weight:bold;color:#fff}
+#revTap{margin-top:8px;color:#887;font-size:12px;letter-spacing:2px;opacity:0;animation:flick 1.6s infinite}
+#revFlash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+/* results */
+#results .panel{text-align:center}
+#resTitle{font-family:Impact,'Arial Black',sans-serif;font-size:40px;letter-spacing:3px}
+.fates{display:flex;gap:8px;justify-content:center;margin:6px 0;flex-wrap:wrap}
+.fate{background:#120e14;border:1px solid #3a2832;border-radius:8px;padding:4px 8px;font-size:12px;min-width:110px}
+.fate canvas{width:46px;height:46px;display:block;margin:0 auto}
+.reslist{font-size:13px;color:#cbb;margin:4px 0;line-height:1.5}
+.storybody{display:flex;gap:10px;flex:1;min-height:0;margin-top:4px}
+.slist{width:38%;overflow:auto;display:flex;flex-direction:column;gap:3px;padding-right:4px}
+.slist div{background:#120e14;border:1px solid #33262e;border-radius:7px;padding:4px 7px;font-size:12px;color:#ccb;cursor:pointer}
+.slist div.on{border-color:#ffcf4a;color:#fff;background:#2a1a10}
+.slist div.lk{color:#665;font-style:italic}
+.stext{flex:1;overflow:auto;font-size:13.5px;line-height:1.5;color:#e4dccb;background:#0f0b10;border:1px solid #33262e;border-radius:9px;padding:8px 11px}
+.stext h3{font-size:16px;color:#ffd9a0;margin-bottom:5px}
+.stext p{margin-bottom:7px}
+.stext .paper{background:#e8e0c8;color:#2a2418;border-radius:4px;padding:7px 9px;font-family:'Courier New',monospace;font-size:12.5px;box-shadow:2px 2px 0 #6a604c}
+#story .panel{display:flex;flex-direction:column;height:100%}
+/* settings & stats */
+.set{display:grid;grid-template-columns:1fr 1.4fr;gap:6px 12px;align-items:center;font-size:14px;margin:8px 0}
+.set input[type=range]{width:100%;accent-color:#d33}
+.tog{padding:5px 10px;border-radius:7px;border:1px solid #555;background:#1a1a1a;color:#aaa;font-weight:bold;font-size:12px;text-align:center}
+.tog.on{background:#3a1020;border-color:#e33;color:#fff}
+.stgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.stbox{background:#120e14;border:1px solid #33262e;border-radius:8px;padding:6px;text-align:center}
+.stbox b{display:block;font-size:20px;color:#ffd9a0}
+.stbox span{font-size:11px;color:#998}
+/* HUD */
+#hud{position:absolute;inset:0;z-index:10;pointer-events:none}
+#joyzone{position:absolute;left:0;top:0;bottom:0;width:48%;pointer-events:auto;touch-action:none}
+#joy{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:2px solid rgba(255,255,255,.22);background:radial-gradient(rgba(255,255,255,.07),rgba(255,255,255,.02));pointer-events:none;opacity:.55;transition:opacity .2s}
+#joy.on{opacity:1}
+#joyk{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;border-radius:50%;background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.55),rgba(160,160,180,.25));border:2px solid rgba(255,255,255,.4)}
+.abtn{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:bold;text-shadow:0 1px 2px #000;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 40% 30%,rgba(90,90,110,.75),rgba(20,20,30,.75));box-shadow:0 0 10px rgba(0,0,0,.6)}
+.abtn svg{width:46%;height:46%;pointer-events:none}
+.abtn span{pointer-events:none;line-height:1.05;text-align:center;max-width:94%}
+.abtn .cd{position:absolute;inset:-2px;border-radius:50%;background:conic-gradient(rgba(0,0,0,.72) calc(var(--cd,0)*360deg),transparent 0);pointer-events:none}
+.abtn .cn{position:absolute;bottom:-4px;right:-4px;background:#111;border:1px solid #888;border-radius:8px;font-size:10px;padding:0 4px;pointer-events:none}
+.abtn.down{filter:brightness(1.5);transform:scale(.94)}
+.abtn.off{opacity:.38}
+.abtn.hot{border-color:#ffd45a;box-shadow:0 0 14px rgba(255,212,90,.7)}
+#b1{width:84px;height:84px;right:calc(22px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));background:radial-gradient(circle at 40% 30%,rgba(200,60,70,.85),rgba(80,10,20,.85))}
+#b2{width:62px;height:62px;right:calc(118px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom))}
+#b3{width:62px;height:62px;right:calc(30px + env(safe-area-inset-right));bottom:calc(120px + env(safe-area-inset-bottom))}
+#b5{width:54px;height:54px;font-size:9px;right:calc(190px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom))}
+#b6{width:52px;height:52px;font-size:8.5px;right:calc(176px + env(safe-area-inset-right));bottom:calc(158px + env(safe-area-inset-bottom))}
+.abtn.hidden{display:none}
+.fates.six{gap:4px}.fates.six>*{transform:scale(.86);margin:0 -4px}
+#b4{width:58px;height:58px;right:calc(108px + env(safe-area-inset-right));bottom:calc(96px + env(safe-area-inset-bottom))}
+#pauseBtn{position:absolute;pointer-events:auto;top:calc(8px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:40px;height:40px;border-radius:10px;background:rgba(20,20,26,.7);border:1px solid #555;color:#ddd;font-weight:bold;font-size:15px}
+#speedBtn{position:absolute;pointer-events:auto;top:calc(8px + env(safe-area-inset-top));right:calc(58px + env(safe-area-inset-right));height:40px}
+#toast{position:absolute;left:50%;top:38%;transform:translateX(-50%);z-index:15;background:rgba(10,6,10,.82);border:1px solid #6a2a36;color:#ffe;padding:6px 14px;border-radius:10px;font-size:14px;pointer-events:none;opacity:0;transition:opacity .3s;text-align:center;max-width:80%}
+#toast.on{opacity:1}
+/* minigame */
+#mg{position:absolute;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:auto;touch-action:none;border-radius:14px;box-shadow:0 0 0 3px #000,0 0 30px rgba(0,0,0,.9)}
+#mg.warn{box-shadow:0 0 0 3px #a00,0 0 40px rgba(255,0,0,.8)}
+#mgc{display:block;width:100%;height:100%;border-radius:14px;touch-action:none}
+#mgExit{position:absolute;top:-6px;right:-6px;width:auto}
+/* pause / rotate */
+#pause .panel,#confirm .panel{width:min(100%,360px);text-align:center;display:flex;flex-direction:column;gap:8px}
+#rotate{z-index:50;background:#000;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
+.phone{width:40px;height:66px;border:3px solid #ddd;border-radius:8px;animation:rot 2s infinite}
+@keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(90deg)}}
+#fade{position:absolute;inset:0;z-index:40;background:#000;opacity:0;pointer-events:none;transition:opacity .35s}
+/* v3 */
+.stext .lq{display:block;font-style:italic;border-left:3px solid #c8a860;padding:4px 0 4px 10px;margin:4px 0;color:#f0e2c0}
+#menu .mbtns{display:grid;grid-template-columns:1fr 1fr;gap:5px;max-width:330px}
+#menu .mbtns .btn{padding:4px 8px;font-size:12px;position:relative}
+#menu .mbtns .btn.wide{grid-column:span 2;font-size:14px;padding:5px 10px}
+#menu .title{font-size:clamp(26px,7.6vh,52px)}
+#menu .sub{margin:1px 0 4px;font-size:12px}
+#menu .left{padding-bottom:38px}
+#menu .left{gap:4px}
+.btn.hallo{background:linear-gradient(#7a3a08,#2a1002);border-color:#ff9a2a;color:#ffe2b0;box-shadow:0 0 14px rgba(255,140,30,.35)}
+.dot{position:absolute;top:-4px;right:-4px;width:11px;height:11px;border-radius:50%;background:#ff3a4a;box-shadow:0 0 6px #f33}
+#menu .topbar{display:flex;align-items:center;gap:12px}
+.pchip{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.6);border:1px solid #4a3040;border-radius:10px;padding:3px 8px 3px 3px;font-size:11px;color:#cbb;cursor:pointer;pointer-events:auto}
+.pchip canvas{width:38px;height:38px;border-radius:7px}
+.pchip b{display:block;color:#fff;font-size:12px;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pumps{color:#ffa63a;font-weight:bold;text-shadow:0 0 8px rgba(255,140,30,.5)}
+.pumps.big{font-size:16px}
+.pump-ico{display:inline-block;width:.95em;height:.85em;border-radius:45%;background:radial-gradient(circle at 40% 35%,#ffc060,#e0701a 55%,#7a3006);vertical-align:-1px;margin-right:3px;box-shadow:0 0 6px #e0701a;position:relative}
+.panel.wide{width:min(100%,820px);display:flex;flex-direction:column;height:100%}
+.igrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;overflow:auto;flex:1;min-height:0;align-content:start;padding:2px}
+.it{background:#120e14;border:2px solid #332830;border-radius:10px;padding:4px;text-align:center;font-size:10.5px;color:#ccb;line-height:1.25;position:relative;display:flex;flex-direction:column;gap:3px;align-items:center}
+.it canvas{width:72px;height:72px;border-radius:8px;background:#050406}
+.it .nm{font-weight:bold;color:#fff;font-size:11px}
+.it .pr{color:#ffd45a;font-weight:bold}
+.it .pr s{color:#887;font-weight:normal;margin-right:4px}
+.it.on{border-color:#ffcf4a;box-shadow:0 0 10px rgba(255,200,60,.4)}
+.it.lk canvas{filter:grayscale(.85) brightness(.5)}
+.it .btn{padding:4px 8px;font-size:10.5px;letter-spacing:0}
+.it .tag{position:absolute;top:3px;left:3px;font-size:9px;background:#3a1222;border:1px solid #c33;border-radius:5px;padding:0 4px;color:#fdd}
+.profbody{display:flex;gap:12px;margin:4px 0}
+.profL{display:flex;flex-direction:column;align-items:center;gap:4px}
+.profL canvas{width:118px;height:118px}
+.pbadges{display:flex;gap:6px}
+.pbadges canvas{width:40px;height:40px}
+.profR{flex:1;font-size:12.5px;color:#ddc;display:flex;flex-direction:column;gap:4px}
+.profR input{font-family:inherit;font-size:15px;font-weight:bold;background:#0d0a0e;border:1px solid #553;border-radius:7px;color:#fff;padding:3px 7px;width:180px;user-select:text;-webkit-user-select:text}
+.xpbar{height:9px;background:#222;border-radius:5px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:linear-gradient(90deg,#3a8ad8,#9fe8ff)}
+.pseason{font-size:12px;color:#ffcf8a;margin-left:8px}
+#passHead{font-size:12px;color:#ddc;gap:8px;flex-wrap:wrap;margin:3px 0}
+#passHead .xpbar{width:180px}
+.ptrack{display:flex;gap:4px;overflow-x:auto;overflow-y:hidden;padding:4px 2px;min-height:178px;touch-action:pan-x}
+.ptier{flex:0 0 80px;display:flex;flex-direction:column;gap:3px;align-items:center;font-size:10px;color:#aa9}
+.ptier .tn{font-weight:bold;color:#ddd;font-size:12px}
+.ptier.cur .tn{color:#ffcf4a}
+.pcell{width:76px;height:72px;border-radius:8px;background:#120e14;border:2px solid #332830;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pcell canvas{width:46px;height:46px}
+.pcell.gold{background:#1e1606;border-color:#6a5016}
+.pcell.ok{border-color:#4ac86a;box-shadow:0 0 8px rgba(80,220,120,.5);cursor:pointer}
+.pcell.got{opacity:.45}
+.pcell.got::after{content:'✓';position:absolute;top:0;right:4px;color:#7fff9a;font-weight:bold}
+.pcell.lk::after{content:'🔒';position:absolute;top:0;right:3px;font-size:10px}
+.pcell span{font-size:9px;color:#ccb;max-width:72px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.quests{display:flex;gap:6px;margin-top:4px}
+.quest{flex:1;background:#120e14;border:1px solid #3a2832;border-radius:8px;padding:4px 7px;font-size:11px;color:#ccb}
+.quest b{color:#fff}
+.quest .btn{padding:3px 7px;font-size:10px;margin-top:2px}
+.alist{display:grid;grid-template-columns:1fr 1fr;gap:5px;overflow:auto;flex:1;min-height:0;align-content:start}
+.ach{display:flex;gap:7px;align-items:center;background:#120e14;border:1px solid #33262e;border-radius:9px;padding:5px 7px;font-size:11px;color:#bba}
+.ach b{color:#fff;font-size:12px}
+.ach.done{border-color:#c8a03a}
+.ach.claimed{opacity:.6}
+.ach canvas{width:40px;height:40px;flex:0 0 40px}
+.ach .bar{margin-top:3px}
+.ach .btn{padding:4px 7px;font-size:10px}
+.rkinfo{display:flex;align-items:center;justify-content:center;gap:10px;font-size:12px;color:#ddc;text-align:left}
+.rkinfo canvas{width:40px;height:40px}
+.rkinfo{font-size:11px;margin:2px 0}
+#lobby .panel{padding:8px 12px}
+#lobby .lob{margin:4px 0;gap:10px}
+#lobby .lcard{padding:4px;width:200px}
+#lobby .lcard canvas{width:72px;height:72px}
+#lobby .lcard .nm{font-size:12px;line-height:1.2;min-height:29px}
+#lobby .lcard .btn{padding:3px 9px;font-size:11px}
+#lobby .row{margin-top:4px!important}
+.hpanel{border-color:#a0501a!important;box-shadow:0 0 40px rgba(0,0,0,.9),0 0 26px rgba(255,120,20,.3)!important;background:linear-gradient(#1c1008,#0b0705)!important}
+.hbody{display:flex;gap:10px;flex:1;min-height:0}
+.hleft{width:250px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center}
+.hleft canvas{width:110px;height:110px;border-radius:10px}
+.htext{font-size:11.5px;color:#e8d0b0;line-height:1.35}
+.hshop{flex:1;display:flex;flex-direction:column;min-height:0}
+.hsh{font-weight:bold;color:#ffb050;letter-spacing:1px;margin-bottom:3px}
+.rwrow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:8px 0;max-height:52vh;overflow:auto}
+.rwi{width:96px;font-size:10.5px;color:#ddc;text-align:center}
+.rwi canvas{width:72px;height:72px;display:block;margin:0 auto 3px;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.mast{background:#151018;border:1px solid #4a3a2a;border-radius:8px;padding:4px 7px}
+.mast .xpbar i{background:linear-gradient(90deg,#c8843a,#ffd24a)}
+.skrow{display:flex;gap:4px;flex-wrap:wrap;margin-top:3px}
+.skrow .sk{width:52px;text-align:center;font-size:8.5px;color:#aa9;border:2px solid #332830;border-radius:7px;padding:2px;cursor:pointer}
+.skrow .sk canvas{width:44px;height:44px}
+.skrow .sk.on{border-color:#ffcf4a}
+.skrow .sk.lk{opacity:.4}
+/* v3.5: the mask's gift */
+#jmPop{z-index:36;background:radial-gradient(ellipse at 50% 45%,rgba(30,4,8,.88),rgba(0,0,0,.96));align-items:center;justify-content:center}
+#jmPop .panel{width:min(100%,600px);text-align:center;border-color:#4a1018;background:linear-gradient(#0e090b,#050304);box-shadow:0 0 50px rgba(0,0,0,.95),0 0 24px rgba(140,10,20,.35);padding:8px 14px;animation:jmIn 1.2s ease-out}
+@keyframes jmIn{0%{opacity:0;filter:blur(6px) brightness(.2)}35%{opacity:.5}60%{opacity:.3}100%{opacity:1;filter:none}}
+.jmT{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(17px,5.4vh,24px);color:#e8d8c0;letter-spacing:1px;text-shadow:0 0 10px rgba(255,40,50,.45);animation:flick 3.2s infinite}
+.jmSub{font-size:11px;color:#8a7a6a;margin:1px 0 5px;letter-spacing:1px}
+.jmCard{display:flex;gap:10px;align-items:center;text-align:left;background:#0c0a0d;border:1px solid #3a2228;border-radius:10px;padding:6px 8px}
+.jmCard canvas{width:clamp(78px,24vh,118px);height:clamp(78px,24vh,118px);border-radius:9px;border:1px solid #444;flex:0 0 auto}
+.jmCard .nm{font-size:18px;font-weight:bold;color:#fff}
+.jmCard .tt{font-size:10.5px;color:#e89;text-transform:uppercase;letter-spacing:1px}
+.jmAb{font-size:11px;color:#cbb;line-height:1.35;margin-top:3px}
+.jmAb b{color:#ffcf6a}
+.jmRw{display:flex;gap:8px;justify-content:center;margin:6px 0;flex-wrap:wrap}
+.jmRw>div{display:flex;align-items:center;gap:6px;background:#120c0e;border:1px solid #4a3a2a;border-radius:8px;padding:3px 9px 3px 4px;font-size:11px;color:#ddc;text-align:left}
+.jmRw canvas{width:40px;height:40px}
+.jmRw b{color:#ffd9a0}
+#jmPop .btn{padding:6px 14px;font-size:13px}
+.recBtn{width:34px;height:34px;padding:0;border-radius:50%;border:1px solid #4a3040;background:rgba(0,0,0,.6);cursor:pointer;pointer-events:auto;display:flex;align-items:center;justify-content:center;flex:none}
+.recBtn canvas{width:30px;height:30px}
+.recBtn.on{border-color:#c8a060;box-shadow:0 0 8px rgba(200,160,96,.45)}
+#recPanel{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left))}
+#recPanel.hidden{display:none}
+.recBox{width:min(560px,100%);max-height:100%;display:flex;flex-direction:column;gap:6px;background:linear-gradient(#1a1216,#0c080a);border:1px solid #5a4030;border-radius:12px;padding:8px 10px;box-shadow:0 0 30px rgba(0,0,0,.8);color:#ddc}
+.recTop{display:flex;align-items:center;gap:6px;color:#e8c890;letter-spacing:2px;font-size:13px}
+.recMain{display:flex;gap:10px;align-items:center}
+#recCv{width:120px;height:100px;flex:none}
+.recInfo{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.recT{font-size:16px;font-weight:bold;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recS{font-size:11px;color:#cba}
+.recB{font-size:9.5px;color:#998}
+.recCtl{display:flex;gap:6px;margin-top:3px}
+.recCtl .btn{min-width:46px;padding:5px 10px;font-size:15px}
+.recV{display:flex;align-items:center;gap:6px;font-size:10.5px;color:#cba}
+.recV input{flex:1;max-width:200px}
+.recSt{font-size:10px;color:#e8a070;min-height:12px}
+.recList{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px;overflow:auto;min-height:0;flex:1}
+.recRow{display:flex;align-items:center;gap:6px;background:#120c0e;border:1px solid #3a2a2a;border-radius:8px;padding:2px 6px 2px 2px;cursor:pointer}
+.recRow canvas{width:30px;height:30px;flex:none}
+.recRow.cur{border-color:#c8a060;background:#1e1510}
+.recRow.lk{opacity:.55}
+.recRow .rt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:10px;color:#998;line-height:1.2}
+.recRow .rt b{font-size:11.5px;color:#eee;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recRow .rt span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.recRow .rs{color:#ffcf6a;font-size:12px;width:14px;text-align:center}
+.recFoot{display:flex;align-items:center;gap:6px;font-size:10px;color:#998}
+.recHd{grid-column:1/-1;font-size:12px;color:#cba}
+.it.rec .rby{font-size:9.5px;color:#aa9}
+.it.rec .rlic{font-size:9px;color:#8c8;border:1px solid #3a5a3a;border-radius:6px;padding:0 5px}
+.it.rec .btn.small{padding:3px 8px;font-size:11px}
+.it.rec .rpv.on{border-color:#c8a060;color:#ffcf6a}
+@media (max-height:420px){.recBox{padding:6px 8px;gap:4px}#recCv{width:96px;height:80px}.recT{font-size:14px}.recList{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}}
+#menu .credit{font-size:9px;line-height:1.24}
+@media (max-width:830px){#menu .credit{font-size:8.5px;right:42px}}
+
+/* v3.6 */
+#e36pop{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.45);pointer-events:auto}
+#e36pop.hidden{display:none}
+.e36box{background:linear-gradient(#141a22,#07090c);border:2px solid #3a6a8a;border-radius:12px;padding:8px 10px;max-width:94vw;max-height:92vh;overflow:auto;color:#dde;box-shadow:0 0 30px rgba(0,0,0,.8)}
+.e36hd{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:bold;color:#9fd8ff;margin-bottom:6px;font-size:14px}
+.e36row{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.e36ch{display:flex;flex-direction:column;align-items:center;gap:2px;background:#0c1016;border:1px solid #2a4a5a;border-radius:8px;color:#dde;padding:4px;font-size:11px;cursor:pointer}
+.e36ch canvas{width:56px;height:56px}
+.e36map{display:block;max-width:88vw;max-height:66vh;image-rendering:pixelated;border:1px solid #2a4a5a;border-radius:6px;cursor:crosshair}
+.promo{display:flex;align-items:center;gap:6px;margin:3px 0 4px;font-size:12px;color:#cba;flex-wrap:wrap}
+.promo input{flex:1;min-width:110px;max-width:220px;background:#0c080c;border:1px solid #5a4030;border-radius:6px;color:#ffe9b0;padding:4px 7px;font:bold 13px monospace;letter-spacing:1px;text-transform:uppercase}
+.stars{font-size:11px;color:#bba;margin-bottom:3px}.stars b{color:#ffcf4a;letter-spacing:1px}.stars b span{color:#3a3030}
+.it.bnr canvas{width:100%;max-width:200px;height:auto;border-radius:5px}
+.it.bnr{grid-column:span 2}
+#profInfo.hasBnr{position:relative;border-radius:8px;overflow:hidden}#profBanner{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:.32;z-index:0;pointer-events:none;border-radius:8px}#profInfo.hasBnr>*:not(#profBanner){position:relative;z-index:1}
+.card.soon36{opacity:.9}.card.soon36 canvas{filter:none}
+@media (max-height:420px){#menu .credit{font-size:7.5px;line-height:1.15;max-height:3.6em;overflow-y:auto;overscroll-behavior:contain}}
+#menu .mbtns .btn.sgbtn,.btn.sgbtn{border-color:#c0642a;color:#ffd7a8;box-shadow:0 0 8px rgba(255,110,40,.35),inset 0 0 6px rgba(255,90,30,.18)}
+#sgPop{position:fixed;inset:0;z-index:34;background:#000}
+#sgPop.hidden,#sgSel.hidden,#sgPlay.hidden{display:none}
+#sgSel{position:absolute;inset:0;display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));background:radial-gradient(ellipse at 50% 30%,#2a0a10,#050205 70%)}
+.sgHead{display:flex;align-items:center;gap:10px}.sgHead h2{font-family:Impact,'Arial Black',sans-serif;letter-spacing:2px;color:#ffd9b0;font-weight:normal;font-size:24px;text-shadow:0 0 10px rgba(255,40,60,.5)}.sgHead .sp{flex:1}
+#sgList{flex:1;display:flex;gap:12px;justify-content:center;align-items:center;min-height:0}
+.sgCard{width:min(30vw,250px);background:rgba(20,8,12,.85);border:1px solid #6a2a36;border-radius:10px;padding:8px;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+.sgCard canvas{width:100%;aspect-ratio:232/110;border-radius:6px;display:block}
+.sgCard.lk{opacity:.55}.sgCard.seen{border-color:#8a6a3a}
+.sgTx{display:flex;flex-direction:column;gap:2px;font-size:12px;color:#cba}.sgTx b{color:#ffe;font-size:13px}.sgTx em{font-style:normal;color:#f0b070;font-size:11px}
+#sgRw{text-align:center;font-size:11px;color:#998;margin-top:4px}
+#sgPlay{position:absolute;inset:0}#sgCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#sgTitle{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));font-size:12px;color:rgba(230,210,190,.7);pointer-events:none;letter-spacing:1px}
+#sgSkip{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));opacity:.8}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="joyzone"></div>
+  <div id="joy"><div id="joyk"></div></div>
+  <div id="b1" class="abtn"><div class="cd"></div><svg></svg><span></span></div>
+  <div id="b2" class="abtn"><div class="cd"></div><svg></svg><span></span></div>
+  <div id="b3" class="abtn"><div class="cd"></div><svg></svg><span></span></div>
+  <div id="b4" class="abtn"><div class="cd"></div><svg></svg><span></span><div class="cn hidden"></div></div>
+  <div id="b5" class="abtn hidden"><div class="cd"></div><svg></svg><span></span><div class="cn hidden"></div></div>
+  <div id="b6" class="abtn hidden"><div class="cd"></div><svg></svg><span></span><div class="cn hidden"></div></div>
+  <button id="pauseBtn">II</button>
+  <button id="speedBtn" class="btn alt small hidden">Ускорить ×5</button>
+</div>
+<div id="toast"></div>
+
+<div id="mg" class="hidden"><canvas id="mgc"></canvas><button id="mgExit" class="btn alt small">Уйти ✕</button></div>
+
+<div id="menu" class="screen hidden">
+  <div class="left">
+    <div class="title">WINDUP<br>WONDERLAND</div>
+    <div class="sub">Brunville, Ohio · закрыто с 1993</div>
+    <div class="mbtns">
+      <button class="btn wide" id="mPlay">Играть</button>
+      <button class="btn hallo wide" id="mHallo">🎃 Хэллоуин</button>
+      <button class="btn alt" id="mProf">Профиль</button>
+      <button class="btn alt" id="mShop">Магазин</button>
+      <button class="btn alt" id="mPass">Пропуск</button>
+      <button class="btn alt" id="mAch">Достижения<i class="dot hidden" id="achDot"></i></button>
+      <button class="btn alt" id="mColl">Персонажи</button>
+      <button class="btn alt" id="mStory">История</button>
+      <button class="btn alt" id="mStats">Статистика</button>
+      <button class="btn alt" id="mSet">Настройки</button>
+      <button class="btn alt sgbtn" id="mSg">Сюжет<i class="dot hidden" id="sgDot"></i></button>
+      <button class="btn alt" id="mAbout">Об игре</button>
+    </div>
+  </div>
+  <div class="topbar"><button class="recBtn" id="recBtn" title="Проигрыватель" aria-label="Проигрыватель"><canvas id="recBtnCv" width="64" height="64"></canvas></button><div class="pchip" id="menuChip"><canvas id="chipCv" width="72" height="72"></canvas><div><b id="chipName"></b><span id="chipLvl"></span></div></div><span class="coins"><span class="coin-ico"></span><span class="cval">0</span></span><span class="pumps"><span class="pump-ico"></span><span class="pval">0</span></span></div>
+  <div class="credit" id="menuCredit"></div>
+  <div class="ver">v4.0.1</div>
+</div>
+
+<div id="lobby" class="screen hidden">
+  <div class="panel">
+    <div class="row"><h2>НОЧНАЯ СМЕНА</h2><div class="tabs" style="margin:0 0 0 6px"><div class="tab on" id="lobCas">Обычный</div><div class="tab" id="lobRk">Рейтинг</div></div><div class="sp"></div><div class="coins"><span class="coin-ico"></span><span class="cval">0</span></div></div>
+    <div id="lobRkInfo" class="rkinfo hidden"><canvas id="lobRkCv" width="64" height="64"></canvas><div id="lobRkTx"></div></div>
+    <div style="font-size:12px;color:#cba" id="lobNote">Сторона выбирается <b style="color:#f55">случайно</b> в начале каждой ночи. Подготовь персонажа для обеих!</div>
+    <div class="lob">
+      <div class="lcard"><div class="side" style="color:#7fe0ff">Если выживший</div><canvas id="lobH" width="220" height="220"></canvas><div class="nm" id="lobHn"></div><button class="btn alt small" id="lobHc">Сменить</button></div>
+      <div class="qmark">?</div>
+      <div class="lcard"><div class="side" style="color:#ff5a6a">Если аниматроник</div><canvas id="lobK" width="220" height="220"></canvas><div class="nm" id="lobKn"></div><button class="btn alt small" id="lobKc">Сменить</button></div>
+    </div>
+    <div class="row" style="justify-content:center;gap:8px;font-size:13px;flex-wrap:wrap"><span id="lobDiffL">Сложность: <span class="dsel" id="lobDiff"></span></span><span>Карта: <span class="dsel" id="lobMap"></span></span><span>Режим: <span class="dsel" id="lobTeam"></span></span><span id="lobMangaW" class="hidden">Стиль: <span class="dsel"><span class="tog" id="lobManga">Манга</span></span></span></div>
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn alt" id="lobBack">Назад</button><button class="btn alt sgbtn" id="lobSg">Сюжет</button><button class="btn" id="lobGo">Начать ночь</button></div>
+  </div>
+</div>
+
+<div id="coll" class="screen hidden">
+  <div class="panel">
+    <div class="row"><h2>ПЕРСОНАЖИ</h2><div class="sp"></div><div class="coins"><span class="coin-ico"></span><span class="cval">0</span></div><button class="btn alt small" id="collBack">Назад</button></div>
+    <div class="tabs"><div class="tab on" id="tabH">Выжившие</div><div class="tab" id="tabK">Аниматроники</div></div>
+    <div class="collbody"><div class="grid" id="collGrid"></div><div class="detail" id="collDet"></div></div>
+  </div>
+</div>
+
+<div id="stats" class="screen hidden">
+  <div class="panel">
+    <div class="row"><h2>СТАТИСТИКА</h2><div class="sp"></div><button class="btn alt small" id="statsBack">Назад</button></div>
+    <div class="stgrid" id="statGrid"></div>
+  </div>
+</div>
+
+<div id="about" class="screen hidden">
+  <div class="panel" style="width:min(100%,640px)">
+    <div class="row"><h2>ОБ ИГРЕ</h2><div class="sp"></div><button class="btn alt small" id="aboutBack">Назад</button></div>
+    <div class="abouttxt">
+      <p><b>«Windup Wonderland» v3.6</b> (раньше называлась «Заводные Кошмары») — асимметричный хоррор про ночь в заброшенном американском семейном центре развлечений «Windup Wonderland» (Brunville, Ohio). Каждую ночь сторона выпадает случайно: <b style="color:#7fe0ff">Выжившие</b> (ты + 3 бота) чинят генераторы и бегут к выходу, <b style="color:#ff5a6a">Аниматроники</b> (ты против 4 ботов) не дают им уйти до рассвета.</p>
+      <p><b>Новое в v3.6:</b> два новых аниматроника — <b>Ennard</b> (фан-трибьют FNAF: Sister Location; «Мимик», проволочные «Черви», путешествия по люкам) и человек <b>Mikami Teru</b> («Приговор», пиксельный меч, «Удалить»). Звёзды сложности у всех персонажей, титулы за финальный Мейнстоун, аватары и баннеры профиля, промокоды в магазине, пластинка за тыквы «Заведи меня перед закрытием», новый этап ремонта «Шкатулка», награды за спасение союзников, умнее боты и много исправлений.</p>
+      <p><b>Новое в v3.5:</b> на стене главного меню появилась старая маска. Рот у неё заперт на замок. Говорят, если её потрогать, она может кое-что оставить на память. А рядом с профилем теперь есть проигрыватель: пластинки покупаются в магазине (вкладка «Пластинки»), музыка звучит только в меню и лобби.</p>
+      <p><b>Было в v3.4:</b> новая карта «Дом Винслоу» — жуткий трёхэтажный особняк на окраине Brunville: лестницы между этажами, индикатор «Этаж N» и шаги с других этажей, шкафы и кровати, чтобы спрятаться, запертая комната на чердаке и пять новых записок. У отца Максима появился девиз: «Истинному воину меч не нужен.»</p>
+      <p><b>Было в v3.3:</b> первый сезон пропуска «Заводной Хэллоуин» и событие Хэллоуина идут до 21 октября (00:00 по времени устройства) — на экране пропуска есть обратный отсчёт. В конце трека пропуска появилась карточка-анонс следующего обновления. Купленное и заработанное остаётся навсегда.</p>
+      <p id="aboutAnime" class="hidden"><b>Сезон 2 «Путь меча»:</b> новый пропуск на 50 уровней, выживший Musashi («Боец», награда бесплатной линии пропуска, ур. 25), новый аниматроник Ryuk («Бог смерти», 900 монет; фан-трибьют: Рюк — персонаж Death Note, права принадлежат Цугуми Оба и Такэси Обата), режим «Манга» в настройках и новая карта «Аниме-павильон».</p>
+      <p><b>Было в v3.2:</b> новый выживший — Father Maxim («Священник», 1000 монет): «Крест» (свет на всю комнату и светлые руки, которые ловят удары аниматроников), «Молитва» (лечит всех выживших) и «Святая вода» (ускорение). Его история — в «Истории».</p>
+      <p><b>Было в v3.1:</b> режим «2 на 6» (два аниматроника против шести выживших); новые аниматроники Hippo, Котопес, Spinner, Grimy и Dolly; новые выжившие Rosa «Mop» Delgado и Cassidy; пять новых записок и страницы «Истории».</p>
+      <p><b>Было в v3.0:</b> двери можно держать (зажми «Действие»), новая карта «Парк» с колесом обозрения, каруселью, автодромом, домом с привидениями и техтоннелями; профиль с уровнем, титулами, рамками и значками; достижения; магазин с предложениями дня; пропуск на 30 дней (бесплатная и «Золотая» линия — только за монеты из игры); режим «Рейтинг» с рангами; мастерство персонажей до 50 и Мейнстоуны; событие «Хэллоуин» с Джейсоном и тыквенной лавкой. Никаких покупок за настоящие деньги.</p>
+      <p class="creditbox" id="aboutCredit"></p>
+      <p class="creditbox" id="aboutMusic"></p>
+      <p>Все остальные персонажи, названия, графика и звуки — оригинальные. Вся графика (включая Springtrap и Freddy) нарисована кодом в собственном стиле игры, без чужих спрайтов и файлов. Мелодия шкатулки Freddy — мотив «Тореадора» Ж. Бизе (общественное достояние).</p>
+    </div>
+  </div>
+</div>
+
+<div id="story" class="screen hidden">
+  <div class="panel">
+    <div class="row"><h2>ИСТОРИЯ</h2><div class="sp"></div><button class="btn alt small" id="storyBack">Назад</button></div>
+    <div class="tabs"><div class="tab on" id="tabLore">Хроника</div><div class="tab" id="tabNotes">Записки</div></div>
+    <div class="storybody"><div class="slist" id="storyList"></div><div class="stext" id="storyText"></div></div>
+  </div>
+</div>
+
+<div id="settings" class="screen hidden">
+  <div class="panel" style="width:min(100%,520px)">
+    <div class="row"><h2>НАСТРОЙКИ</h2><div class="sp"></div><button class="btn alt small" id="setBack">Готово</button></div>
+    <div class="set">
+      <span>Звуки</span><input type="range" id="sSnd" min="0" max="100">
+      <span>Атмосфера и музыка</span><input type="range" id="sMus" min="0" max="100">
+      <span>Чувствительность джойстика</span><input type="range" id="sSens" min="50" max="150">
+      <span>Яркость</span><input type="range" id="sBright" min="60" max="150">
+      <span>Сложность</span><div class="dsel" id="sDiff"></div>
+      <span>Вибрация / тряска экрана</span><div class="row"><div class="tog" id="sVib">Вибрация</div><div class="tog" id="sShake">Тряска</div></div>
+      <span id="sMangaL" class="hidden">Стиль картинки</span><div class="row hidden" id="sMangaRow"><div class="tog" id="sMangaOff">Обычный</div><div class="tog" id="sMangaOn">Манга</div></div>
+    </div>
+    <div class="row"><button class="btn alt small" id="sReset">Сбросить прогресс</button></div>
+  </div>
+</div>
+
+
+<div id="profile" class="screen hidden">
+  <div class="panel wide">
+    <div class="row"><h2>ПРОФИЛЬ</h2><div class="sp"></div><div class="coins"><span class="coin-ico"></span><span class="cval">0</span></div><button class="btn alt small" id="profBack">Назад</button></div>
+    <div class="profbody">
+      <div class="profL"><canvas id="profCv" width="200" height="200"></canvas><div class="pbadges" id="profBadgeSlots"></div></div>
+      <div class="profR" id="profInfo"></div>
+    </div>
+    <div class="tabs"><div class="tab on" id="ptFrames">Рамки</div><div class="tab" id="ptBadges">Значки (до 2)</div><div class="tab" id="ptTitles">Титулы</div><div class="tab" id="ptStats">Ранг и статистика</div></div>
+    <div class="igrid" id="profGrid"></div>
+  </div>
+</div>
+<div id="shop" class="screen hidden">
+  <div class="panel wide">
+    <div class="row"><h2>МАГАЗИН</h2><div class="sp"></div><div class="coins"><span class="coin-ico"></span><span class="cval">0</span></div><button class="btn alt small" id="shopBack">Назад</button></div>
+    <div class="tabs"><div class="tab on" id="stDaily">Предложения дня</div><div class="tab" id="stSkins">Скины</div><div class="tab" id="stFrames">Рамки</div><div class="tab" id="stChars">Персонажи</div><div class="tab" id="stRecords">Пластинки</div></div>
+    <div class="igrid" id="shopGrid"></div>
+  </div>
+</div>
+<div id="pass" class="screen hidden">
+  <div class="panel wide">
+    <div class="row"><h2>ПРОПУСК</h2><div id="passSeason" class="pseason"></div><div class="sp"></div><div class="coins"><span class="coin-ico"></span><span class="cval">0</span></div><button class="btn alt small" id="passBack">Назад</button></div>
+    <div class="row" id="passHead"></div>
+    <div class="ptrack" id="passTrack"></div>
+    <div class="quests" id="passQuests"></div>
+  </div>
+</div>
+<div id="ach" class="screen hidden">
+  <div class="panel wide">
+    <div class="row"><h2>ДОСТИЖЕНИЯ</h2><div class="sp"></div><span id="achCount" style="font-size:12px;color:#aa9"></span><button class="btn alt small" id="achBack">Назад</button></div>
+    <div class="alist" id="achList"></div>
+  </div>
+</div>
+<div id="hallo" class="screen hidden">
+  <div class="panel wide hpanel">
+    <div class="row"><h2 style="color:#ffb050">🎃 ХЭЛЛОУИН</h2><div class="sp"></div><span class="pumps big"><span class="pump-ico"></span><span class="pval">0</span></span><div class="coins"><span class="coin-ico"></span><span class="cval">0</span></div><button class="btn alt small" id="halBack">Назад</button></div>
+    <div class="hbody">
+      <div class="hleft"><canvas id="halCv" width="200" height="200"></canvas><div id="halText" class="htext"></div><button class="btn hallo" id="halPlay">Ночь Хэллоуина</button></div>
+      <div class="hshop"><div class="hsh">Тыквенная лавка</div><div class="igrid" id="halGrid"></div></div>
+    </div>
+  </div>
+</div>
+<div id="sgPop" class="hidden">
+  <div id="sgSel"><div class="sgHead"><h2>СЮЖЕТ</h2><div class="sp"></div><span class="coins"><span class="coin-ico"></span><span class="cval">0</span></span><button class="btn alt small" id="sgBack">Назад</button></div>
+    <div id="sgList"></div><div id="sgRw"></div></div>
+  <div id="sgPlay" class="hidden"><canvas id="sgCv"></canvas><div id="sgTitle"></div><button class="btn alt small" id="sgSkip">Пропустить »</button></div>
+</div>
+<div id="rwPop" class="screen hidden" style="background:rgba(0,0,0,.72);z-index:35">
+  <div class="panel" style="width:min(100%,560px);text-align:center"><h2 id="rwTitle">НАГРАДА</h2><div id="rwSub" style="font-size:12px;color:#cba"></div><div class="rwrow" id="rwItems"></div><button class="btn" id="rwOk">Забрать</button></div>
+</div>
+
+<div id="recPanel" class="hidden">
+  <div class="recBox">
+    <div class="recTop"><b>ПРОИГРЫВАТЕЛЬ</b><div class="sp"></div><button class="btn alt small" id="recX">✕</button></div>
+    <div class="recMain">
+      <canvas id="recCv" width="240" height="200"></canvas>
+      <div class="recInfo"><div class="recT" id="recTitle"></div><div class="recS" id="recSub"></div><div class="recB" id="recBy"></div>
+        <div class="recCtl"><button class="btn alt" id="recPrev" title="Предыдущая">⏮</button><button class="btn" id="recPlay" title="Играть">▶</button><button class="btn alt" id="recNext" title="Следующая">⏭</button></div>
+        <label class="recV"><span>Громкость музыки</span><input type="range" id="recVol" min="0" max="100"></label>
+        <div class="recSt" id="recState"></div></div>
+    </div>
+    <div class="recList" id="recList"></div>
+    <div class="recFoot"><span>Играет только в меню и лобби.</span><div class="sp"></div><button class="btn gold small" id="recShop">Пластинки в магазине</button></div>
+  </div>
+</div>
+<div id="jmPop" class="screen hidden">
+  <div class="panel">
+    <div class="jmT">Маска что-то тебе оставила...</div>
+    <div class="jmSub">Замок на месте. Но кто-то стоит у тебя за спиной.</div>
+    <div class="jmCard"><canvas id="jmCv" width="220" height="220"></canvas><div><div class="nm">Michael Myers</div><div class="tt">Новый аниматроник-сторона · бесплатно</div><div class="jmAb" id="jmAb"></div></div></div>
+    <div class="jmRw"><div><canvas id="jmBd" width="80" height="80"></canvas><span>Значок<br><b>«Подарок от шута!»</b></span></div><div><canvas id="jmAc" width="80" height="80"></canvas><span>Достижение<br><b>«Шутки шутками, а подарки дарит!»</b></span></div></div>
+    <div class="row" style="justify-content:center;gap:8px"><button class="btn alt" id="jmColl">Посмотреть</button><button class="btn" id="jmOk">Забрать</button></div>
+  </div>
+</div>
+
+<div id="reveal" class="screen hidden">
+  <div id="revPre">Твоя роль в эту ночь…</div>
+  <div id="revRole"></div>
+  <div id="revInfo"><canvas id="revCv" width="240" height="240"></canvas><div id="revText"></div></div>
+  <div id="revTap">нажми, чтобы начать</div>
+  <div id="revFlash"></div>
+</div>
+
+<div id="results" class="screen hidden">
+  <div class="panel">
+    <div id="resTitle"></div>
+    <div id="resSub" style="font-size:13px;color:#cba"></div>
+    <div class="fates" id="resFates"></div>
+    <div class="reslist" id="resList"></div>
+    <div class="row" style="justify-content:center"><button class="btn alt" id="resMenu">В меню</button><button class="btn" id="resAgain">Ещё ночь</button></div>
+  </div>
+</div>
+
+<div id="pause" class="screen hidden" style="background:rgba(0,0,0,.6)">
+  <div class="panel">
+    <h2>ПАУЗА</h2>
+    <button class="btn" id="pResume">Продолжить</button>
+    <button class="btn alt" id="pSet">Настройки</button>
+    <button class="btn alt" id="pQuit">Сдаться и выйти</button>
+  </div>
+</div>
+
+<div id="confirm" class="screen hidden" style="background:rgba(0,0,0,.7)">
+  <div class="panel"><div id="cfText" style="margin:6px 0 10px"></div><div class="row" style="justify-content:center"><button class="btn alt" id="cfNo">Нет</button><button class="btn" id="cfYes">Да</button></div></div>
+</div>
+
+<div id="rotate" class="screen hidden"><div class="phone"></div><div>Поверни телефон горизонтально —<br>так играть гораздо удобнее</div><button class="btn alt small" id="rotOk">Играть так</button></div>
+<div id="fade"></div>
+<script>
+
+</script>
+</body>
+</html>
