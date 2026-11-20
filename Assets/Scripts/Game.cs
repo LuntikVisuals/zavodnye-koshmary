@@ -113,6 +113,7 @@ namespace WW
         public List<Surv> aliveSurv() => surv.Where(s => s.state != "dead" && s.state != "escaped").ToList();
         public static float dist(Ent a, Ent b) => dxy(a.x, a.y, b.x, b.y);
         public static float distP(Ent a, float x, float y) => dxy(a.x, a.y, x, y);
+        public Killer nearestKillerP(float x, float y) { Killer b = null; float bd = 1e9f; foreach (var k in killers) { if (k.gone) continue; float d = dxy(x, y, k.x, k.y); if (d < bd) { bd = d; b = k; } } return b ?? killer; }
         public Killer nearestKiller(Ent e) { Killer b = null; float bd = 1e9f; foreach (var k in killers) { if (k.gone) continue; float d = dxy(e.x, e.y, k.x, k.y); if (d < bd) { bd = d; b = k; } } return b ?? killer; }
         public static T nearestBy<T>(IEnumerable<T> list, float ex, float ey, float maxD, Func<T, bool> filter, Func<T, Vector2> pos)
         {
@@ -122,6 +123,7 @@ namespace WW
         public static Surv nearS(IEnumerable<Surv> l, Ent e, float m, Func<Surv, bool> f = null) => nearestBy(l, e.x, e.y, m, f, o => new Vector2(o.x, o.y));
         public static Gen nearG(IEnumerable<Gen> l, Ent e, float m, Func<Gen, bool> f = null) => nearestBy(l, e.x, e.y, m, f, o => new Vector2(o.x, o.y));
         public static Hide nearH(IEnumerable<Hide> l, float x, float y, float m, Func<Hide, bool> f = null) => nearestBy(l, x, y, m, f, o => new Vector2(o.x, o.y));
+        public static bool kBlindP(Killer k) => kBlind(k); public static bool kDeafP(Killer k) => kDeaf(k);
         static bool kBlind(Killer k) => k != null && k.half == "cat" && !(k.mergeT > 0);
         static bool kDeaf(Killer k) => k != null && k.half == "dog" && !(k.mergeT > 0);
         public static float kTerrorMul(Killer k) => 1;

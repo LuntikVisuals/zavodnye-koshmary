@@ -32,7 +32,7 @@ namespace WW
         public static int[] KILL_SPAWN, STAGE_TGT;
         public static int SZ_x0, SZ_y0, SZ_x1, SZ_y1; // STAGE_Z
         public static List<Vector2> GRATES = new List<Vector2>();
-        public static List<Vector3> STATIC_GLOW = new List<Vector3>();
+        public static List<Vector4> STATIC_GLOW = new List<Vector4>();
         public static string CUR_MAP = "", NAME = "";
         public static bool lampCalc;
         public static int PF_BLOCK = -1;
@@ -64,7 +64,7 @@ namespace WW
                 L.cur = L.i; L.on = 1; LAMPS.Add(L);
             }
             GRATES.Clear(); foreach (var g in Json.L(o, "grates")) GRATES.Add(new Vector2(Json.F(g, "x"), Json.F(g, "y")));
-            STATIC_GLOW.Clear(); foreach (var g in Json.L(o, "staticGlow")) STATIC_GLOW.Add(new Vector3(Json.F(g, "x"), Json.F(g, "y"), Json.F(g, "r")));
+            STATIC_GLOW.Clear(); foreach (var g in Json.L(o, "staticGlow")) STATIC_GLOW.Add(new Vector4(Json.F(g, "x"), Json.F(g, "y"), Json.F(g, "r"), Json.F(g, "i")));
         }
 
         public static void ResetDoors()

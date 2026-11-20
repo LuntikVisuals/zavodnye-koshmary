@@ -52,10 +52,12 @@ namespace WW
                 }
             }
             catch { }
-            _cc[s] = c; return c;
+            if (_cc.Count > 6000) _cc.Clear(); _cc[s] = c; return c;
         }
         public static Color col(string s, float a) { var c = col(s); c.a = a; return c; }
         // shade() from c_map.js
+        public static string hexA(string hex, float a) { var c = col(hex); return "rgba(" + (int)Mathf.Round(c.r * 255) + "," + (int)Mathf.Round(c.g * 255) + "," + (int)Mathf.Round(c.b * 255) + "," + a.ToString(CultureInfo.InvariantCulture) + ")"; }
+        public static string shadeS(string hex, float f) { var c = shade(hex, f); return "#" + ColorUtility.ToHtmlStringRGB(c); }
         public static Color shade(string hex, float f)
         {
             var c = col(hex); float r = c.r * 255, g = c.g * 255, b = c.b * 255;

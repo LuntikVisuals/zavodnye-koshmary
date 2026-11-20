@@ -8,9 +8,39 @@ using UnityEngine.TextCore.Text;
 
 namespace WW
 {
+    /// a canvas fillStyle/strokeStyle value: CSS colour string, Color, or gradient
+    public struct Paint
+    {
+        public Color c; public Grad g;
+        public static implicit operator Paint(string s) => new Paint { c = JS.col(s) };
+        public static implicit operator Paint(Color c) => new Paint { c = c };
+        public static implicit operator Paint(Grad g) => new Paint { g = g };
+    }
+    public class Grad
+    {
+        public bool radial; public float x0, y0, r0, x1, y1, r1; public List<Cv.Stop> st = new List<Cv.Stop>();
+        Vector2 d0, d1; float dr0, dr1; Cv.Stop[] arr;
+        public void addColorStop(float o, Paint c) { st.Add(new Cv.Stop(o, c.c)); arr = null; }
+        internal void Fix(Cv cv) { d0 = cv.Tp(x0, y0); d1 = cv.Tp(x1, y1); float k = cv.ScP; dr0 = r0 * k; dr1 = r1 * k; }
+        internal Color Mid() => st.Count > 0 ? st[0].c : Color.clear;
+        internal Color At(Vector2 p)
+        {
+            if (arr == null) { st.Sort((a, b) => a.o.CompareTo(b.o)); arr = st.ToArray(); }
+            if (arr.Length == 0) return Color.clear; float t;
+            if (radial)
+            {   // exact two-circle canvas radial gradient: |p - c(t)| = r(t), largest t with r(t) >= 0
+                Vector2 cd = d1 - d0, pd = p - d0; float dr = dr1 - dr0;
+                float a = Vector2.Dot(cd, cd) - dr * dr, b = Vector2.Dot(pd, cd) + dr0 * dr, c = Vector2.Dot(pd, pd) - dr0 * dr0;
+                if (Mathf.Abs(a) < 1e-4f) t = Mathf.Abs(b) > 1e-6f ? c / (2 * b) : 0;
+                else { float disc = b * b - a * c; if (disc < 0) return Color.clear; float sq = Mathf.Sqrt(disc); t = (b + sq) / a; if (dr0 + t * dr < 0) t = (b - sq) / a; }
+            }
+            else { var ax = d1 - d0; float L = ax.sqrMagnitude; t = L > 1e-6f ? Vector2.Dot(p - d0, ax) / L : 0; }
+            return Cv.Sample(arr, Mathf.Clamp01(t));
+        }
+    }
     public class Cv
     {
-        struct St { public float a, b, c, d, e, f; public Color fill, stroke; public float lw, alpha; public string font, align, baseline; public bool round; public Rect? clip; }
+        struct St { public float a, b, c, d, e, f; public Color fill, stroke; public Grad gfill; public float lw, alpha; public string font, align, baseline; public bool round; public Rect? clip; }
         St s; readonly Stack<St> stack = new Stack<St>();
         public MeshGenerationContext mgc; Painter2D p;
         readonly List<List<Vector2>> path = new List<List<Vector2>>(); readonly List<bool> closed = new List<bool>(); List<Vector2> cur; Vector2 last;
@@ -26,8 +56,14 @@ namespace WW
         // ---- state ----
         public Color fillStyle { get => s.fill; set => s.fill = value; }
         public Color strokeStyle { get => s.stroke; set => s.stroke = value; }
-        public string fillCol { set => s.fill = JS.col(value); }
-        public string strokeCol { set => s.stroke = JS.col(value); }
+        public Paint fillCol { set { s.gfill = value.g; if (value.g != null) { value.g.Fix(this); } else s.fill = value.c; } }
+        public Paint strokeCol { set => s.stroke = value.g != null ? value.g.Mid() : value.c; }
+        public string globalCompositeOperation { get; set; } = "source-over";
+        public float shadowBlur { get; set; }
+        public Paint shadowColor { set { } }
+        public Grad createRadialGradient(float x0, float y0, float r0, float x1, float y1, float r1) => new Grad { radial = true, x0 = x0, y0 = y0, r0 = r0, x1 = x1, y1 = y1, r1 = r1 };
+        public Grad createLinearGradient(float x0, float y0, float x1, float y1) => new Grad { x0 = x0, y0 = y0, x1 = x1, y1 = y1 };
+        internal Vector2 Tp(float x, float y) => T(x, y); internal float ScP => Sc;
         public float lineWidth { get => s.lw; set => s.lw = value; }
         public float globalAlpha { get => s.alpha; set => s.alpha = value; }
         public string font { get => s.font; set => s.font = value; }
@@ -41,6 +77,8 @@ namespace WW
         public void rotate(float r) { float cs = Mathf.Cos(r), sn = Mathf.Sin(r); float a = s.a * cs + s.c * sn, b = s.b * cs + s.d * sn, c = -s.a * sn + s.c * cs, d = -s.b * sn + s.d * cs; s.a = a; s.b = b; s.c = c; s.d = d; }
         public void setTransform(float a, float b, float c, float d, float e, float f) { s.a = a * scale; s.b = b * scale; s.c = c * scale; s.d = d * scale; s.e = e * scale; s.f = f * scale; }
         /// rectangular clip (axis aligned, in current transform) — used instead of canvas clip()
+        /// canvas clip(): axis-aligned bbox of the current path (all WW clips are rects)
+        public void clip() { float x0 = 1e9f, y0 = 1e9f, x1 = -1e9f, y1 = -1e9f; foreach (var l in path) foreach (var v in l) { x0 = Mathf.Min(x0, v.x); y0 = Mathf.Min(y0, v.y); x1 = Mathf.Max(x1, v.x); y1 = Mathf.Max(y1, v.y); } if (x1 >= x0) s.clip = Rect.MinMaxRect(x0, y0, x1, y1); }
         public void clipRect(float x, float y, float w, float h) { var p0 = T(x, y); var p1 = T(x + w, y + h); s.clip = Rect.MinMaxRect(Mathf.Min(p0.x, p1.x), Mathf.Min(p0.y, p1.y), Mathf.Max(p0.x, p1.x), Mathf.Max(p0.y, p1.y)); }
         Vector2 T(float x, float y) => new Vector2(s.a * x + s.c * y + s.e, s.b * x + s.d * y + s.f);
         float Sc => Mathf.Sqrt(Mathf.Abs(s.a * s.d - s.b * s.c));
@@ -86,6 +124,7 @@ namespace WW
         bool Clipped(out Rect cr) { cr = s.clip ?? default; return s.clip.HasValue; }
         public void fill()
         {
+            if (s.gfill != null) { FillGrad(); return; }
             var col = A(s.fill); if (col.a <= 0.001f) return;
             p.fillColor = col; p.BeginPath(); bool any = false;
             for (int i = 0; i < path.Count; i++) { var l = ClipPoly(path[i]); if (l.Count < 3) continue; p.MoveTo(l[0]); for (int j = 1; j < l.Count; j++) p.LineTo(l[j]); p.ClosePath(); any = true; }
@@ -114,6 +153,7 @@ namespace WW
         }
         public void fillRect(float x, float y, float w, float h)
         {
+            if (s.gfill != null) { beginPath(); rect(x, y, w, h); FillGrad(); beginPath(); return; }
             var col = A(s.fill); if (col.a <= 0.001f) return;
             if (s.b == 0 && s.c == 0) { var p0 = T(x, y); var p1 = T(x + w, y + h); Quad(p0.x, p0.y, p1.x, p1.y, col, col, col, col); return; }
             beginPath(); rect(x, y, w, h); fill(); beginPath();
@@ -173,6 +213,54 @@ namespace WW
                     md.SetNextIndex(a0); md.SetNextIndex(b0); md.SetNextIndex(b1); md.SetNextIndex(a0); md.SetNextIndex(b1); md.SetNextIndex(a1);
                 }
         }
+        // ---- gradient fills: fan-triangulate each subpath (device space) and colour a subdivided grid by sampling the gradient ----
+        void FillGrad()
+        {
+            var g = s.gfill; float al = s.alpha;
+            for (int i = 0; i < path.Count; i++)
+            {
+                var l = ClipPoly(path[i]); int n = l.Count; if (n < 3) continue;
+                Vector2 c0 = Vector2.zero; foreach (var v in l) c0 += v; c0 /= n;
+                int sub = g.radial ? 5 : 3; // grid subdivision per triangle
+                int per = (sub + 1) * (sub + 2) / 2; var md = mgc.Allocate(per * n, sub * sub * 3 * n);
+                int baseV = 0;
+                for (int k = 0; k < n; k++)
+                {
+                    Vector2 A0 = c0, B0 = l[k], C0 = l[(k + 1) % n];
+                    for (int r = 0; r <= sub; r++) for (int q = 0; q <= sub - r; q++)
+                        {
+                            float u = r / (float)sub, v = q / (float)sub; var pt = A0 + (B0 - A0) * u + (C0 - A0) * v;
+                            var col = g.At(pt); col.a *= al; md.SetNextVertex(new Vertex { position = new Vector3(pt.x, pt.y, Vertex.nearZ), tint = col });
+                        }
+                    int Id(int r, int q) { int idx = 0; for (int rr = 0; rr < r; rr++) idx += sub + 1 - rr; return baseV + idx + q; }
+                    for (int r = 0; r < sub; r++) for (int q = 0; q < sub - r; q++)
+                        {
+                            md.SetNextIndex((ushort)Id(r, q)); md.SetNextIndex((ushort)Id(r + 1, q)); md.SetNextIndex((ushort)Id(r, q + 1));
+                            if (q < sub - r - 1) { md.SetNextIndex((ushort)Id(r + 1, q)); md.SetNextIndex((ushort)Id(r + 1, q + 1)); md.SetNextIndex((ushort)Id(r, q + 1)); }
+                            else { md.SetNextIndex((ushort)Id(r, q)); md.SetNextIndex((ushort)Id(r, q)); md.SetNextIndex((ushort)Id(r, q)); }
+                        }
+                    baseV += per;
+                }
+            }
+        }
+        // ---- images ----
+        /// drawImage(img, dx,dy,dw,dh) with optional source uv rect (0..1, y from top)
+        public void drawImage(Texture tex, float x, float y, float w, float h, float u0 = 0, float v0 = 0, float u1 = 1, float v1 = 1)
+        {
+            if (tex == null) return; var col = new Color(1, 1, 1, s.alpha); if (col.a <= 0.001f) return;
+            var p00 = T(x, y); var p10 = T(x + w, y); var p11 = T(x + w, y + h); var p01 = T(x, y + h);
+            var md = mgc.Allocate(4, 6, tex);
+            var r = md.uvRegion; // atlas region
+            Vector2 UV(float u, float v) => new Vector2(r.x + u * r.width, r.y + (1 - v) * r.height);
+            md.SetNextVertex(new Vertex { position = new Vector3(p00.x, p00.y, Vertex.nearZ), tint = col, uv = UV(u0, v0) });
+            md.SetNextVertex(new Vertex { position = new Vector3(p10.x, p10.y, Vertex.nearZ), tint = col, uv = UV(u1, v0) });
+            md.SetNextVertex(new Vertex { position = new Vector3(p11.x, p11.y, Vertex.nearZ), tint = col, uv = UV(u1, v1) });
+            md.SetNextVertex(new Vertex { position = new Vector3(p01.x, p01.y, Vertex.nearZ), tint = col, uv = UV(u0, v1) });
+            md.SetNextIndex(0); md.SetNextIndex(1); md.SetNextIndex(2); md.SetNextIndex(0); md.SetNextIndex(2); md.SetNextIndex(3);
+        }
+        /// image centred at (x,y) of world size w×h (e.g. baked sprite drawn like the canvas original)
+        public void drawImageC(Texture tex, float x, float y, float w, float h) => drawImage(tex, x - w / 2, y - h / 2, w, h);
+        public void setLineDash(float[] d) { }
         // ---- text ----
         public static FontAsset FA(string key)
         {

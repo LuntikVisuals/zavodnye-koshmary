@@ -36,7 +36,7 @@ namespace WW
     public class Killer : Ent
     {
         public float atkCd, swing, lunge, lungeCd = 2, bashCd, wipe, stun, powCd = 12, charge, channel, channelMax = 1, unseen, servoT, count, mergeT; public bool gone;
-        public Surv carry; public P channelTo; public Search search; public bool noInvest; public string half; public P patrolPt;
+        public Surv carry; public Killer partner; public P channelTo; public Search search; public bool noInvest; public string half; public P patrolPt;
     }
     public class Search { public Hide h; public float t; }
     public class Gen { public int id, tx, ty; public float x, y, prog, rep, noiseT, spark; public bool done; public string mgNext; }
