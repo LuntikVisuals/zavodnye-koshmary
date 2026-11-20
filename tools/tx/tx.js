@@ -49,7 +49,7 @@ function E(n,ctx){
   if(n.operator==='||'){if(isBoolish(n.left)&&isBoolish(n.right))return '('+E(n.left)+' || '+E(n.right)+')';return 'jor('+E(n.left)+','+E(n.right)+')'}
   if(isBoolish(n.right)||n.right.type==='Literal'&&typeof n.right.value==='boolean')return '('+B(n.left)+' && '+B(n.right)+')';return 'jand('+E(n.left)+','+E(n.right)+')'}
  case 'ConditionalExpression':return '('+B(n.test)+' ? '+E(n.consequent)+' : '+E(n.alternate)+')';
- case 'AssignmentExpression':{let op=n.operator;if(n.left.type==='ArrayPattern'){const L=n.left.elements.map(e=>E(e));return '('+L.join(',')+')='+(n.right.type==='ArrayExpression'?'('+n.right.elements.map(e=>E(e)).join(',')+')':E(n.right))}if(op==='||='||op==='&&='||op==='??=')return '/*'+op+'*/'+E(n.left)+'='+E(n.right);if(op==='/='&&n.right.type==='Literal'&&Number.isInteger(n.right.value))return E(n.left)+'/='+E(n.right)+'f';const rc=n.left.type==='MemberExpression'&&!n.left.computed?{prop:n.left.property.name}:n.left.type==='Identifier'?(n.left.name==='G'?{cls:'Game'}:{prop:'$'+n.left.name,cls:IF.cls(n.left.name)}):undefined;return E(n.left)+op+E(n.right,rc)}
+ case 'AssignmentExpression':{let op=n.operator;if(n.left.type==='ArrayPattern'){const L=n.left.elements.map(e=>E(e));return '('+L.join(',')+')='+(n.right.type==='ArrayExpression'?'('+n.right.elements.map(e=>E(e)).join(',')+')':E(n.right))}if(op==='||='||op==='&&='||op==='??=')return '/*'+op+'*/'+E(n.left)+'='+E(n.right);if(op==='/='&&n.right.type==='Literal'&&Number.isInteger(n.right.value))return E(n.left)+'/='+E(n.right)+'f';if(n.left.type==='MemberExpression'&&!n.left.computed&&/^on[a-z]+$/.test(n.left.property.name)&&/Function/.test(n.right.type)&&!n.right.params.length)n.right.params=[{type:'Identifier',name:'_e'}];const rc=n.left.type==='MemberExpression'&&!n.left.computed?{prop:n.left.property.name}:n.left.type==='Identifier'?(n.left.name==='G'?{cls:'Game'}:{prop:'$'+n.left.name,cls:IF.cls(n.left.name)}):undefined;return E(n.left)+op+E(n.right,rc)}
  case 'SequenceExpression':return n.expressions.map(e=>E(e)).join(', ');
  case 'MemberExpression':{
   if(n.object.type==='Identifier'&&n.object.name==='Math'&&!n.computed){if(n.property.name==='PI')return 'PI';return 'Math.'+n.property.name}
@@ -60,7 +60,7 @@ function E(n,ctx){
  case 'CallExpression':{const cal=n.callee;const pushP=cal.type==='MemberExpression'&&!cal.computed&&cal.property.name==='push'&&cal.object.type==='MemberExpression'&&!cal.object.computed?cal.object.property.name:null;const args=n.arguments.map(a=>pushP&&a.type==='ObjectExpression'?E(a,{cls:IF.cls(pushP+'_e')}):a.type==='SpreadElement'?'/*...*/'+E(a.argument):(a.type==='FunctionExpression'||a.type==='ArrowFunctionExpression')?fnExpr(a):E(a));
   if(cal.type==='MemberExpression'&&!cal.computed){const on=cal.object,m=cal.property.name;
    if(on.type==='Identifier'&&on.name==='Math'){if(m==='random')return 'random()';return (MATH[m]||'Math.'+m)+'('+args.join(',')+')'}
-   if(on.type==='Identifier'&&on.name==='performance'&&m==='now')return 'now()';if(on.type==='Identifier'&&on.name==='Date'&&m==='now')return 'dateNow()';if(on.type==='Identifier'&&on.name==='Object'){return 'Obj_'+m+'('+args.join(',')+')'}
+   if(on.type==='Identifier'&&on.name==='performance'&&m==='now')return 'now()';if(on.type==='Identifier'&&on.name==='Date')return 'JDate.'+m+'('+args.join(',')+')';if(on.type==='Identifier'&&on.name==='Object'){return 'Obj_'+m+'('+args.join(',')+')'}
    if(on.type==='Identifier'&&on.name==='JSON'){return 'Json.'+(m==='stringify'?'Write':'Parse')+'('+args.join(',')+')'}
    if(on.type==='Identifier'&&on.name==='Array'&&m==='isArray')return '('+args[0]+' is System.Collections.IList)';
    const o=E(on);
@@ -83,7 +83,7 @@ function E(n,ctx){
    let fq=f;if(!LOCALS.has(f)&&!GENF.has(f)){if(GI.has(f))fq='G.'+f;else if(GST.has(f))fq='Game.'+f}
    return fq+'('+args.join(',')+')'}
   return '/*CALL*/'+E(cal)+'('+args.join(',')+')'}
- case 'NewExpression':{const f=E(n.callee);const args=n.arguments.map(a=>E(a));if(f==='Array')return 'new float['+args[0]+']';if(f==='Set')return 'new HashSet<object>('+args.join(',')+')';if(f==='Map')return 'new Dictionary<object,object>()';return 'new '+f+'('+args.join(',')+')'}
+ case 'NewExpression':{const f=E(n.callee);const args=n.arguments.map(a=>E(a));if(f==='Array')return 'new float[(int)('+args[0]+')]';if(f==='Date')return 'new JDate('+args.join(',')+')';if(f==='Set')return 'new HashSet<object>('+args.join(',')+')';if(f==='Map')return 'new Dictionary<object,object>()';return 'new '+f+'('+args.join(',')+')'}
  case 'ArrowFunctionExpression':case 'FunctionExpression':return fnExpr(n);
  case 'SpreadElement':return '/*SPREAD*/'+E(n.argument);
  default:return '/*?'+n.type+'*/';
@@ -99,7 +99,7 @@ function fnExpr(n){let pre='';const ps=n.params.map((p,i)=>{if(p.type==='Identif
  if(n.body.type!=='BlockStatement'&&/Sequence|Conditional|Logical/.test(n.body.type)&&n.__stmt)return '('+ps.join(',')+')=>{'+S({type:'ExpressionStatement',expression:n.body})+'}';if(n.body.type==='SequenceExpression')return '('+ps.join(',')+')=>{'+S({type:'ExpressionStatement',expression:n.body})+'}';
  if(n.body.type!=='BlockStatement')return '('+ps.join(',')+')=>'+E(n.body);
  return '('+ps.join(',')+')=>{'+pre+n.body.body.map(S).join('')+'}'}
-function declType(d,isFor){const i=d.init;if(!i)return (SIGS.__var&&SIGS.__var[d.id.name])||'float';
+function declType(d,isFor){const i=d.init;if(!i||(i.type==='Literal'&&i.value===null)){const a=LASSIGN[d.id.name];if(a)return a;if(!i)return (SIGS.__var&&SIGS.__var[d.id.name])||'float'}
  if(i.type==='Literal'&&typeof i.value==='number')return isFor&&Number.isInteger(i.value)?'int':'float';
  if(i.type==='UnaryExpression'&&i.operator==='-'&&i.argument.type==='Literal')return isFor?'int':'float';
  if(i.type==='Literal'&&i.value===null)return 'object';
@@ -113,8 +113,9 @@ let DN=0;function V(d,isFor){if(d.id.type==='ArrayPattern')return 'var ('+d.id.e
 function localFn(nm,f){const sg=SIGS[nm]||{};const inf=paramTypes(nm,f);SCOPE.push({});const ps=f.params.map((p,i)=>{let pn=p.type==='AssignmentPattern'?p.left.name:p.name;if(KW.has(pn))pn='@'+pn;const t=(sg.p&&sg.p[i])||inf[i];SCOPE[SCOPE.length-1][pn]=t;let def='';if(p.type==='AssignmentPattern')def='='+E(p.right);else if(CALLS[nm]&&CALLS[nm].minArgs<=i)def=t==='float'?'=float.NaN':t==='bool'?'=false':'=null';return t+' '+pn+def});
  const r=sg.r||retType(f);const _cr=CURRET;CURRET=r;const body=f.body.type==='BlockStatement'?'{'+f.body.body.map(S).join('')+'}':(r==='void'?'{'+E(f.body)+';}':'=>'+E(f.body)+';');SCOPE.pop();CURRET=_cr;
  return r+' '+nm+'('+ps.join(',')+')'+body}
-let ALIAS=null,CURRET='void';function retType(f){GRADV=new Set();(function w(n){if(!n||typeof n!=='object')return;if(n.type==='VariableDeclarator'&&n.init&&n.init.type==='CallExpression'&&n.init.callee.property&&/create\w*Gradient/.test(n.init.callee.property.name))GRADV.add(n.id.name);for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(f.body);if(f.body.type!=='BlockStatement'){const b=f.body;return isBoolish(b)?'bool':(b.type==='Literal'&&typeof b.value==='string'||b.type==='TemplateLiteral')?'string':'float'}
- let r='void';(function w(n){if(!n||typeof n!=='object')return;if(n.type==='FunctionExpression'||n.type==='ArrowFunctionExpression'||n.type==='FunctionDeclaration')return;if(n.type==='ReturnStatement'&&n.argument&&!(n.argument.type==='CallExpression'&&(n.argument.callee.type==='Identifier'&&ALIAS&&n.argument.callee.name===ALIAS||n.argument.callee.type==='MemberExpression'&&n.argument.callee.object.name===ALIAS))){const a=n.argument;let t=isBoolish(a)?'bool':(a.type==='Literal'&&typeof a.value==='string'||a.type==='TemplateLiteral')?'string':(a.type==='ObjectExpression')?'JO':(a.type==='Identifier'&&GRADV.has(a.name))?'Grad':(a.type==='Literal'&&a.value===null)?null:'float';if(t&&(r==='void'||r==='float'))r=t}for(const k in n){if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])}})(f.body);return r}
+function infT(a){let t=IF.typeOf(a,'O__none');if(!t||t==='O__none')return null;if(t[0]==='@'){t=IF.resolve(t.slice(1));if(!t||t[0]==='@'||t==='object')return null}if(t==='List<?>')return null;if(/^List<.*[@?]/.test(t))return 'List<object>';if(t==='Delegate')return null;return t}
+let ALIAS=null,CURRET='void',RETLV={};function retType(f){if(f.body.type!=='BlockStatement'){const b=f.body;if(isBoolish(b))return 'bool';const it=infT(b);if(it)return it}GRADV=new Set();const LV={};(function w(n){if(!n||typeof n!=='object')return;if(n.type==='VariableDeclarator'&&n.id.type==='Identifier'&&n.init){const t=infT(n.init);if(t)LV[n.id.name]=t}for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(f.body);RETLV=LV;(function w(n){if(!n||typeof n!=='object')return;if(n.type==='VariableDeclarator'&&n.init&&n.init.type==='CallExpression'&&n.init.callee.property&&/create\w*Gradient/.test(n.init.callee.property.name))GRADV.add(n.id.name);for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(f.body);if(f.body.type!=='BlockStatement'){const b=f.body;return isBoolish(b)?'bool':(b.type==='Literal'&&typeof b.value==='string'||b.type==='TemplateLiteral')?'string':'float'}
+ let r='void';(function w(n){if(!n||typeof n!=='object')return;if(n.type==='FunctionExpression'||n.type==='ArrowFunctionExpression'||n.type==='FunctionDeclaration')return;if(n.type==='ReturnStatement'&&n.argument&&!(n.argument.type==='CallExpression'&&(n.argument.callee.type==='Identifier'&&ALIAS&&n.argument.callee.name===ALIAS||n.argument.callee.type==='MemberExpression'&&n.argument.callee.object.name===ALIAS))){const a=n.argument;let t=isBoolish(a)?'bool':(a.type==='Literal'&&typeof a.value==='string'||a.type==='TemplateLiteral')?'string':(a.type==='ObjectExpression')?(IF.KEYS[IF.cls(CURFN+'_r')]?IF.cls(CURFN+'_r'):'JO'):(a.type==='Identifier'&&GRADV.has(a.name))?'Grad':(a.type==='Identifier'&&RETLV[a.name])?RETLV[a.name]:(a.type==='Literal'&&a.value===null)?null:infT(a)||'float';if(t&&(r==='void'||(r==='float'&&t!=='float')))r=t}for(const k in n){if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])}})(f.body);return r}
 function S(n){
  switch(n.type){
  case 'ExpressionStatement':{const x=n.expression;if(x.type==='SequenceExpression')return x.expressions.map(e=>S({type:'ExpressionStatement',expression:e})).join('');
@@ -144,23 +145,35 @@ function S(n){
  }
 }
 function Sb(n){return n.type==='BlockStatement'?S(n):'{'+S(n)+'}'}
-let CURFN='';function method(name,f,cname){CURFN=name;const sg=SIGS[name]||{};LOCALS=collectLocals(f);CURP=f.params.map(p=>p.type==='AssignmentPattern'?p.left.name:p.name);const inf=paramTypes(name,f);SCOPE.push({});
+let CURFN='',LASSIGN={};function scanAssign(f){const R={};(function w(n){if(!n||typeof n!=='object')return;if(Array.isArray(n)){n.forEach(w);return}if(n.type==='AssignmentExpression'&&n.operator==='='&&n.left.type==='Identifier'&&!R[n.left.name]){const t=infT(n.right)||litType(n.right);if(t&&t!=='arr'&&!/^Action/.test(t))R[n.left.name]=t}for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(f.body);return R}
+function method(name,f,cname){CURFN=name;LASSIGN=scanAssign(f);const sg=SIGS[name]||{};LOCALS=collectLocals(f);CURP=f.params.map(p=>p.type==='AssignmentPattern'?p.left.name:p.name);const inf=paramTypes(name,f);SCOPE.push({});
  const ps=f.params.map((p,i)=>{let pn=p.type==='AssignmentPattern'?p.left.name:p.name;if(KW.has(pn))pn='@'+pn;const t=(sg.p&&sg.p[i])||inf[i];SCOPE[SCOPE.length-1][pn]=t;let def='';
   if(p.type==='AssignmentPattern')def='='+E(p.right);else if((sg.opt!==undefined&&i>=sg.opt)||(sg.opt===undefined&&CALLS[name]&&CALLS[name].minArgs<=i))def=t==='float'?'=float.NaN':t==='bool'?'=false':t==='int'?'=0':'=null';return t+' '+pn+def});
  const r=sg.r||retType(f);CURRET=r;const st=spec.instance?'public ':'public static ';
  const res='        '+st+r+' '+cname+'('+ps.join(', ')+')\n        {\n'+(f.body.type==='BlockStatement'?f.body.body.map(S).join('\n'):'return '+E(f.body)+';')+'\n        }\n';SCOPE.pop();return res}
 const CALLS={};
 function collectCalls(root){(function w(n){if(!n||typeof n!=='object')return;if(Array.isArray(n)){n.forEach(w);return}
- if(n.type==='CallExpression'&&n.callee.type==='Identifier'){const c=CALLS[n.callee.name]||(CALLS[n.callee.name]={minArgs:99,types:[]});c.minArgs=Math.min(c.minArgs,n.arguments.length);n.arguments.forEach((a,i)=>{const t=litType(a);if(t)(c.types[i]=c.types[i]||new Set()).add(t)})}
+ if(n.type==='CallExpression'&&n.callee.type==='Identifier'){const c=CALLS[n.callee.name]||(CALLS[n.callee.name]={minArgs:99,types:[]});c.minArgs=Math.min(c.minArgs,n.arguments.length);n.arguments.forEach((a,i)=>{let t=litType(a);if(!t){const u=infT(a);if(u&&!/^O_/.test(u))t=u}if(t)(c.types[i]=c.types[i]||new Set()).add(t)})}
  for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(root)}
 function litType(a){if(a.type==='Literal'&&typeof a.value==='string'||a.type==='TemplateLiteral')return 'string';if(a.type==='Literal'&&typeof a.value==='number')return 'float';if(a.type==='UnaryExpression'&&a.operator==='-')return 'float';if(a.type==='ArrayExpression')return a.elements.length&&a.elements.every(e=>e&&NUMISH(e))?'float[]':'arr';if(a.type==='ArrowFunctionExpression'||a.type==='FunctionExpression')return a.params.length?'Action<float>':'Action';if(a.type==='Literal'&&typeof a.value==='boolean')return 'bool';if(a.type==='BinaryExpression'&&BOOLOPS.has(a.operator))return 'bool';return null}
 function membersOf(f,pn){const S=new Set();(function w(n){if(!n||typeof n!=='object')return;if(Array.isArray(n)){n.forEach(w);return}if(n.type==='MemberExpression'&&!n.computed&&n.object.type==='Identifier'&&n.object.name===pn)S.add(n.property.name);for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(f.body);return S}
 const CHP=new Set(['skin','hair','col2','eye','fx','msStage','skinId','nick','sur','title','pas','abil','pow','base','noItems']),ENTP=new Set(['x','y','face','state','ch','moving','hp','stun','carry','bot','ai','kind','r','invis','cocoon']);
+const CTXP=new Set(['beginPath','fillRect','arc','fill','stroke','save','restore','translate','rotate','moveTo','lineTo','ellipse','fillText','createRadialGradient','createLinearGradient','strokeRect','closePath','quadraticCurveTo','bezierCurveTo','measureText','clip']);
+const DOMP=new Set(['classList','innerHTML','appendChild','onclick','style','textContent','className','querySelector','querySelectorAll','getContext','children','firstChild','remove','addEventListener','dataset','onpointerdown','parentNode','insertBefore','removeChild','scrollTop','getBoundingClientRect','focus','blur','value','disabled','outerHTML','prepend','append','setAttribute','offsetWidth','clientWidth']);
+const DATEP=new Set(['getFullYear','getMonth','getDate','getDay','getHours','getMinutes','getTime','setHours','setDate']);
+let CANDS=null;function structType(ms){const M=[...ms].filter(m=>m!=='length');if(!M.length)return null;
+ if(M.some(m=>CTXP.has(m)))return 'Cv';if(M.some(m=>DATEP.has(m)))return 'JDate';if(M.some(m=>DOMP.has(m)))return 'El';
+ if(!CANDS){CANDS=[];const EXJ=JSON.parse(fs.readFileSync(__dirname+'/existing.json'));let F='';try{F=fs.readFileSync('/workspace/ww-native/Assets/Gen~/Fields.g.cs','utf8')}catch(e){}
+  for(const c of ['Ent','Ch','Gen','Game','Hide','Door','Item','Fx','Noise','Gate','Trap','Vent','AI','Tier','Abil','Lamp','Room','Decoy','Note','Msg','Act','Chan']){const k=new Set(EXJ[c]||[]);for(const m of F.matchAll(new RegExp('// F '+c+' (\\w+)','g')))k.add(m[1]);CANDS.push([c,k])}
+  for(const c in IF.KEYS)CANDS.push([c,IF.KEYS[c]])}
+ let best=null,bs=0;for(const [c,k] of CANDS){if(!M.every(m=>k.has(m)))continue;const sc=M.length/k.size+(c[0]!=='O'?0.01:0);if(sc>bs){bs=sc;best=c}}return best}
 function usesMember(f,pn){let u=false;(function w(n){if(u||!n||typeof n!=='object')return;if(Array.isArray(n)){n.forEach(w);return}if(n.type==='MemberExpression'&&!n.computed&&n.object.type==='Identifier'&&n.object.name===pn&&n.property.name!=='length')u=true;for(const k in n)if(k!=='type'&&n[k]&&typeof n[k]==='object')w(n[k])})(f.body);return u}
-function paramTypes(name,f){const c=CALLS[name];return f.params.map((p,i)=>{const pn=p.type==='AssignmentPattern'?p.left.name:p.name;let t=PT[pn];
-  if(t&&/^(Surv|Killer|Ent|Ch|Gen)$/.test(t)&&/^(s|k|e|g|kk|sv)$/.test(pn)&&!usesMember(f,pn))t=null;
-  if(c&&c.types[i]&&c.types[i].size===1){const ct=[...c.types[i]][0];if(ct!=='arr'&&!(t&&ct==='float'&&t!=='string'))t=t&&ct==='float'&&/^(string)$/.test(t)?t:(t&&!/^(float|string|bool)$/.test(t)?t:ct)}
-  if(!t||t==='float'){const ms=membersOf(f,pn);if([...ms].some(m=>CHP.has(m))&&!ms.has('x'))t='Ch';else if([...ms].some(m=>ENTP.has(m)))t='Ent';}
+function paramTypes(name,f){const c=CALLS[name];return f.params.map((p,i)=>{const pn=p.type==='AssignmentPattern'?p.left.name:p.name;let t=null;
+  const ms=membersOf(f,pn);if(ms.size){const st=structType(ms);if(st)t=st}
+  if(!t&&c&&c.types[i]&&c.types[i].size===1){const ct=[...c.types[i]][0];if(ct!=='arr')t=ct}
+  if(!t)t=PT[pn];
+  if(t&&/^(Surv|Killer|Ent|Ch|Gen)$/.test(t)&&/^(s|k|e|g|kk|sv)$/.test(pn)&&!ms.size)t=null;
+  if(!t&&ms.size){if([...ms].some(m=>CHP.has(m))&&!ms.has('x'))t='Ch';else if([...ms].some(m=>ENTP.has(m)))t='Ent';}
   if(p.type==='AssignmentPattern')t=t||litType(p.right);return t||'float'})}
 // collect (whole program parsed + scanned for inference; generation for spec.files)
 const ORDER=require('./order.json');const ASTS={};
@@ -180,7 +193,7 @@ for(const fn of spec.files){const ast=ASTS[fn];
 const want=spec.fns==='all'?null:new Set(spec.fns);const skip=new Set(spec.skip||[]);const skipPatch=new Set(spec.skipPatch||[]);
 const cnt={};const BODY={};const INIT={};const FINALSIG={};const PATCHED=new Set(fns.filter(x=>x.patch&&(!want||want.has(x.name))&&!skipPatch.has(x.file+':'+x.name)).map(x=>x.name));
 for(const x of fns)if(!x.raw&&!x.vdecl)GENF.add(x.name);
-function topVar(d){const nm=d.id.name;const N=KW.has(nm)?'@'+nm:nm;const i=d.init;let t;
+function topVar(d){const nm=d.id.name;const N=KW.has(nm)?'@'+nm:nm;const i=d.init;let t;if(spec.gtypes&&spec.gtypes[nm])return 'public static '+spec.gtypes[nm]+' '+N+(i&&!(i.type==='Literal'&&i.value===null)?'='+E(i):'')+';';
  if(!i){t=IF.resolve('$'+nm);return 'public static '+t+' '+N+';'}
  if(i.type==='Literal'&&typeof i.value!=='object'||i.type==='TemplateLiteral'||(i.type==='UnaryExpression'&&i.argument.type==='Literal')){t=typeof i.value==='string'||i.type==='TemplateLiteral'?'string':typeof i.value==='boolean'?'bool':'float';const vt=IF.resolve('$'+nm);if(t==='float'&&vt!=='float'&&vt!=='object')t=vt;return 'public static '+t+' '+N+'='+E(i)+';'}
  if(i.type==='ObjectExpression'){
@@ -204,7 +217,7 @@ for(const x of fns){if(skip.has(x.name)||skip.has(x.file+':'+x.name))continue;
 let tail='';for(const k in cnt){tail+='        // final layer: '+k+' -> '+k+'__'+cnt[k]+'\n';if(FINALSIG[k])tail+='        public static '+FINALSIG[k].r+' '+k+'('+FINALSIG[k].ps+') '+(FINALSIG[k].r==='void'?'':'=> ')+(FINALSIG[k].r==='void'?'{ '+k+'__'+cnt[k]+'('+FINALSIG[k].as+'); }':k+'__'+cnt[k]+'('+FINALSIG[k].as+');')+'\n'}
 const HDR='// AUTO-TRANSLATED from the v4.0.1 JS by tools/tx/tx.js (spec '+process.argv[2].split('/').pop()+'). Do not hand-edit: fix via the spec "rep" list or the transpiler.\n#pragma warning disable CS0162,CS0219,CS0168,CS0649,CS0414\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\nusing UnityEngine;\nusing static WW.JS;\nusing static WW.M;\nusing static WW.TX;\nusing static WW.DB;\nusing static WW.Dr;\nnamespace WW\n{\n';
 function fixT(t){if(!t)return 'object';if(t[0]==='@'){t=IF.resolve(t.slice(1));if(!t||t[0]==='@')return 'object'}const m=t.match(/^List<(.*)>$/);if(m)return 'List<'+fixT(m[1])+'>';if(/^O_/.test(t)){const p=t.slice(2);if(IF.MAPS.has(p))return 'Dictionary<string,O_'+p+'_e>';if(!IF.KEYS[t])return 'object'}return t}
-const CL=spec.cls||'W';const OD=spec.outDir||'/workspace/ww-native/Assets/Scripts/Gen/';
+const CL=spec.cls||'W';const OD=spec.outDir||'/workspace/ww-native/Assets/Gen~/';
 function applyRep(t){t=t.replace(/(?<![\w"\\])\$(?=[A-Za-z_(;)\],=}])/g,'S_');for(const [a,b] of (spec.rep||[])){if(!t.includes(a))continue;t=t.split(a).join(b)}return t}
 let total=0;const allRep=(spec.rep||[]).map(r=>r[0]);let joined='';
 for(const f of spec.files){const b=(BODY[f]||[]).join('');const ini=(INIT[f]||[]);if(!b&&!ini.length)continue;

@@ -46,6 +46,7 @@ namespace WW
         readonly List<List<Vector2>> path = new List<List<Vector2>>(); readonly List<bool> closed = new List<bool>(); List<Vector2> cur; Vector2 last;
         public static Dictionary<string, FontAsset> fonts = new Dictionary<string, FontAsset>();
         public float scale = 1; // device px per css px (root)
+        public El canvasEl; public El canvas => canvasEl;
 
         public void Begin(MeshGenerationContext m, float rootScale)
         {

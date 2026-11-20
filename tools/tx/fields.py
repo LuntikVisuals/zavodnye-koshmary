@@ -3,12 +3,21 @@ import re,subprocess,json,os,collections
 SRC='/workspace/horror-src/'
 js=''.join(open(SRC+f).read() for f in json.load(open('/workspace/ww-native/tools/tx/order.json')))
 out=subprocess.run(['bash','/workspace/ww-native/tools/qc.sh'],capture_output=True,text=True).stdout
-FP='/workspace/ww-native/Assets/Scripts/Gen/Fields.g.cs'
+FP='/workspace/ww-native/Assets/Gen~/Fields.g.cs'
 cur=collections.defaultdict(dict)
 if os.path.exists(FP):
     for m in re.finditer(r'// F (\w+) (\w+) ([\w<>\[\]]+)',open(FP).read()): cur[m.group(1)][m.group(2)]=m.group(3)
-CLS={'Surv':'Ent','Killer':'Ent','Ent':'Ent','Ch':'Ch','Game':'Game','Gen':'Gen','Fx':'Fx','Hide':'Hide','Item':'Item','Noise':'Noise','Door':'Door','Stats':'Stats','AI':'AI','Gate':'Gate','Trap':'Trap','Decoy':'Decoy','Msg':'Msg','Act':'Act','Chan':'Chan','ItemSlot':'ItemSlot','Vent':'Vent','Lamp':'Lamp','Jump':'Jump','Room':'Room'}
+CLS={'Surv':'Ent','Killer':'Ent','Ent':'Ent','Tier':'Tier','Abil':'Abil','Minigame':'Minigame','Ch':'Ch','Game':'Game','Gen':'Gen','Fx':'Fx','Hide':'Hide','Item':'Item','Noise':'Noise','Door':'Door','Stats':'Stats','AI':'AI','Gate':'Gate','Trap':'Trap','Decoy':'Decoy','Msg':'Msg','Act':'Act','Chan':'Chan','ItemSlot':'ItemSlot','Vent':'Vent','Lamp':'Lamp','Jump':'Jump','Room':'Room'}
+PROPS=json.load(open('/workspace/ww-native/tools/tx/props.json'))
+def fixT(t):
+    if not t or t.startswith('@'): return 'object'
+    m=re.match(r'^List<(.*)>$',t)
+    if m: return 'List<'+fixT(m.group(1))+'>'
+    return t
 def infer(name):
+    if name in PROPS: return fixT(PROPS[name])
+    return infer0(name)
+def infer0(name):
     vals=re.findall(r'\.'+name+r'\s*(?:=(?!=)|\+=|-=)\s*([^;,)}\n]{0,40})',js)
     ts=collections.Counter()
     for v in vals:
@@ -32,7 +41,7 @@ for m in re.finditer(r"'([\w.]+)' does not contain a definition for '(\w+)'",out
     cur[c][f]=infer(f);new+=1
 src='// Extra members the v3.x/v4.x JS added to runtime objects (auto-collected by tools/tx/fields.py; types inferred from JS assignments).\n#pragma warning disable CS0649\nusing System.Collections.Generic;\nnamespace WW\n{\n'
 for c,fs in sorted(cur.items()):
-    kw={'Ent':'public abstract partial class Ent','Game':'public partial class Game','Ch':'public partial class Ch'}.get(c,'public partial class '+c)
+    kw={'Ent':'public abstract partial class Ent'}.get(c,'public partial class '+c)
     src+='    '+kw+'\n    {\n'+''.join(f'        public {t} {("@"+n) if n in ("base","params","object","string","out","ref","is","lock","event","fixed","checked") else n}; // F {c} {n} {t}\n' for n,t in sorted(fs.items()))+'    }\n'
 src+='}\n'
 open(FP,'w').write(src);print('new fields',new)

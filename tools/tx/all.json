@@ -275,5 +275,12 @@
 "randomFloor": "M.randomFloor"
 },
 "initSkip": "^(HUNTERS|KILLERS)\\.Add\\(|^(HMAP|KMAP)\\.\\w+=|^(HMAP|KMAP)\\[",
-"rep": []
+"rep": [],
+"gtypes": {
+"ctx": "Cv",
+"S": "O_DEF_SAVE",
+"G": "Game",
+"MG": "Minigame",
+"you": "Ent"
+}
 }
