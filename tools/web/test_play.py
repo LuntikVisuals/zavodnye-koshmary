@@ -13,10 +13,19 @@ ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HARN=open(os.path.join(ROOT,'tools/web/harness.js')).read()
 MAPS=['pizza','park','anime','winslow','aqua']
 PORT=int(os.environ.get('WW_PORT','7792'))
-SHARD=os.environ.get('WW_SHARD','0/1'); SH_I,SH_N=map(int,SHARD.split('/'))
+SHARD=os.environ.get('WW_SHARD','0/1'); SH_I,SH_N=map(int,SHARD.split('/')); SKIP=int(os.environ.get('WW_SKIP','0'))
 def new():
+    for attempt in range(4):
+        try: return new1()
+        except Exception as e:
+            print('   (restart player: %r)'%e,flush=True); time.sleep(3)
+    return new1()
+def new1():
     p=ww.launch(1280,720,1,port=PORT,log='logs/play_%d_%d.log'%(PORT,int(time.time())))
-    w=ww.WW(PORT); w.wait(30); w.ev(HARN); return p,w
+    w=ww.WW(PORT)
+    try: w.wait(30); w.ev(HARN)
+    except Exception: p.kill(); raise
+    return p,w
 def run(w,o,maxsteps=12000,chunk=1500,render=60):
     info=w.ev('__T.start(%s)'%json.dumps(o))
     if isinstance(info,dict) and info.get('error'): return {'o':o,'err':info}
@@ -55,6 +64,8 @@ def main():
     res=[];bad=[];t0=time.time();per=0
     for idx,(suite,o) in enumerate(suites(names,K,H)):
         if idx%SH_N!=SH_I: continue
+        nsh=locals().get('nsh',0)+1
+        if nsh<=SKIP: continue
         if per>=40:
             rc=stop(w,p); p,w=new(); per=0
         try: r=run(w,o)
