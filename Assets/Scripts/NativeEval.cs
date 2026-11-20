@@ -23,7 +23,9 @@ namespace WW
                 var o = Realm.Global.Get(PK.Of("WWREC"));
                 if (!(o.o is JsObject)) { o = JsObject.New(); Realm.Global.Set(PK.Of("WWREC"), o); }
                 R.Set(o, PK.Of(m.Groups[1].Value), m.Groups[2].Value);
-                return default;
+                // the rest of the record script: ";window.wwRecLoaded&&window.wwRecLoaded('id');" (+ the loader's //# sourceURL comment)
+                var rest = Regex.Replace(src.Substring(m.Index + m.Length), @"//[^\n]*", "");
+                return rest.Trim().Trim(';').Length == 0 ? default : new P(rest).Program();
             }
             if (src.Contains("window.__T={")) return default;          // the autoplay harness is precompiled (testkit)
             m = Iife.Match(src);

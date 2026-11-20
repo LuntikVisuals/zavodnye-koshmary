@@ -31,8 +31,8 @@ out['roundGens']={m:sorted(v) for m,v in used.items()}; out['gensInCentre']=bad
 print('GEN_T',out['GEN_T']); print('moves',out['moves']); print('used in rounds',out['roundGens']); print('IN CENTRE:',bad)
 # 2) notes
 out['notes']={'NOTES':w.ev('NOTES.length'),'ZK.NOTES':w.ev('ZK.NOTES.length'),'saved':w.ev('ZK.S.notes.length')}; print('notes',out['notes'])
-# 3) audio
-w.ev('AU.init()')
+# 3) audio (a tap first: audio unlocks on a user gesture, as in the WebView)
+w.tap(640,700); w.wait(10)
 r=w.ev('v38PlayLine("j_hit1",1).txt')   # the game's own call (top-level let is not visible to the test eval, so probe separately)
 vo={}
 for vid in ['j_hit1','e_catch1','e_win','j_box']:
@@ -41,11 +41,10 @@ for vid in ['j_hit1','e_catch1','e_win','j_box']:
 out['voice']={'txt':r,'probe':vo}
 recs={}
 for rid in ['r_imbox','r_weasel','r_fairy','r_gone','r_rag','r_carnies','r_pumpkin']:
-    w.ev('REC.preview=null'); w.ev('recPreview("%s")'%rid); w.wait(100)
-    w.wait(100)
-    recs[rid]={'b64':bool(w.ev('!!(window.WWREC&&window.WWREC.%s)'%rid)),'err':w.ev('!!REC.err.%s'%rid),'preview':w.ev('REC.preview&&REC.preview.id'),
-               't':w.ev('REC.el&&REC.el.currentTime'),'dur':w.ev('REC.el&&REC.el.duration'),'paused':w.ev('REC.el&&REC.el.paused'),'elErr':w.ev('REC.el&&REC.el.error')}
-    w.ev('recPause()')
+    w.ev('recPreview("%s")'%rid); w.wait(40)
+    t1=w.ev('REC.el&&REC.el.currentTime'); w.wait(20)
+    recs[rid]={'t1':t1,'t2':w.ev('REC.el&&REC.el.currentTime'),'dur':w.ev('REC.el&&REC.el.duration'),'paused':w.ev('REC.el&&REC.el.paused'),'elErr':w.ev('REC.el&&REC.el.error')}
+    w.ev('recPreview("%s")'%rid)   # second press = stop (as in the shop)
 out['records']=recs; print('voice',out['voice']); print('records',recs)
 st=w.stats(); out['stats']=st; print('stats errors',st.get('errors'))
 w.quit(); out['quitRc']=p.wait(20); print('quit rc',out['quitRc'])
