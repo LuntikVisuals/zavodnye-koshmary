@@ -8,7 +8,7 @@ window.__T={
     const ZK=Z(),S=ZK.S;this.errs=[];
     window.__noIntro=1;window.__noVoice=1;window.__noStreak=1;window.__noLoad=1;
     window.__forceMap=o.map;window.__forceKiller=o.killer;window.__forcePartner=o.partner;window.__forceTeam=o.team||'1v4';
-    if(o.surv)S.sel.h=o.surv; if(o.pk)S.sel.k=o.pk;
+    if(o.surv){S.sel.h=o.surv;if(!S.unl.h.includes(o.surv))S.unl.h.push(o.surv)} if(o.pk){S.sel.k=o.pk;if(!S.unl.k.includes(o.pk))S.unl.k.push(o.pk)}
     S.set.diff=o.diff===undefined?1:o.diff; S.rank.mode=o.ranked?'ranked':'casual'; S.set.team=o.team||'1v4';
     if(ZK.mode!=='menu')ZK.setMode('menu');
     ZK.startNight(o.role,o.opt||{});

@@ -13,3 +13,4 @@ shots/raw/
 tools/jsc/node_modules/
 ArtBaked/
 build/
+.utmp/
