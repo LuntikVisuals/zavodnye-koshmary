@@ -107,6 +107,8 @@ c.fillCol="rgba(0,0,0,.6)";c.beginPath();c.arc(x,y,9,0,TAU);c.fill();c.strokeCol
         {
 var s=k.carry;c.save();c.translate(k.x,k.y);c.rotate(k.face);c.fillCol=s.ch.col;c.beginPath();c.ellipse(-2,0,6,14,0,0,TAU);c.fill();c.fillCol=s.ch.skin;c.beginPath();c.arc(-2,-13,5,0,TAU);c.fill();c.restore();
         }
+        public static void drawSurvTop(Cv c, Surv s, float t) => drawSurvTopBase(c, s, t);
+        public static void drawKillTop(Cv c, Killer k, float t) => drawKillTopBase(c, k, t);
         public static void drawSurvTopBase(Cv c, Surv s, float t)
         {
 

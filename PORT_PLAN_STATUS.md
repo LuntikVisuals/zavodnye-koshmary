@@ -29,3 +29,7 @@
 5. DomView renderer (UI Toolkit) + tools/css2uss.py from a.html CSS.
 6. Runtime debug, fix quit segfault, notes 0/25 vs 0/26, button icons.
 7. Android perf + APK, bot soak tests all maps/roles, comparison shots, gameplay video.
+
+## Build sanity
+- `bash tools/qc_unity.sh` = compile check of what Unity actually builds (excludes Gen~): currently 0 errors
+  (old hand-port + DrawStubs fallbacks still in place). `bash tools/qc.sh` includes Gen~ (≈11.2k errors).
