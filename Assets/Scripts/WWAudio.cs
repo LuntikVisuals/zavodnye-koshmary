@@ -426,7 +426,11 @@ namespace WW
 
         // ------------ audio thread ------------
         static float[] mixL = new float[B], mixR = new float[B]; static int mixPos = B;
-        public static void Render(float[] data, int channels)
+        static readonly object renderLock = new object();
+        // called by the audio device thread (OnAudioFilterRead) and, while no device callbacks arrive yet, by the main thread (PumpSilent):
+        // the graph is not thread-safe, so only one renderer at a time (a concurrent Block() corrupted the node dictionary -> endless loop, hang on quit)
+        public static void Render(float[] data, int channels) { lock (renderLock) RenderLocked(data, channels); }
+        static void RenderLocked(float[] data, int channels)
         {
             int frames = data.Length / channels; int o = 0;
             for (int f = 0; f < frames; f++)

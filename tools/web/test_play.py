@@ -3,6 +3,12 @@
 every survivor as player, team 2v6, ranked, difficulties, Halloween event. Renders a frame every N steps.
 Usage: test_play.py [suite ...]   suites: skill kplayer surv modes"""
 import ww, json, sys, os, time, random
+QUIT_SLOW=[]
+def stop(w,p):
+    w.quit()
+    try: return p.wait(60)
+    except Exception:
+        QUIT_SLOW.append(1); p.kill(); return 'killed'
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HARN=open(os.path.join(ROOT,'tools/web/harness.js')).read()
 MAPS=['pizza','park','anime','winslow','aqua']
@@ -50,7 +56,7 @@ def main():
     for idx,(suite,o) in enumerate(suites(names,K,H)):
         if idx%SH_N!=SH_I: continue
         if per>=40:
-            w.quit(); p.wait(15); p,w=new(); per=0
+            rc=stop(w,p); p,w=new(); per=0
         try: r=run(w,o)
         except Exception as e:
             r={'o':o,'exc':repr(e)}
@@ -65,7 +71,7 @@ def main():
         r['ok']=ok; res.append(r)
         print(('OK ' if ok else 'BAD'),suite,json.dumps(o,ensure_ascii=False),'->',info.get('you'),info.get('map'),'over=%s t=%s gens=%s/%s surv=%s'%(e.get('over'),e.get('t'),e.get('gd'),e.get('gn'),e.get('surv')),flush=True)
         if not ok: bad.append(r); print('   ',json.dumps(r,ensure_ascii=False)[:1500],flush=True)
-    w.quit(); p.wait(15)
+    stop(w,p)
     json.dump(res,open(os.path.join(ROOT,'logs','play_%s_%d.json'%('_'.join(names),SH_I)),'w'),ensure_ascii=False,indent=0)
-    print('PLAY total=%d bad=%d time=%.0fs'%(len(res),len(bad),time.time()-t0))
+    print('PLAY total=%d bad=%d quitSlow=%d time=%.0fs'%(len(res),len(bad),len(QUIT_SLOW),time.time()-t0))
 if __name__=='__main__': main()
