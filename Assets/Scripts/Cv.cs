@@ -250,8 +250,7 @@ namespace WW
             if (tex == null) return; var col = new Color(1, 1, 1, s.alpha); if (col.a <= 0.001f) return;
             var p00 = T(x, y); var p10 = T(x + w, y); var p11 = T(x + w, y + h); var p01 = T(x, y + h);
             var md = mgc.Allocate(4, 6, tex);
-            var r = md.uvRegion; // atlas region
-            Vector2 UV(float u, float v) => new Vector2(r.x + u * r.width, r.y + (1 - v) * r.height);
+            Vector2 UV(float u, float v) => new Vector2(u, 1 - v); // renderer remaps atlas regions itself
             md.SetNextVertex(new Vertex { position = new Vector3(p00.x, p00.y, Vertex.nearZ), tint = col, uv = UV(u0, v0) });
             md.SetNextVertex(new Vertex { position = new Vector3(p10.x, p10.y, Vertex.nearZ), tint = col, uv = UV(u1, v0) });
             md.SetNextVertex(new Vertex { position = new Vector3(p11.x, p11.y, Vertex.nearZ), tint = col, uv = UV(u1, v1) });

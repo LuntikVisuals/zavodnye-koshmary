@@ -50,6 +50,7 @@ namespace WW
         public static void Load()
         {
             if (loaded) return; loaded = true;
+            { var root0 = Json.Parse(Resources.Load<TextAsset>("Data/chars").text); var so = Json.L(root0, "SOLIDO"); M.SOLIDO = new int[256]; for (int i = 0; i < so.Count; i++) M.SOLIDO[i] = (int)(double)so[i]; }
             var d = Json.Parse(Resources.Load<TextAsset>("Data/chars").text);
             foreach (var o in Json.L(d, "HUNTERS")) { var c = C(o, false); HUNTERS.Add(c); HMAP[c.id] = c; }
             foreach (var o in Json.L(d, "KILLERS")) { var c = C(o, true); KILLERS.Add(c); KMAP[c.id] = c; }
