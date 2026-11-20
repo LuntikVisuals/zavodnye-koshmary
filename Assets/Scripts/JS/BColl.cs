@@ -270,7 +270,7 @@ namespace WWJS
         static void InitDate()
         {
             DateProto = new JsObject(ObjectProto);
-            var Dc = Ctor("Date", 7, DateProto, (th, a) => DateStr(NowMs()), (f, a, nt) =>
+            JsFunction Dc = null; Dc = Ctor("Date", 7, DateProto, (th, a) => DateStr(NowMs()), (f, a, nt) =>
             {
                 if (a.Length == 0) return new JsDate(Math.Floor(NowMs()));
                 if (a.Length == 1) { var v = a[0]; if (v.o is JsDate dd) return new JsDate(dd.t); var pv = R.ToPrimDefault(v); if (pv.IsStr) return new JsDate(ParseDate(pv.S)); return new JsDate(TimeClip(R.ToNum(pv))); }
@@ -278,6 +278,8 @@ namespace WWJS
                 if (c[0] >= 0 && c[0] <= 99 && c[0] == Math.Floor(c[0])) c[0] += 1900;
                 return new JsDate(FromLocal(c[0], c[1], c[2], c[3], c[4], c[5], c[6]));
             });
+            Dc.alloc = p => new JsDate(double.NaN) { proto = p };
+            Dc.superInit = (o, a) => { if (o is JsDate jd) { var r = Dc.nativeCtor(Dc, a, null).o as JsDate; jd.t = r.t; } };
             Def0(Dc, "now", th => Math.Floor(NowMs()));
             DefN(Dc, "UTC", 7, (th, a) => { double[] c = { 0, 0, 1, 0, 0, 0, 0 }; for (int i = 0; i < 7 && i < a.Length; i++) c[i] = R.ToNum(a[i]); if (c[0] >= 0 && c[0] <= 99) c[0] += 1900; return UTCms(c[0], c[1], c[2], c[3], c[4], c[5], c[6]); });
             Def1(Dc, "parse", (th, s) => ParseDate(R.ToStr(s)));

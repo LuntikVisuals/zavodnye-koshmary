@@ -104,8 +104,24 @@ namespace WWJS
                 var strs = new Dictionary<int, string>();
                 c = (a, b) => string.CompareOrdinal(a.o is string sa ? sa : R.ToStr(a), b.o is string sb ? sb : R.ToStr(b));
             }
-            MergeSort(arr, tmp, 0, arr.Length, c);
+            if (arr.Length < 64) V8SmallSort(arr, c); else MergeSort(arr, tmp, 0, arr.Length, c);
             items.Clear(); items.AddRange(arr); for (int i = 0; i < undef; i++) items.Add(default); for (int i = 0; i < holes; i++) items.Add(V.Hole);
+        }
+        // V8 TimSort behaviour for short arrays (single run + binary insertion sort): identical results even for
+        // inconsistent comparators such as random shuffles
+        static void V8SmallSort(V[] a, Comparison<V> c)
+        {
+            int n = a.Length; if (n < 2) return;
+            int run = 2; var prev = a[1]; bool desc = c(a[1], a[0]) < 0;
+            for (int i = 2; i < n; i++) { var cur = a[i]; int o = c(cur, prev); if (desc ? o >= 0 : o < 0) break; prev = cur; run++; }
+            if (desc) Array.Reverse(a, 0, run);
+            for (int start = run; start < n; start++)
+            {
+                var pivot = a[start]; int left = 0, right = start;
+                while (left < right) { int mid = left + ((right - left) >> 1); if (c(pivot, a[mid]) < 0) right = mid; else left = mid + 1; }
+                for (int p = start; p > left; p--) a[p] = a[p - 1];
+                a[left] = pivot;
+            }
         }
         static void MergeSort(V[] a, V[] t, int lo, int hi, Comparison<V> c)
         {

@@ -105,7 +105,6 @@ namespace WWJS
         public static V ToPrimitive(V v, bool hintString)
         {
             var obj = v.o as JsObject; if (obj == null) return v;
-            if (obj is JsDate && !hintString) hintString = true;
             PK a = hintString ? K.toString : K.valueOf, b = hintString ? K.valueOf : K.toString;
             var f = obj.Get(a, v); if (f.o is JsFunction fa) { var r = fa.Call(v); if (!(r.o is JsObject)) return r; }
             f = obj.Get(b, v); if (f.o is JsFunction fb) { var r = fb.Call(v); if (!(r.o is JsObject)) return r; }

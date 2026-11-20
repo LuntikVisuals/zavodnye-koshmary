@@ -250,7 +250,7 @@ function E(n) { // expression -> C# of type V
     }
     case 'CallExpression': return Call(n);
     case 'NewExpression': { const a = Args(n.arguments); return a.spread ? `R.New(${E(n.callee)}, ${a.arr})` : `R.New(${E(n.callee)}${a.list.length ? ', ' + a.list.join(', ') : ''})`; }
-    case 'ChainExpression': return E(n.expression);
+    case 'ChainExpression': return Chain(n.expression);
     case '__raw': return n.code;
   }
   throw new Error('expr ' + n.type + ' at ' + (n.loc && n.loc.start.line));
@@ -358,6 +358,25 @@ function Call(n) {
   if (a.spread) return `R.CallA(${f}, V.Undef, ${a.arr})`;
   if (a.list.length <= 5) return `R.Call(${f}, V.Undef${a.list.map(x => ', ' + x).join('')})`;
   return `R.CallN(${f}, V.Undef, ${a.list.join(', ')})`;
+}
+function Chain(n) {
+  const links = []; let b = n;
+  while (b.type === 'MemberExpression' || b.type === 'CallExpression') { links.unshift(b); b = b.type === 'MemberExpression' ? b.object : b.callee; }
+  let cur = E(b), recv = null, close = '';
+  links.forEach((l, i) => {
+    const nextIsCall = i + 1 < links.length && links[i + 1].type === 'CallExpression';
+    if (l.optional) { const t = tmp(); close += ')'; cur = `((${t} = ${cur}).IsNullish ? V.Undef : `.concat('') + '\u0000' + t; }
+    const head = cur.includes('\u0000') ? cur.split('\u0000') : null; let val = head ? head[1] : cur; const pre = head ? head[0] : '';
+    if (l.type === 'MemberExpression') {
+      const k = !l.computed ? KEY(l.property.name) : null;
+      if (nextIsCall) { const t = tmp(); recv = t; val = `${t} = ${val}`; cur = pre + (k ? `R.Get(${recv}, ${k})` : `R.GetI(${recv}, ${E(l.property)})`).replace(recv, `(${val})`); }
+      else { recv = null; cur = pre + (k ? `R.Get(${val}, ${k})` : `R.GetI(${val}, ${E(l.property)})`); }
+    } else {
+      const a = Args(l.arguments); const al = a.spread ? a.arr : `new V[] { ${a.list.join(', ')} }`;
+      cur = pre + `R.CallA(${val}, ${recv || 'V.Undef'}, ${al})`; recv = null;
+    }
+  });
+  return cur + close;
 }
 // destructuring of value held in C# expr `src` (a temp or local) into pattern; mode: 'decl' (bindings) or 'assign'
 function Destructure(p, src, lines, mode) {
@@ -506,10 +525,10 @@ function S0(s) {
       const out = ['try', ...Block(s.block.body, s.block._scope)];
       if (s.handler) {
         const h = s.handler; const ev = '_ex' + (++uid);
-        const pre = [];
-        if (h.param) { if (h.param.type === 'Identifier') pre.push(`V ${h.param._b.cname} = R.Caught(${ev});`); else { const t = tmp(); pre.push(`${t} = R.Caught(${ev});`); const ls = []; Destructure(h.param, t, ls, 'decl'); pre.push(...ls); } }
-        const names = h.param ? new Set(patNames(h.param, []).filter(() => h.param.type === 'Identifier')) : null;
-        out.push(`catch (Exception ${ev})`, '{', ...pre, ...BlockDecls(h._scope, names), ...Prologue(h.body.body, h._scope), ...Stmts(h.body.body), '}');
+        const pre = [], post = [];
+        if (h.param) { if (h.param.type === 'Identifier') pre.push(`V ${h.param._b.cname} = R.Caught(${ev});`); else { const t = tmp(); post.push(`${t} = R.Caught(${ev});`); const ls = []; Destructure(h.param, t, ls, 'decl'); post.push(...ls); } }
+        const names = h.param && h.param.type === 'Identifier' ? new Set([h.param.name]) : null;
+        out.push(`catch (Exception ${ev})`, '{', ...pre, ...BlockDecls(h._scope, names), ...post, ...Prologue(h.body.body, h._scope), ...Stmts(h.body.body), '}');
       }
       if (s.finalizer) out.push('finally', ...Block(s.finalizer.body, s.finalizer._scope));
       return out;
