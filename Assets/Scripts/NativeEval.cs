@@ -44,7 +44,7 @@ namespace WW
         // ---- tiny expression evaluator (test tooling only)
         sealed class P
         {
-            readonly string s; int i;
+            readonly string s; int i; int dead; // dead>0: parsing a branch that is not taken (&&, ||, ??, ?:) -> no lookups, calls or writes
             public P(string s) { this.s = s; }
             JsThrow Err(string m) => R.SyntaxErr("native eval: " + m + " at " + i + " in: " + (s.Length > 120 ? s.Substring(0, 120) : s));
             void Ws() { while (i < s.Length && char.IsWhiteSpace(s[i])) i++; }
@@ -62,7 +62,7 @@ namespace WW
             {
                 int save = i;
                 var (baseV, key, isRef) = Ref();
-                if (isRef && Peek("=") && !Peek("==") && !Peek("=>")) { Need("="); var v = Assign(); if (baseV.IsUndef && key is PK g) Realm.Global.Set(g, v); else R.SetI(baseV, key is PK pk ? (V)pk.s : (V)key, v); return v; }
+                if (isRef && Peek("=") && !Peek("==") && !Peek("=>")) { Need("="); var v = Assign(); if (dead > 0) return v; if (baseV.IsUndef && key is PK g) Realm.Global.Set(g, v); else R.SetI(baseV, key is PK pk ? (V)pk.s : (V)key, v); return v; }
                 i = save; return Cond();
             }
             bool Peek(string t) { Ws(); return string.CompareOrdinal(s, i, t, 0, t.Length) == 0; }
@@ -84,11 +84,12 @@ namespace WW
                 }
                 return (default, null, false);
             }
-            static V Resolve(V b, object key) { var k = (PK)key; if (b.IsUndef) return GlobalGet(k); return R.Get(b, k); }
-            static V GlobalGet(PK k) { if (!Realm.Global.HasOwn(k) && !Realm.ObjectProto.HasProperty(k)) throw R.RefErr(k.s + " is not defined"); return Realm.Global.Get(k); }
-            V Cond() { var a = Or(); if (Eat("?")) { var b = Assign(); Need(":"); var c = Assign(); return R.T(a) ? b : c; } return a; }
-            V Or() { var a = And(); while (true) { if (Eat("||")) { var b = And(); a = R.T(a) ? a : b; } else if (Eat("??")) { var b = And(); a = a.IsNullish ? b : a; } else return a; } }
-            V And() { var a = Eq(); while (Eat("&&")) { var b = Eq(); a = R.T(a) ? b : a; } return a; }
+            V Resolve(V b, object key) { if (dead > 0) return default; var k = (PK)key; if (b.IsUndef) return GlobalGet(k); return R.Get(b, k); }
+            V GlobalGet(PK k) { if (dead > 0) return default; if (!Realm.Global.HasOwn(k) && !Realm.ObjectProto.HasProperty(k)) throw R.RefErr(k.s + " is not defined"); return Realm.Global.Get(k); }
+            V Cond() { var a = Or(); if (Eat("?")) { bool t = R.T(a); var b = Br(!t, Assign); Need(":"); var c = Br(t, Assign); return t ? b : c; } return a; }
+            V Br(bool skip, Func<V> f) { if (skip) dead++; try { return f(); } finally { if (skip) dead--; } }
+            V Or() { var a = And(); while (true) { if (Eat("||")) { bool t = R.T(a); var b = Br(t, And); a = t ? a : b; } else if (Eat("??")) { bool n = a.IsNullish; var b = Br(!n, And); a = n ? b : a; } else return a; } }
+            V And() { var a = Eq(); while (Eat("&&")) { bool t = R.T(a); var b = Br(!t, Eq); a = t ? b : a; } return a; }
             V Eq()
             {
                 var a = Rel();
@@ -123,9 +124,9 @@ namespace WW
                 V th = default; V v = Primary(out bool isNew);
                 while (true)
                 {
-                    if (Peek("?.")) { Need("?."); if (v.IsNullish) { SkipChain(); return default; } if (Peek("(")) { v = CallArgs(th, v); continue; } th = v; v = R.Get(v, PK.Of(Ident())); }
-                    else if (Peek(".")) { Need("."); th = v; v = R.Get(v, PK.Of(Ident())); }
-                    else if (Peek("[")) { Need("["); var k = Assign(); Need("]"); th = v; v = R.GetI(v, k); }
+                    if (Peek("?.")) { Need("?."); if (v.IsNullish) { SkipChain(); return default; } if (Peek("(")) { v = CallArgs(th, v); continue; } th = v; v = dead > 0 ? default : R.Get(v, PK.Of(Ident())); }
+                    else if (Peek(".")) { Need("."); th = v; var nm = Ident(); v = dead > 0 ? default : R.Get(v, PK.Of(nm)); }
+                    else if (Peek("[")) { Need("["); var k = Assign(); Need("]"); th = v; v = dead > 0 ? default : R.GetI(v, k); }
                     else if (Peek("(")) { v = CallArgs(th, v); th = default; }
                     else return v;
                 }
@@ -135,6 +136,7 @@ namespace WW
             {
                 Need("("); var a = new List<V>();
                 if (!Eat(")")) { do a.Add(Assign()); while (Eat(",")); Need(")"); }
+                if (dead > 0) return default;
                 return R.CallA(f, th, a.ToArray());
             }
             V Primary(out bool isNew)
@@ -144,7 +146,7 @@ namespace WW
                 if (c == '(') { i++; var v = Assign(); while (Eat(",")) v = Assign(); Need(")"); return v; }
                 if (c == '"' || c == '\'') return Str(c);
                 if (char.IsDigit(c) || (c == '.' && i + 1 < s.Length && char.IsDigit(s[i + 1]))) { int st = i; while (i < s.Length && (char.IsLetterOrDigit(s[i]) || s[i] == '.' || ((s[i] == '+' || s[i] == '-') && (s[i - 1] == 'e' || s[i - 1] == 'E')))) i++; return R.ToNum(s.Substring(st, i - st)); }
-                if (c == '[') { i++; var arr = new JsArray(); if (!Eat("]")) { do { if (Peek("]")) break; R.CallM(arr, PK.Of("push"), Assign()); } while (Eat(",")); Need("]"); } return arr; }
+                if (c == '[') { i++; var arr = new JsArray(); if (!Eat("]")) { do { if (Peek("]")) break; { var el = Assign(); if (dead == 0) R.CallM(arr, PK.Of("push"), el); } } while (Eat(",")); Need("]"); } return arr; }
                 if (c == '{')
                 {
                     i++; var o = JsObject.New();
@@ -166,7 +168,7 @@ namespace WW
                     switch (id)
                     {
                         case "true": return true; case "false": return false; case "null": return V.Null; case "undefined": return default;
-                        case "new": { var ctor = Primary(out _); while (Peek(".")) { Need("."); ctor = R.Get(ctor, PK.Of(Ident())); } var a = new List<V>(); if (Eat("(")) { if (!Eat(")")) { do a.Add(Assign()); while (Eat(",")); Need(")"); } } return R.New(ctor, a.ToArray()); }
+                        case "new": { var ctor = Primary(out _); while (Peek(".")) { Need("."); var nm = Ident(); ctor = dead > 0 ? default : R.Get(ctor, PK.Of(nm)); } var a = new List<V>(); if (Eat("(")) { if (!Eat(")")) { do a.Add(Assign()); while (Eat(",")); Need(")"); } } return dead > 0 ? default : R.New(ctor, a.ToArray()); }
                     }
                     return GlobalGet(PK.Of(id));
                 }

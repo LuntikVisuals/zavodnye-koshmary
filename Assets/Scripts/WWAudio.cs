@@ -278,6 +278,7 @@ namespace WW
         {
             sr = 48000; if (data == null || data.Length < 4) return null;
             bool ogg = data[0] == 'O' && data[1] == 'g' && data[2] == 'g'; bool wav = data[0] == 'R' && data[1] == 'I' && data[2] == 'F';
+            if (ogg && WW.OpusOgg.IsOpus(data)) { sr = 48000; var o = WW.OpusOgg.Decode(data); return o == null || o[0].Length == 0 ? null : o; }
             if (ogg)
             {
                 using (var r = new NVorbis.VorbisReader(new MemoryStream(data), true))

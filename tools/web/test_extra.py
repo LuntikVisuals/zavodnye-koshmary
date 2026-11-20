@@ -36,13 +36,15 @@ w.ev('AU.init()')
 r=w.ev('v38PlayLine("j_hit1",1).txt')   # the game's own call (top-level let is not visible to the test eval, so probe separately)
 vo={}
 for vid in ['j_hit1','e_catch1','e_win','j_box']:
-    w.ev('window.__va=new Audio("voice/%s.ogg")'%vid); w.ev('__va.play()'); w.wait(60)
+    w.ev('window.__va=new Audio("voice/%s.ogg")'%vid); w.ev('__va.play()&&1'); w.wait(60)
     vo[vid]={'t':w.ev('__va.currentTime'),'dur':w.ev('__va.duration'),'err':w.ev('__va.error')}; w.ev('__va.pause()')
 out['voice']={'txt':r,'probe':vo}
 recs={}
 for rid in ['r_imbox','r_weasel','r_fairy','r_gone','r_rag','r_carnies','r_pumpkin']:
-    w.ev('REC.preview=null'); w.ev('recPreview("%s")'%rid); w.wait(150)
-    recs[rid]={'loaded':bool(w.ev('!!REC.urls.%s'%rid)),'err':w.ev('!!REC.err.%s'%rid),'preview':w.ev('REC.preview?REC.preview.id:null'),'nodes':w.stats().get('audioNodes')}
+    w.ev('REC.preview=null'); w.ev('recPreview("%s")'%rid); w.wait(100)
+    w.wait(100)
+    recs[rid]={'b64':bool(w.ev('!!(window.WWREC&&window.WWREC.%s)'%rid)),'err':w.ev('!!REC.err.%s'%rid),'preview':w.ev('REC.preview&&REC.preview.id'),
+               't':w.ev('REC.el&&REC.el.currentTime'),'dur':w.ev('REC.el&&REC.el.duration'),'paused':w.ev('REC.el&&REC.el.paused'),'elErr':w.ev('REC.el&&REC.el.error')}
     w.ev('recPause()')
 out['records']=recs; print('voice',out['voice']); print('records',recs)
 st=w.stats(); out['stats']=st; print('stats errors',st.get('errors'))
