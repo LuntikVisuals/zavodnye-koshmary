@@ -1,0 +1,21 @@
+                        -H/workspace/ww-native/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/src/main/cpp
+-DCMAKE_SYSTEM_NAME=Android
+-DCMAKE_EXPORT_COMPILE_COMMANDS=ON
+-DCMAKE_SYSTEM_VERSION=24
+-DANDROID_PLATFORM=android-24
+-DANDROID_ABI=x86_64
+-DCMAKE_ANDROID_ARCH_ABI=x86_64
+-DANDROID_NDK=/home/box/unity/editors/6000.3.28f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK
+-DCMAKE_ANDROID_NDK=/home/box/unity/editors/6000.3.28f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK
+-DCMAKE_TOOLCHAIN_FILE=/home/box/unity/editors/6000.3.28f1/Editor/Data/PlaybackEngines/AndroidPlayer/NDK/build/cmake/android.toolchain.cmake
+-DCMAKE_MAKE_PROGRAM=/home/box/unity/editors/6000.3.28f1/Editor/Data/PlaybackEngines/AndroidPlayer/SDK/cmake/3.22.1/bin/ninja
+-DCMAKE_LIBRARY_OUTPUT_DIRECTORY=/workspace/ww-native/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6r6o4a4c/obj/x86_64
+-DCMAKE_RUNTIME_OUTPUT_DIRECTORY=/workspace/ww-native/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/6r6o4a4c/obj/x86_64
+-DCMAKE_BUILD_TYPE=RelWithDebInfo
+-DCMAKE_FIND_ROOT_PATH=/workspace/ww-native/.utmp/RelWithDebInfo/6r6o4a4c/prefab/x86_64/prefab
+-B/workspace/ww-native/.utmp/RelWithDebInfo/6r6o4a4c/x86_64
+-GNinja
+-DANDROID_STL=c++_shared
+-DANDROID_SUPPORT_FLEXIBLE_PAGE_SIZES=ON
+                        Build command args: []
+                        Version: 2

@@ -151,6 +151,7 @@ namespace WW
                 if (Application.platform == RuntimePlatform.Android && Input.GetKeyDown(KeyCode.Escape)) { if (!jsBack()) { Host.StoreFlush(true); Application.Quit(); } }
                 var t1 = Time.realtimeSinceStartupAsDouble;
                 Host.ExecMs = 0; Host.MeasureMs = 0; Host.MeasureN = 0; Host.ExecN = 0;
+                FinN += Realm.RunFinalizers();   // FinalizationRegistry cleanups (frees native canvases of collected <canvas> elements)
                 var info = jsFrame();
                 SkMs = Host.ExecMs; MeasMs = Host.MeasureMs; MeasN = Host.MeasureN;
                 JsMs = (Time.realtimeSinceStartupAsDouble - t1) * 1000;
@@ -166,6 +167,7 @@ namespace WW
             FrameMs = (Time.realtimeSinceStartupAsDouble - t0) * 1000;
             fpsAcc += Time.unscaledDeltaTime; fpsN++; if (fpsAcc >= 1) { Fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
         }
+        public static int FinN;
         static float F(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
 
         void Upload(Layer L)
@@ -404,9 +406,9 @@ namespace WW
         }
         static string Q(string s) { var sb = new StringBuilder(); Host.Q(sb, s); return sb.ToString(); }
         string Stats() => string.Format(System.Globalization.CultureInfo.InvariantCulture,
-            "{{\"ok\":true,\"fps\":{0:0.0},\"frameMs\":{1:0.00},\"jsMs\":{2:0.00},\"uploadMs\":{3:0.00},\"errors\":{4},\"warns\":{5},\"frame\":{6},\"screen\":\"{7}x{8}\",\"dpr\":{9},\"game\":\"{10}x{11}\",\"ui\":\"{12}x{13}\",\"audioNodes\":{14},\"mem\":{15},\"skiaMs\":{16:0.00},\"measureMs\":{17:0.00},\"measureN\":{18},\"skia\":\"{19}\"}}",
+            "{{\"ok\":true,\"fps\":{0:0.0},\"frameMs\":{1:0.00},\"jsMs\":{2:0.00},\"uploadMs\":{3:0.00},\"errors\":{4},\"warns\":{5},\"frame\":{6},\"screen\":\"{7}x{8}\",\"dpr\":{9},\"game\":\"{10}x{11}\",\"ui\":\"{12}x{13}\",\"audioNodes\":{14},\"mem\":{15},\"skiaMs\":{16:0.00},\"measureMs\":{17:0.00},\"measureN\":{18},\"skia\":\"{19}\",\"canvases\":{20},\"finalized\":{21}}}",
             Fps, FrameMs, JsMs, UploadMs, Host.ErrorCount, Host.WarnCount, frameNo, Screen.width, Screen.height, dpr,
-            game.Tex ? game.Tex.width : 0, game.Tex ? game.Tex.height : 0, ui.Tex ? ui.Tex.width : 0, ui.Tex ? ui.Tex.height : 0, WWAudio.NodeCount, GC.GetTotalMemory(false) / 1048576, SkMs, MeasMs, MeasN, Gpu.Info);
+            game.Tex ? game.Tex.width : 0, game.Tex ? game.Tex.height : 0, ui.Tex ? ui.Tex.width : 0, ui.Tex ? ui.Tex.height : 0, WWAudio.NodeCount, GC.GetTotalMemory(false) / 1048576, SkMs, MeasMs, MeasN, Gpu.Info, SkiaExec.CanvasCount, FinN);
         IEnumerator Shot(string path, Req r)
         {
             yield return new WaitForEndOfFrame();

@@ -146,6 +146,7 @@ namespace WW
     public static class SkiaExec
     {
         public static readonly Dictionary<int, Cv> canvases = new Dictionary<int, Cv>();
+        public static int CanvasCount => canvases.Count;
         static readonly Dictionary<int, Grad> grads = new Dictionary<int, Grad>();
         static readonly Dictionary<int, Pat> pats = new Dictionary<int, Pat>();
         static double[] buf = new double[1 << 16];

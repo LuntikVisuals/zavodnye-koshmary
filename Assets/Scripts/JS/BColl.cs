@@ -38,6 +38,27 @@ namespace WWJS
         public IEnumerable<V> Vals() { foreach (var e in Entries()) yield return e.val; }
         public IEnumerable<V> Pairs() { foreach (var e in Entries()) yield return R.Arr(e.key, isSet ? e.key : e.val); }
     }
+    public sealed class JsWeakRef : JsObject
+    {
+        public readonly WeakReference<JsObject> r;
+        public JsWeakRef(JsObject target, JsObject proto) : base(proto) { r = new WeakReference<JsObject>(target); }
+        public override string ClassName => "WeakRef";
+    }
+    /// FinalizationRegistry: a holder object per registered target lives in a ConditionalWeakTable keyed by the target;
+    /// when the target is collected the holder's finalizer queues the cleanup, which the host runs on the main thread (Realm.RunFinalizers).
+    public sealed class JsFinReg : JsObject
+    {
+        public readonly V cb; public readonly ConditionalWeakTable<JsObject, FinHolder> t = new ConditionalWeakTable<JsObject, FinHolder>();
+        public readonly List<(WeakReference<JsObject> target, V token)> tokens = new List<(WeakReference<JsObject>, V)>();
+        public JsFinReg(V cb, JsObject proto) : base(proto) { this.cb = cb; }
+        public override string ClassName => "FinalizationRegistry";
+    }
+    public sealed class FinHolder
+    {
+        public readonly JsFinReg reg; public readonly V held; public bool cancelled;
+        public FinHolder(JsFinReg reg, V held) { this.reg = reg; this.held = held; }
+        ~FinHolder() { if (!cancelled) Realm.PendingFin.Enqueue(this); }
+    }
     public sealed class JsWeak : JsObject
     {
         public readonly ConditionalWeakTable<object, StrongBox<V>> t = new ConditionalWeakTable<object, StrongBox<V>>(); public readonly bool isSet;
@@ -136,6 +157,19 @@ namespace WWJS
         // ---------------- microtasks ----------------
         public static readonly Queue<Action> Microtasks = new Queue<Action>();
         public static Action<string> UnhandledRejection;
+        public static readonly System.Collections.Concurrent.ConcurrentQueue<FinHolder> PendingFin = new System.Collections.Concurrent.ConcurrentQueue<FinHolder>();
+        /// run queued FinalizationRegistry cleanup callbacks (host frame loop only, never inside a script turn)
+        public static int RunFinalizers(int max = 4096)
+        {
+            int n = 0;
+            while (n < max && PendingFin.TryDequeue(out var h))
+            {
+                n++;
+                try { R.Call(h.reg.cb, V.Undef, h.held); } catch (Exception e) { UnhandledRejection?.Invoke("FinalizationRegistry cleanup: " + e.Message); }
+            }
+            if (n > 0) RunMicrotasks();
+            return n;
+        }
         public static void RunMicrotasks() { int n = 0; while (Microtasks.Count > 0 && n++ < 1000000) Microtasks.Dequeue()(); }
         static JsMap TM(V th, bool set) { if (th.o is JsMap m && m.isSet == set) return m; throw R.TypeErr("Method called on incompatible receiver"); }
         static void InitCollections()
@@ -172,6 +206,34 @@ namespace WWJS
             Def1(WeakSetProto, "add", (th, k) => { TW(th).t.AddOrUpdate(WK(k), new StrongBox<V>(true)); return th; });
             Def1(WeakSetProto, "has", (th, k) => k.o is JsObject && TW(th).t.TryGetValue(k.o, out _));
             Def1(WeakSetProto, "delete", (th, k) => k.o is JsObject && TW(th).t.Remove(k.o));
+            // FinalizationRegistry (used by the platform layer to free native canvases)
+            var FinRegProto = new JsObject(ObjectProto);
+            Ctor("FinalizationRegistry", 1, FinRegProto, null, (f, a, nt) => { var cb = A(a, 0); if (!(cb.o is JsFunction)) throw R.TypeErr("FinalizationRegistry: cleanup must be callable"); return new JsFinReg(cb, FinRegProto); });
+            Func<V, JsFinReg> TF = th => th.o as JsFinReg ?? throw R.TypeErr("incompatible receiver");
+            Def3(FinRegProto, "register", (th, tg, held, tok) =>
+            {
+                var r = TF(th); if (!(tg.o is JsObject to)) throw R.TypeErr("FinalizationRegistry.register: invalid target");
+                if (tg.o == held.o && held.o != null) throw R.TypeErr("target and holdings must not be same");
+                if (r.t.TryGetValue(to, out var old)) { old.cancelled = true; GC.SuppressFinalize(old); r.t.Remove(to); }
+                r.t.Add(to, new FinHolder(r, held));
+                if (tok.o is JsObject) r.tokens.Add((new WeakReference<JsObject>(to), tok));
+                return default;
+            });
+            Def1(FinRegProto, "unregister", (th, tok) =>
+            {
+                var r = TF(th); if (!(tok.o is JsObject)) throw R.TypeErr("FinalizationRegistry.unregister: invalid token"); bool any = false;
+                for (int i = r.tokens.Count - 1; i >= 0; i--)
+                {
+                    var (wr, tk) = r.tokens[i]; bool alive = wr.TryGetTarget(out var to);
+                    if (tk.o == tok.o) { if (alive && r.t.TryGetValue(to, out var h)) { h.cancelled = true; GC.SuppressFinalize(h); r.t.Remove(to); any = true; } r.tokens.RemoveAt(i); }
+                    else if (!alive) r.tokens.RemoveAt(i);
+                }
+                return any;
+            });
+            // WeakRef (used by the platform layer's media elements)
+            var WeakRefProto = new JsObject(ObjectProto);
+            Ctor("WeakRef", 1, WeakRefProto, null, (f, a, nt) => { var t = A(a, 0); if (!(t.o is JsObject to)) throw R.TypeErr("WeakRef: target must be an object"); return new JsWeakRef(to, WeakRefProto); });
+            Def0(WeakRefProto, "deref", th => { if (!(th.o is JsWeakRef w)) throw R.TypeErr("incompatible receiver"); return w.r.TryGetTarget(out var o) ? (V)o : default; });
         }
         // ---------------- Promise ----------------
         public static void Resolve(JsPromise p, V v)
