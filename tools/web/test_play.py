@@ -8,7 +8,10 @@ def stop(w,p):
     w.quit()
     try: return p.wait(60)
     except Exception:
-        QUIT_SLOW.append(1); p.kill(); return 'killed'
+        QUIT_SLOW.append(1)
+        import subprocess as _sp
+        _sp.run(['gdb','-q','-batch','-p',str(p.pid),'-ex','source '+os.path.join(ROOT,'tools/dbg/mstack.py')],stdout=open(os.path.join(ROOT,'logs','quit_hang_%d.txt'%p.pid),'w'),stderr=_sp.STDOUT)
+        p.kill(); return 'killed'
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HARN=open(os.path.join(ROOT,'tools/web/harness.js')).read()
 MAPS=['pizza','park','anime','winslow','aqua']
@@ -80,7 +83,7 @@ def main():
         st=w.stats() if ok else {}
         if st.get('errors'): ok=False; r['jsErrors']=st['errors']
         r['ok']=ok; res.append(r)
-        print(('OK ' if ok else 'BAD'),suite,json.dumps(o,ensure_ascii=False),'->',info.get('you'),info.get('map'),'over=%s t=%s gens=%s/%s surv=%s'%(e.get('over'),e.get('t'),e.get('gd'),e.get('gn'),e.get('surv')),flush=True)
+        print(('OK ' if ok else 'BAD'),suite,json.dumps(o,ensure_ascii=False),'->',info.get('you'),info.get('map'),'over=%s t=%s gens=%s/%s surv=%s nodes=%s'%(e.get('over'),e.get('t'),e.get('gd'),e.get('gn'),e.get('surv'),st.get('audioNodes')),flush=True)
         if not ok: bad.append(r); print('   ',json.dumps(r,ensure_ascii=False)[:1500],flush=True)
     stop(w,p)
     json.dump(res,open(os.path.join(ROOT,'logs','play_%s_%d.json'%('_'.join(names),SH_I)),'w'),ensure_ascii=False,indent=0)

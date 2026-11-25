@@ -341,7 +341,8 @@ namespace WW
                 {
                     var a = g.a;
                     if (g.off.Length == 0) return SKShader.CreateColor(SKColors.Transparent);
-                    if (g.type == 0) g.sh = SKShader.CreateLinearGradient(new SKPoint(a[0], a[1]), new SKPoint(a[2], a[3]), g.cols, g.off, SKShaderTileMode.Clamp);
+                    // args layout (p2_canvas.js) is [x0,y0,r0,x1,y1,r1] for every gradient type; linear ignores r0/r1
+                    if (g.type == 0) g.sh = SKShader.CreateLinearGradient(new SKPoint(a[0], a[1]), new SKPoint(a[3], a[4]), g.cols, g.off, SKShaderTileMode.Clamp);
                     else if (g.type == 1) g.sh = SKShader.CreateTwoPointConicalGradient(new SKPoint(a[0], a[1]), a[2], new SKPoint(a[3], a[4]), a[5], g.cols, g.off, SKShaderTileMode.Clamp);
                     else
                     {
