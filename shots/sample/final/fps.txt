@@ -1,0 +1,13 @@
+Пиццерия sample, survivor bot round, 1280x720, 20 s per run, measured 2026-11-26 ~01:45 (Kaliningrad, UTC+2)
+Box: NO GPU. Unity and Skia run on llvmpipe (CPU software OpenGL); an Android emulator from another job was using ~3.7 cores at the same time.
+=> Absolute numbers are NOT phone numbers; only the relative cost is meaningful. Must be measured on the Poco X5 (Adreno 619).
+
+preset            frames/20s   effective fps   player-reported fps   frameMs (JS+upload)
+original (-nogfx)    208          10.4              8.7                  87.6
+Low                  161           8.0              7.0                  88.6
+Medium (Android)     144           7.2              6.3                  89.4
+High (desktop)       140           7.0              6.9                  89.3
+
+Reading: on this CPU renderer the engine render costs ~25-30 % over the original frame (the per-frame JS/Skia part is unchanged, ~88 ms).
+The rest is CPU-rasterised post-processing/lighting, which a real GPU does in a few ms.
+Raw output: fps_raw.txt
