@@ -10,5 +10,5 @@ def pair(name,a,b,out):
     for x,t in ((0,'4.0.1 render (old)'),(W+8,'Engine render (new)')):
         d.rectangle((x,H-44,x+330,H),fill=(0,0,0));d.text((x+10,H-38),t,font=F,fill=(255,220,90))
     S.save(out);print(out)
-for k,i in (('surv',2),('killer',2),('kill',1),('kill',3)):
+for k,i in (('surv',2),('killer',2),('kill',0),('kill',1),('attack',0),('attack',1)):
     pair(k,f'{R}/{k}_old_{i}.png',f'{R}/{k}_new_{i}.png',f'{D}/{k}_{i}_old_vs_new.png')
