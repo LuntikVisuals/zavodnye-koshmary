@@ -9,37 +9,37 @@ public static void Run0() {
 }
 public static void Run1() {
 #line 2 "testkit"
-R.Call(((V)R.Ctor(R.Fn("", 0, (V th20767) => {
-V Z_20742 = default;
+R.Call(((V)R.Ctor(R.Fn("", 0, (V th20770) => {
+V Z_20745 = default;
 #line 3 "testkit"
-Z_20742 = ((V)R.Fn("Z", 0, (V _ath20768) => {
+Z_20745 = ((V)R.Fn("Z", 0, (V _ath20771) => {
 return R.Get(GL.c_window.Get(), KG.k_ZK);
 }));
 #line 4 "testkit"
-R.Set(GL.c_window.Get(), KG.k___T, ((V)JsObject.New().P(KG.k_errs, ((V)R.Arr())).P(KG.k_lists, R.Ctor(R.Fn("lists", 0, (V th20769) => {
-V K_20743 = default;
-V H_20744 = default;
+R.Set(GL.c_window.Get(), KG.k___T, ((V)JsObject.New().P(KG.k_errs, ((V)R.Arr())).P(KG.k_lists, R.Ctor(R.Fn("lists", 0, (V th20772) => {
+V K_20746 = default;
+V H_20747 = default;
 #line 6 "testkit"
-K_20743 = R.CallM(R.Get(R.Call(Z_20742, V.Undef), KG.k_KILLERS), KG.k_map, ((V)R.Fn("", 1, (V _ath20770, V k_20745) => {
-return R.Get(k_20745, KG.k_id);
+K_20746 = R.CallM(R.Get(R.Call(Z_20745, V.Undef), KG.k_KILLERS), KG.k_map, ((V)R.Fn("", 1, (V _ath20773, V k_20748) => {
+return R.Get(k_20748, KG.k_id);
 })));
-H_20744 = R.CallM(R.Get(R.Call(Z_20742, V.Undef), KG.k_HUNTERS), KG.k_map, ((V)R.Fn("", 1, (V _ath20771, V h_20746) => {
-return R.Get(h_20746, KG.k_id);
+H_20747 = R.CallM(R.Get(R.Call(Z_20745, V.Undef), KG.k_HUNTERS), KG.k_map, ((V)R.Fn("", 1, (V _ath20774, V h_20749) => {
+return R.Get(h_20749, KG.k_id);
 })));
 #line 6 "testkit"
-return ((V)JsObject.New().P(KG.k_K, K_20743).P(KG.k_H, H_20744));
+return ((V)JsObject.New().P(KG.k_K, K_20746).P(KG.k_H, H_20747));
 return V.Undef;
-}))).P(KG.k_start, R.Ctor(R.Fn("start", 1, (V th20772, V o_20747) => {
-V _t20773 = default, _t20774 = default, _t20775 = default;
-V ZK_20748 = default;
-V S_20749 = default;
-V G_20750 = default;
-V centre_20751 = default;
+}))).P(KG.k_start, R.Ctor(R.Fn("start", 1, (V th20775, V o_20750) => {
+V _t20776 = default, _t20777 = default, _t20778 = default;
+V ZK_20751 = default;
+V S_20752 = default;
+V G_20753 = default;
+V centre_20754 = default;
 #line 8 "testkit"
-ZK_20748 = R.Call(Z_20742, V.Undef);
-S_20749 = R.Get(ZK_20748, KG.k_S);
+ZK_20751 = R.Call(Z_20745, V.Undef);
+S_20752 = R.Get(ZK_20751, KG.k_S);
 #line 8 "testkit"
-R.Set(th20772, KG.k_errs, ((V)R.Arr()));
+R.Set(th20775, KG.k_errs, ((V)R.Arr()));
 #line 9 "testkit"
 R.Set(GL.c_window.Get(), KG.k___noIntro, ((V)1));
 #line 9 "testkit"
@@ -49,91 +49,91 @@ R.Set(GL.c_window.Get(), KG.k___noStreak, ((V)1));
 #line 9 "testkit"
 R.Set(GL.c_window.Get(), KG.k___noLoad, ((V)1));
 #line 10 "testkit"
-R.Set(GL.c_window.Get(), KG.k___forceMap, R.Get(o_20747, KG.k_map));
+R.Set(GL.c_window.Get(), KG.k___forceMap, R.Get(o_20750, KG.k_map));
 #line 10 "testkit"
-R.Set(GL.c_window.Get(), KG.k___forceKiller, R.Get(o_20747, KG.k_killer));
+R.Set(GL.c_window.Get(), KG.k___forceKiller, R.Get(o_20750, KG.k_killer));
 #line 10 "testkit"
-R.Set(GL.c_window.Get(), KG.k___forcePartner, R.Get(o_20747, KG.k_partner));
+R.Set(GL.c_window.Get(), KG.k___forcePartner, R.Get(o_20750, KG.k_partner));
 #line 10 "testkit"
-R.Set(GL.c_window.Get(), KG.k___forceTeam, (R.T(_t20773 = R.Get(o_20747, KG.k_team)) ? _t20773 : ((V)"1v4")));
+R.Set(GL.c_window.Get(), KG.k___forceTeam, (R.T(_t20776 = R.Get(o_20750, KG.k_team)) ? _t20776 : ((V)"1v4")));
 #line 11 "testkit"
-if (R.T(R.Get(o_20747, KG.k_surv)))
+if (R.T(R.Get(o_20750, KG.k_surv)))
 {
 #line 11 "testkit"
-R.Set(R.Get(S_20749, KG.k_sel), KG.k_h, R.Get(o_20747, KG.k_surv));
+R.Set(R.Get(S_20752, KG.k_sel), KG.k_h, R.Get(o_20750, KG.k_surv));
 #line 11 "testkit"
-if (!R.T(R.CallM(R.Get(R.Get(S_20749, KG.k_unl), KG.k_h), KG.k_includes, R.Get(o_20747, KG.k_surv))))
+if (!R.T(R.CallM(R.Get(R.Get(S_20752, KG.k_unl), KG.k_h), KG.k_includes, R.Get(o_20750, KG.k_surv))))
 {
 #line 11 "testkit"
-R.CallM(R.Get(R.Get(S_20749, KG.k_unl), KG.k_h), KG.k_push, R.Get(o_20747, KG.k_surv));
+R.CallM(R.Get(R.Get(S_20752, KG.k_unl), KG.k_h), KG.k_push, R.Get(o_20750, KG.k_surv));
 }
 }
 #line 11 "testkit"
-if (R.T(R.Get(o_20747, KG.k_pk)))
+if (R.T(R.Get(o_20750, KG.k_pk)))
 {
 #line 11 "testkit"
-R.Set(R.Get(S_20749, KG.k_sel), KG.k_k, R.Get(o_20747, KG.k_pk));
+R.Set(R.Get(S_20752, KG.k_sel), KG.k_k, R.Get(o_20750, KG.k_pk));
 #line 11 "testkit"
-if (!R.T(R.CallM(R.Get(R.Get(S_20749, KG.k_unl), KG.k_k), KG.k_includes, R.Get(o_20747, KG.k_pk))))
+if (!R.T(R.CallM(R.Get(R.Get(S_20752, KG.k_unl), KG.k_k), KG.k_includes, R.Get(o_20750, KG.k_pk))))
 {
 #line 11 "testkit"
-R.CallM(R.Get(R.Get(S_20749, KG.k_unl), KG.k_k), KG.k_push, R.Get(o_20747, KG.k_pk));
+R.CallM(R.Get(R.Get(S_20752, KG.k_unl), KG.k_k), KG.k_push, R.Get(o_20750, KG.k_pk));
 }
 }
 #line 12 "testkit"
-R.Set(R.Get(S_20749, KG.k_set), KG.k_diff, ((R.Get(o_20747, KG.k_diff)).IsUndef ? ((V)1) : R.Get(o_20747, KG.k_diff)));
+R.Set(R.Get(S_20752, KG.k_set), KG.k_diff, ((R.Get(o_20750, KG.k_diff)).IsUndef ? ((V)1) : R.Get(o_20750, KG.k_diff)));
 #line 12 "testkit"
-R.Set(R.Get(S_20749, KG.k_rank), KG.k_mode, (R.T(R.Get(o_20747, KG.k_ranked)) ? ((V)"ranked") : ((V)"casual")));
+R.Set(R.Get(S_20752, KG.k_rank), KG.k_mode, (R.T(R.Get(o_20750, KG.k_ranked)) ? ((V)"ranked") : ((V)"casual")));
 #line 12 "testkit"
-R.Set(R.Get(S_20749, KG.k_set), KG.k_team, (R.T(_t20774 = R.Get(o_20747, KG.k_team)) ? _t20774 : ((V)"1v4")));
+R.Set(R.Get(S_20752, KG.k_set), KG.k_team, (R.T(_t20777 = R.Get(o_20750, KG.k_team)) ? _t20777 : ((V)"1v4")));
 #line 13 "testkit"
-if (R.SNe(R.Get(ZK_20748, KG.k_mode), ((V)"menu")))
+if (R.SNe(R.Get(ZK_20751, KG.k_mode), ((V)"menu")))
 {
 #line 13 "testkit"
-R.CallM(ZK_20748, KG.k_setMode, ((V)"menu"));
+R.CallM(ZK_20751, KG.k_setMode, ((V)"menu"));
 }
 #line 14 "testkit"
-R.CallM(ZK_20748, KG.k_startNight, R.Get(o_20747, KG.k_role), (R.T(_t20775 = R.Get(o_20747, KG.k_opt)) ? _t20775 : ((V)JsObject.New())));
+R.CallM(ZK_20751, KG.k_startNight, R.Get(o_20750, KG.k_role), (R.T(_t20778 = R.Get(o_20750, KG.k_opt)) ? _t20778 : ((V)JsObject.New())));
 #line 15 "testkit"
-G_20750 = R.Get(ZK_20748, KG.k_G);
+G_20753 = R.Get(ZK_20751, KG.k_G);
 #line 15 "testkit"
-R.Set(R.Get(G_20750, KG.k_you), KG.k_bot, V.True);
+R.Set(R.Get(G_20753, KG.k_you), KG.k_bot, V.True);
 #line 15 "testkit"
-R.CallM(ZK_20748, KG.k_setMode, ((V)"game"));
+R.CallM(ZK_20751, KG.k_setMode, ((V)"game"));
 #line 16 "testkit"
-centre_20751 = R.CallM(R.CallM(R.Get(G_20750, KG.k_gens), KG.k_filter, ((V)R.Fn("", 1, (V _ath20777, V g_20752) => {
-V _t20778 = default;
-return (R.T(_t20778 = R.Get(GL.c_window.Get(), KG.k_wwInCentre)) ? R.Call(GL.c_wwInCentre.Get(), V.Undef, R.Get(g_20752, KG.k_tx), R.Get(g_20752, KG.k_ty)) : _t20778);
-}))), KG.k_map, ((V)R.Fn("", 1, (V _ath20776, V g_20753) => {
-return ((V)R.Arr(R.Get(g_20753, KG.k_tx), R.Get(g_20753, KG.k_ty)));
+centre_20754 = R.CallM(R.CallM(R.Get(G_20753, KG.k_gens), KG.k_filter, ((V)R.Fn("", 1, (V _ath20780, V g_20755) => {
+V _t20781 = default;
+return (R.T(_t20781 = R.Get(GL.c_window.Get(), KG.k_wwInCentre)) ? R.Call(GL.c_wwInCentre.Get(), V.Undef, R.Get(g_20755, KG.k_tx), R.Get(g_20755, KG.k_ty)) : _t20781);
+}))), KG.k_map, ((V)R.Fn("", 1, (V _ath20779, V g_20756) => {
+return ((V)R.Arr(R.Get(g_20756, KG.k_tx), R.Get(g_20756, KG.k_ty)));
 })));
 #line 17 "testkit"
-return ((V)JsObject.New().P(KG.k_map, R.Get(G_20750, KG.k_map)).P(KG.k_role, R.Get(G_20750, KG.k_role)).P(KG.k_duo, R.Get(G_20750, KG.k_duo)).P(KG.k_ranked, R.Get(G_20750, KG.k_ranked)).P(KG.k_ev, R.Get(G_20750, KG.k_ev)).P(KG.k_diff, R.Get(G_20750, KG.k_diff)).P(KG.k_you, R.Get(R.Get(R.Get(G_20750, KG.k_you), KG.k_ch), KG.k_id)).P(KG.k_killers, R.CallM(R.Get(G_20750, KG.k_killers), KG.k_map, ((V)R.Fn("", 1, (V _ath20779, V k_20754) => {
-return R.Get(R.Get(k_20754, KG.k_ch), KG.k_id);
-})))).P(KG.k_surv, R.CallM(R.Get(G_20750, KG.k_surv), KG.k_map, ((V)R.Fn("", 1, (V _ath20780, V s_20755) => {
-return R.Get(R.Get(s_20755, KG.k_ch), KG.k_id);
-})))).P(KG.k_gens, R.CallM(R.Get(G_20750, KG.k_gens), KG.k_map, ((V)R.Fn("", 1, (V _ath20781, V g_20756) => {
-return ((V)R.Arr(R.Get(g_20756, KG.k_tx), R.Get(g_20756, KG.k_ty)));
-})))).P(KG.k_centre, centre_20751).P(KG.k_timer, R.Get(G_20750, KG.k_timer)));
+return ((V)JsObject.New().P(KG.k_map, R.Get(G_20753, KG.k_map)).P(KG.k_role, R.Get(G_20753, KG.k_role)).P(KG.k_duo, R.Get(G_20753, KG.k_duo)).P(KG.k_ranked, R.Get(G_20753, KG.k_ranked)).P(KG.k_ev, R.Get(G_20753, KG.k_ev)).P(KG.k_diff, R.Get(G_20753, KG.k_diff)).P(KG.k_you, R.Get(R.Get(R.Get(G_20753, KG.k_you), KG.k_ch), KG.k_id)).P(KG.k_killers, R.CallM(R.Get(G_20753, KG.k_killers), KG.k_map, ((V)R.Fn("", 1, (V _ath20782, V k_20757) => {
+return R.Get(R.Get(k_20757, KG.k_ch), KG.k_id);
+})))).P(KG.k_surv, R.CallM(R.Get(G_20753, KG.k_surv), KG.k_map, ((V)R.Fn("", 1, (V _ath20783, V s_20758) => {
+return R.Get(R.Get(s_20758, KG.k_ch), KG.k_id);
+})))).P(KG.k_gens, R.CallM(R.Get(G_20753, KG.k_gens), KG.k_map, ((V)R.Fn("", 1, (V _ath20784, V g_20759) => {
+return ((V)R.Arr(R.Get(g_20759, KG.k_tx), R.Get(g_20759, KG.k_ty)));
+})))).P(KG.k_centre, centre_20754).P(KG.k_timer, R.Get(G_20753, KG.k_timer)));
 return V.Undef;
-}))).P(KG.k_step, R.Ctor(R.Fn("step", 2, (V th20782, V n_20757, V renderEvery_20758) => {
-V _t20784 = default, _t20785 = default, _t20787 = default, _t20788 = default, _t20789 = default, _t20790 = default, _t20791 = default, _t20792 = default, _t20793 = default;
-V ZK_20759 = default;
-V G_20760 = default;
-V i_20761 = default;
+}))).P(KG.k_step, R.Ctor(R.Fn("step", 2, (V th20785, V n_20760, V renderEvery_20761) => {
+V _t20787 = default, _t20788 = default, _t20790 = default, _t20791 = default, _t20792 = default, _t20793 = default, _t20794 = default, _t20795 = default, _t20796 = default;
+V ZK_20762 = default;
+V G_20763 = default;
+V i_20764 = default;
 #line 20 "testkit"
-ZK_20759 = R.Call(Z_20742, V.Undef);
+ZK_20762 = R.Call(Z_20745, V.Undef);
 #line 20 "testkit"
-G_20760 = R.Get(ZK_20759, KG.k_G);
-i_20761 = ((V)0);
+G_20763 = R.Get(ZK_20762, KG.k_G);
+i_20764 = ((V)0);
 #line 21 "testkit"
 {
-for (; R.Lt(i_20761, n_20757); R.PostInc(ref i_20761, 1))
+for (; R.Lt(i_20764, n_20760); R.PostInc(ref i_20764, 1))
 {
 #line 21 "testkit"
-G_20760 = R.Get(ZK_20759, KG.k_G);
+G_20763 = R.Get(ZK_20762, KG.k_G);
 #line 21 "testkit"
-if ((!R.T(G_20760) || R.T(R.Get(G_20760, KG.k_over))))
+if ((!R.T(G_20763) || R.T(R.Get(G_20763, KG.k_over))))
 {
 #line 21 "testkit"
 break;
@@ -142,145 +142,145 @@ break;
 try
 {
 #line 22 "testkit"
-R.CallM(ZK_20759, KG.k_updateGame, R.Div(((V)1), ((V)30)));
-}
-catch (Exception _ex20783)
-{
-V e_20762 = R.Caught(_ex20783);
-#line 22 "testkit"
-R.CallM(R.Get(th20782, KG.k_errs), KG.k_push, R.Add(((V)"update: "), (R.T(_t20784 = (R.T(_t20785 = e_20762) ? R.Get(e_20762, KG.k_stack) : _t20785)) ? _t20784 : e_20762)));
-#line 22 "testkit"
-break;
-}
-#line 23 "testkit"
-if ((R.T(renderEvery_20758) && R.SEq(R.Mod(i_20761, renderEvery_20758), ((V)0))))
-{
-#line 23 "testkit"
-try
-{
-#line 23 "testkit"
-R.CallM(ZK_20759, KG.k_renderGame, R.Div(((V)1), ((V)30)));
+R.CallM(ZK_20762, KG.k_updateGame, R.Div(((V)1), ((V)30)));
 }
 catch (Exception _ex20786)
 {
-V e_20763 = R.Caught(_ex20786);
+V e_20765 = R.Caught(_ex20786);
+#line 22 "testkit"
+R.CallM(R.Get(th20785, KG.k_errs), KG.k_push, R.Add(((V)"update: "), (R.T(_t20787 = (R.T(_t20788 = e_20765) ? R.Get(e_20765, KG.k_stack) : _t20788)) ? _t20787 : e_20765)));
+#line 22 "testkit"
+break;
+}
 #line 23 "testkit"
-R.CallM(R.Get(th20782, KG.k_errs), KG.k_push, R.Add(((V)"render: "), (R.T(_t20787 = (R.T(_t20788 = e_20763) ? R.Get(e_20763, KG.k_stack) : _t20788)) ? _t20787 : e_20763)));
+if ((R.T(renderEvery_20761) && R.SEq(R.Mod(i_20764, renderEvery_20761), ((V)0))))
+{
+#line 23 "testkit"
+try
+{
+#line 23 "testkit"
+R.CallM(ZK_20762, KG.k_renderGame, R.Div(((V)1), ((V)30)));
+}
+catch (Exception _ex20789)
+{
+V e_20766 = R.Caught(_ex20789);
+#line 23 "testkit"
+R.CallM(R.Get(th20785, KG.k_errs), KG.k_push, R.Add(((V)"render: "), (R.T(_t20790 = (R.T(_t20791 = e_20766) ? R.Get(e_20766, KG.k_stack) : _t20791)) ? _t20790 : e_20766)));
 #line 23 "testkit"
 break;
 }
 }
 #line 24 "testkit"
-R.Set(R.Get(G_20760, KG.k_you), KG.k_bot, V.True);
+R.Set(R.Get(G_20763, KG.k_you), KG.k_bot, V.True);
 }
 }
 #line 26 "testkit"
-G_20760 = R.Get(ZK_20759, KG.k_G);
+G_20763 = R.Get(ZK_20762, KG.k_G);
 #line 27 "testkit"
-return ((V)JsObject.New().P(KG.k_i, i_20761).P(KG.k_over, V.Bool(!!(R.T(G_20760) && R.T(R.Get(G_20760, KG.k_over))))).P(KG.k_t, (R.T(_t20789 = G_20760) ? R.Pos(R.CallM(R.Get(G_20760, KG.k_t), KG.k_toFixed, ((V)1))) : _t20789)).P(KG.k_timer, (R.T(_t20790 = G_20760) ? R.Pos(R.CallM(R.Get(G_20760, KG.k_timer), KG.k_toFixed, ((V)1))) : _t20790)).P(KG.k_gd, (R.T(_t20791 = G_20760) ? R.Get(G_20760, KG.k_gensDone) : _t20791)).P(KG.k_gn, (R.T(_t20792 = G_20760) ? R.Get(G_20760, KG.k_gensNeed) : _t20792)).P(KG.k_surv, (R.T(_t20793 = G_20760) ? R.CallM(R.Get(G_20760, KG.k_surv), KG.k_map, ((V)R.Fn("", 1, (V _ath20794, V s_20764) => {
-return R.Get(s_20764, KG.k_state);
-}))) : _t20793)).P(KG.k_mode, R.Get(ZK_20759, KG.k_mode)).P(KG.k_errs, R.CallM(R.Get(th20782, KG.k_errs), KG.k_slice, ((V)0), ((V)3))));
+return ((V)JsObject.New().P(KG.k_i, i_20764).P(KG.k_over, V.Bool(!!(R.T(G_20763) && R.T(R.Get(G_20763, KG.k_over))))).P(KG.k_t, (R.T(_t20792 = G_20763) ? R.Pos(R.CallM(R.Get(G_20763, KG.k_t), KG.k_toFixed, ((V)1))) : _t20792)).P(KG.k_timer, (R.T(_t20793 = G_20763) ? R.Pos(R.CallM(R.Get(G_20763, KG.k_timer), KG.k_toFixed, ((V)1))) : _t20793)).P(KG.k_gd, (R.T(_t20794 = G_20763) ? R.Get(G_20763, KG.k_gensDone) : _t20794)).P(KG.k_gn, (R.T(_t20795 = G_20763) ? R.Get(G_20763, KG.k_gensNeed) : _t20795)).P(KG.k_surv, (R.T(_t20796 = G_20763) ? R.CallM(R.Get(G_20763, KG.k_surv), KG.k_map, ((V)R.Fn("", 1, (V _ath20797, V s_20767) => {
+return R.Get(s_20767, KG.k_state);
+}))) : _t20796)).P(KG.k_mode, R.Get(ZK_20762, KG.k_mode)).P(KG.k_errs, R.CallM(R.Get(th20785, KG.k_errs), KG.k_slice, ((V)0), ((V)3))));
 return V.Undef;
-}))).P(KG.k_finish, R.Ctor(R.Fn("finish", 0, (V th20795) => {
-V ZK_20765 = default;
+}))).P(KG.k_finish, R.Ctor(R.Fn("finish", 0, (V th20798) => {
+V ZK_20768 = default;
 #line 30 "testkit"
-ZK_20765 = R.Call(Z_20742, V.Undef);
+ZK_20768 = R.Call(Z_20745, V.Undef);
 #line 30 "testkit"
 try
 {
 #line 30 "testkit"
-if ((R.T(R.Get(ZK_20765, KG.k_G)) && !R.T(R.Get(R.Get(ZK_20765, KG.k_G), KG.k_over))))
+if ((R.T(R.Get(ZK_20768, KG.k_G)) && !R.T(R.Get(R.Get(ZK_20768, KG.k_G), KG.k_over))))
 {
 #line 30 "testkit"
-if (R.T(R.Get(ZK_20765, KG.k_forceEnd))) {
-R.CallM(ZK_20765, KG.k_forceEnd);
+if (R.T(R.Get(ZK_20768, KG.k_forceEnd))) {
+R.CallM(ZK_20768, KG.k_forceEnd);
 }
 }
 }
-catch (Exception _ex20796)
+catch (Exception _ex20799)
 {
-V e_20766 = R.Caught(_ex20796);
+V e_20769 = R.Caught(_ex20799);
 #line 30 "testkit"
-R.CallM(R.Get(th20795, KG.k_errs), KG.k_push, R.Add(((V)"forceEnd: "), e_20766));
+R.CallM(R.Get(th20798, KG.k_errs), KG.k_push, R.Add(((V)"forceEnd: "), e_20769));
 }
 #line 30 "testkit"
-return ((V)JsObject.New().P(KG.k_mode, R.Get(ZK_20765, KG.k_mode)).P(KG.k_errs, R.CallM(R.Get(th20795, KG.k_errs), KG.k_slice, ((V)0), ((V)3))));
+return ((V)JsObject.New().P(KG.k_mode, R.Get(ZK_20768, KG.k_mode)).P(KG.k_errs, R.CallM(R.Get(th20798, KG.k_errs), KG.k_slice, ((V)0), ((V)3))));
 return V.Undef;
 })))));
 return V.Undef;
 }))), V.Undef);
 #line 34 "testkit"
-R.Set(GL.c_window.Get(), KG.k___SCR, R.New(GL.c_Map.Get(), ((V)R.Arr(((V)R.Arr(((V)"openLobby()"), ((V)R.Ctor(R.Fn("", 0, (V th20797) => {
+R.Set(GL.c_window.Get(), KG.k___SCR, R.New(GL.c_Map.Get(), ((V)R.Arr(((V)R.Arr(((V)"openLobby()"), ((V)R.Ctor(R.Fn("", 0, (V th20800) => {
 #line 35 "testkit"
 R.Call(GL.c_openLobby.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openColl('h')"), ((V)R.Ctor(R.Fn("", 0, (V th20798) => {
+}))))), ((V)R.Arr(((V)"openColl('h')"), ((V)R.Ctor(R.Fn("", 0, (V th20801) => {
 #line 36 "testkit"
 R.Call(GL.c_openColl.Get(), V.Undef, ((V)"h"));
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openColl('k')"), ((V)R.Ctor(R.Fn("", 0, (V th20799) => {
+}))))), ((V)R.Arr(((V)"openColl('k')"), ((V)R.Ctor(R.Fn("", 0, (V th20802) => {
 #line 37 "testkit"
 R.Call(GL.c_openColl.Get(), V.Undef, ((V)"k"));
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openStats()"), ((V)R.Ctor(R.Fn("", 0, (V th20800) => {
+}))))), ((V)R.Arr(((V)"openStats()"), ((V)R.Ctor(R.Fn("", 0, (V th20803) => {
 #line 38 "testkit"
 R.Call(GL.c_openStats.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openSettings()"), ((V)R.Ctor(R.Fn("", 0, (V th20801) => {
+}))))), ((V)R.Arr(((V)"openSettings()"), ((V)R.Ctor(R.Fn("", 0, (V th20804) => {
 #line 39 "testkit"
 R.Call(GL.c_openSettings.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openProfile()"), ((V)R.Ctor(R.Fn("", 0, (V th20802) => {
+}))))), ((V)R.Arr(((V)"openProfile()"), ((V)R.Ctor(R.Fn("", 0, (V th20805) => {
 #line 40 "testkit"
 R.Call(GL.c_openProfile.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openShop()"), ((V)R.Ctor(R.Fn("", 0, (V th20803) => {
+}))))), ((V)R.Arr(((V)"openShop()"), ((V)R.Ctor(R.Fn("", 0, (V th20806) => {
 #line 41 "testkit"
 R.Call(GL.c_openShop.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openPass()"), ((V)R.Ctor(R.Fn("", 0, (V th20804) => {
+}))))), ((V)R.Arr(((V)"openPass()"), ((V)R.Ctor(R.Fn("", 0, (V th20807) => {
 #line 42 "testkit"
 R.Call(GL.c_openPass.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openAch()"), ((V)R.Ctor(R.Fn("", 0, (V th20805) => {
+}))))), ((V)R.Arr(((V)"openAch()"), ((V)R.Ctor(R.Fn("", 0, (V th20808) => {
 #line 43 "testkit"
 R.Call(GL.c_openAch.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openHallo()"), ((V)R.Ctor(R.Fn("", 0, (V th20806) => {
+}))))), ((V)R.Arr(((V)"openHallo()"), ((V)R.Ctor(R.Fn("", 0, (V th20809) => {
 #line 44 "testkit"
 R.Call(GL.c_openHallo.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openStory()"), ((V)R.Ctor(R.Fn("", 0, (V th20807) => {
+}))))), ((V)R.Arr(((V)"openStory()"), ((V)R.Ctor(R.Fn("", 0, (V th20810) => {
 #line 45 "testkit"
 R.Call(GL.c_openStory.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openTerr()"), ((V)R.Ctor(R.Fn("", 0, (V th20808) => {
+}))))), ((V)R.Arr(((V)"openTerr()"), ((V)R.Ctor(R.Fn("", 0, (V th20811) => {
 #line 46 "testkit"
 R.Call(GL.c_openTerr.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"show('about')"), ((V)R.Ctor(R.Fn("", 0, (V th20809) => {
+}))))), ((V)R.Arr(((V)"show('about')"), ((V)R.Ctor(R.Fn("", 0, (V th20812) => {
 #line 47 "testkit"
 R.Call(GL.c_show.Get(), V.Undef, ((V)"about"));
 return V.Undef;
-}))))), ((V)R.Arr(((V)"lanOpen()"), ((V)R.Ctor(R.Fn("", 0, (V th20810) => {
+}))))), ((V)R.Arr(((V)"lanOpen()"), ((V)R.Ctor(R.Fn("", 0, (V th20813) => {
 #line 48 "testkit"
 R.Call(GL.c_lanOpen.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"frOpen()"), ((V)R.Ctor(R.Fn("", 0, (V th20811) => {
+}))))), ((V)R.Arr(((V)"frOpen()"), ((V)R.Ctor(R.Fn("", 0, (V th20814) => {
 #line 49 "testkit"
 R.Call(GL.c_frOpen.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"openChlog()"), ((V)R.Ctor(R.Fn("", 0, (V th20812) => {
+}))))), ((V)R.Arr(((V)"openChlog()"), ((V)R.Ctor(R.Fn("", 0, (V th20815) => {
 #line 50 "testkit"
 R.Call(GL.c_openChlog.Get(), V.Undef);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"confirmBox('Тест?',()=>{})"), ((V)R.Ctor(R.Fn("", 0, (V th20813) => {
+}))))), ((V)R.Arr(((V)"confirmBox('Тест?',()=>{})"), ((V)R.Ctor(R.Fn("", 0, (V th20816) => {
 #line 51 "testkit"
-R.Call(GL.c_confirmBox.Get(), V.Undef, ((V)"Тест?"), ((V)R.Fn("", 0, (V _ath20814) => {
+R.Call(GL.c_confirmBox.Get(), V.Undef, ((V)"Тест?"), ((V)R.Fn("", 0, (V _ath20817) => {
 return V.Undef;
 })));
 return V.Undef;
-}))))), ((V)R.Arr(((V)"window.__forceKiller='chorist';window.__forceMap='pizza';ZK.startNight('s');ZK.beginGame()"), ((V)R.Ctor(R.Fn("", 0, (V th20815) => {
+}))))), ((V)R.Arr(((V)"window.__forceKiller='chorist';window.__forceMap='pizza';ZK.startNight('s');ZK.beginGame()"), ((V)R.Ctor(R.Fn("", 0, (V th20818) => {
 #line 52 "testkit"
 R.Set(GL.c_window.Get(), KG.k___forceKiller, ((V)"chorist"));
 #line 52 "testkit"
@@ -290,7 +290,7 @@ R.CallM(GL.c_ZK.Get(), KG.k_startNight, ((V)"s"));
 #line 52 "testkit"
 R.CallM(GL.c_ZK.Get(), KG.k_beginGame);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"window.__forceKiller='freddy';window.__forceMap='park';ZK.startNight('k');ZK.beginGame()"), ((V)R.Ctor(R.Fn("", 0, (V th20816) => {
+}))))), ((V)R.Arr(((V)"window.__forceKiller='freddy';window.__forceMap='park';ZK.startNight('k');ZK.beginGame()"), ((V)R.Ctor(R.Fn("", 0, (V th20819) => {
 #line 53 "testkit"
 R.Set(GL.c_window.Get(), KG.k___forceKiller, ((V)"freddy"));
 #line 53 "testkit"
@@ -300,7 +300,7 @@ R.CallM(GL.c_ZK.Get(), KG.k_startNight, ((V)"k"));
 #line 53 "testkit"
 R.CallM(GL.c_ZK.Get(), KG.k_beginGame);
 return V.Undef;
-}))))), ((V)R.Arr(((V)"window.__forceMap='anime';ZK.startNight('s');ZK.beginGame();pauseGame()"), ((V)R.Ctor(R.Fn("", 0, (V th20817) => {
+}))))), ((V)R.Arr(((V)"window.__forceMap='anime';ZK.startNight('s');ZK.beginGame();pauseGame()"), ((V)R.Ctor(R.Fn("", 0, (V th20820) => {
 #line 54 "testkit"
 R.Set(GL.c_window.Get(), KG.k___forceMap, ((V)"anime"));
 #line 54 "testkit"

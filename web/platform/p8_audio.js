@@ -17,7 +17,9 @@ class AudioParam{constructor(node,name,def,min,max){this._n=node;this._name=name
   cancelScheduledValues(t){t=+t;const base=this._eval(t);this._ev=this._ev.filter(e=>e.t<t);if(!this._ev.length)this._v=base;__acmd('pa',this._n._id,this._name,4,0,t,0);return this}
   cancelAndHoldAtTime(t){const v=this._eval(t);this.cancelScheduledValues(t);this.setValueAtTime(v,t);return this}
   connect(){}}
-class AudioNode extends EventTarget{constructor(ctx,kind,args){super();this.context=ctx;this._id=__audioSeq++;this._kind=kind;this.numberOfInputs=1;this.numberOfOutputs=1;this.channelCount=2;__acmd('new',this._id,kind,args||null)}
+/* like WebAudio: once the JS object is unreachable the native node may be dropped when nothing feeds it any more */
+const __audioFin=typeof FinalizationRegistry==='function'?new FinalizationRegistry(id=>__acmd('gc',id)):null;
+class AudioNode extends EventTarget{constructor(ctx,kind,args){super();this.context=ctx;this._id=__audioSeq++;this._kind=kind;this.numberOfInputs=1;this.numberOfOutputs=1;this.channelCount=2;__acmd('new',this._id,kind,args||null);if(__audioFin)__audioFin.register(this,this._id)}
   connect(dst,out,inp){if(dst instanceof AudioParam){__acmd('con',this._id,dst._n._id,dst._name);return}if(!dst||dst._id===undefined)throw new TypeError('connect target');__acmd('con',this._id,dst._id,null);return dst}
   disconnect(dst){if(dst===undefined||typeof dst==='number')__acmd('dis',this._id,null,null);else if(dst instanceof AudioParam)__acmd('dis',this._id,dst._n._id,dst._name);else __acmd('dis',this._id,dst._id,null)}}
 class GainNode extends AudioNode{constructor(ctx){super(ctx,'gain');this.gain=new AudioParam(this,'gain',1)}}

@@ -78,6 +78,7 @@ namespace WW
         abstract class Node
         {
             public int id; public List<Node> inputs = new List<Node>(); public long stamp = -1;
+            public bool jsDead; public long idleSince = -1; // jsDead: the JS AudioNode object was garbage-collected (FinalizationRegistry)
             public float[][] outb = { new float[B], new float[B] };
             public Dictionary<string, Param> prms = new Dictionary<string, Param>();
             public Param P(string n, double d) { if (!prms.TryGetValue(n, out var p)) { p = new Param { value = d }; prms[n] = p; } return p; }
@@ -363,6 +364,7 @@ namespace WW
                     }
                     break;
                 case "stop": if (nodes.TryGetValue(I(c[1]), out var n5) && n5 is Source s5) { s5.stopS = (long)(Math.Max(D(c[2]), T0) * Rate); if (!s5.started) s5.Finish(); } break;
+                case "gc": if (nodes.TryGetValue(I(c[1]), out var ng) && ng != dest) ng.jsDead = true; break;
                 case "state": ctxRunning = (string)c[1] == "running"; break;
             }
         }
@@ -452,15 +454,37 @@ namespace WW
                 // unrouted media elements play straight to the output
                 foreach (var m in media.Values) if (!m.routed && m.playing) { var t = new[] { new float[B], new float[B] }; m.Render(t); for (int i = 0; i < B; i++) { mixL[i] = Clip(mixL[i] + t[0][i] * Master); mixR[i] = Clip(mixR[i] + t[1][i] * Master); } }
                 // drop finished sources from the graph (like WebAudio GC)
-                if ((blocks & 63) == 0)
-                {
-                    var dead = new List<int>();
-                    foreach (var kv in nodes) if (kv.Value.Done) dead.Add(kv.Key);
-                    foreach (var id in dead) { var n = nodes[id]; nodes.Remove(id); foreach (var x in nodes.Values) { x.inputs.Remove(n); foreach (var p in x.prms.Values) p.inputs.Remove(n); } }
-                }
+                // and, like WebAudio, collect nodes the JS side no longer references once nothing feeds them any more
+                // (without this every per-sound gain/filter stayed in the graph forever: ~55k nodes after 16 rounds,
+                // and the O(dead*nodes) sweep below then stalled the audio thread -> slow/hung quit)
+                if ((blocks & 63) == 0) Sweep();
             }
             catch (Exception e) { UnityEngine.Debug.LogWarning("WW_AUDIO render: " + e.Message); Array.Clear(mixL, 0, B); Array.Clear(mixR, 0, B); }
             blocks++; Interlocked.Exchange(ref blocksPub, blocks);
+        }
+        static readonly HashSet<Node> deadSet = new HashSet<Node>(); static readonly List<int> deadIds = new List<int>();
+        static bool Collectable(Node n)
+        {
+            if (n == dest) return false;
+            if (n.Done) return true;
+            if (!n.jsDead) return false;
+            if (n is Source so) return !so.started;
+            if (n is MediaNode) return false; // produces sound without inputs (media element)
+            bool fed = n.inputs.Count > 0; if (!fed) foreach (var p in n.prms.Values) if (p.inputs.Count > 0) { fed = true; break; }
+            if (fed) { n.idleSince = -1; return false; }
+            if (n is Delay) { if (n.idleSince < 0) n.idleSince = blocks; return blocks - n.idleSince > Rate * 3 / B; } // let an echo tail ring out
+            return true;
+        }
+        static void Sweep()
+        {
+            for (int pass = 0; pass < 4; pass++)
+            {
+                deadSet.Clear(); deadIds.Clear();
+                foreach (var kv in nodes) if (Collectable(kv.Value)) { deadSet.Add(kv.Value); deadIds.Add(kv.Key); }
+                if (deadIds.Count == 0) return;
+                foreach (var id in deadIds) nodes.Remove(id);
+                foreach (var x in nodes.Values) { if (x.inputs.Count > 0) x.inputs.RemoveAll(deadSet.Contains); foreach (var p in x.prms.Values) if (p.inputs.Count > 0) p.inputs.RemoveAll(deadSet.Contains); }
+            }
         }
         static float Clip(float x) => x > 1 ? 1 : x < -1 ? -1 : (float.IsNaN(x) ? 0 : x);
         public static int NodeCount => nodes.Count;
