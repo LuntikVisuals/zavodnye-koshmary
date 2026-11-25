@@ -261,7 +261,7 @@ namespace WW
         void LateUpdate()
         {
             if (gameImg == null) return;
-            PlaceImg(gameImg, game, booted && game.visible); PlaceImg(uiImg, ui, booted);
+            PlaceImg(gameImg, game, booted && game.visible && !WW.Gfx.GfxWorld.Dbg.Contains("nogame")); PlaceImg(uiImg, ui, booted && !WW.Gfx.GfxWorld.Dbg.Contains("noui"));
         }
 
         // ----------------------------------------------------------- viewport

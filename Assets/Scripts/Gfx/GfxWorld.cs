@@ -48,13 +48,15 @@ namespace WW.Gfx
         public static Light2D MkLight(Transform parent, string name, Light2D.LightType type, bool shadows)
         {
             var go = new GameObject(name); go.transform.SetParent(parent, false);
-            var l = go.AddComponent<Light2D>(); l.lightType = type;
+            var l = go.AddComponent<Light2D>();
+            var ls = SortingLayer.layers; var ids = new int[ls.Length]; for (int i = 0; i < ls.Length; i++) ids[i] = ls[i].id;
+            typeof(Light2D).GetField("m_ApplyToSortingLayers", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(l, ids);
+            l.lightType = type;
             fNQ = fNQ ?? typeof(Light2D).GetField("m_NormalMapQuality", BindingFlags.Instance | BindingFlags.NonPublic);
             fND = fND ?? typeof(Light2D).GetField("m_NormalMapDistance", BindingFlags.Instance | BindingFlags.NonPublic);
             if (type != Light2D.LightType.Global) { fNQ?.SetValue(l, Light2D.NormalMapQuality.Accurate); fND?.SetValue(l, 36f); }
+            l.overlapOperation = Light2D.OverlapOperation.Additive;
             l.shadowsEnabled = shadows; l.shadowIntensity = 1f; l.shadowSoftness = 0.25f; l.falloffIntensity = 0.55f;
-            var ls = SortingLayer.layers; var ids = new int[ls.Length]; for (int i = 0; i < ls.Length; i++) ids[i] = ls[i].id;
-            typeof(Light2D).GetField("m_ApplyToSortingLayers", BindingFlags.Instance | BindingFlags.NonPublic)?.SetValue(l, ids);
             return l;
         }
         void BuildLights()
@@ -83,8 +85,10 @@ namespace WW.Gfx
             if (pn < 28) return 0;
             int mv = (int)pk[27];
             if (map == null || mv != mapVer || mapId == null) { RebuildMap(); mapVer = mv; }
+            var dv = GfxJs.Global("__gfxDbg"); Dbg = dv.IsUndef ? "" : R.ToStr(dv);
             Apply(g);
-            return WorldCid;
+            if (Dbg.Length > 0) DebugToggles();
+            return Dbg.Contains("nowc") ? 0 : WorldCid;
         }
         void SetActive(bool on)
         {
@@ -178,6 +182,38 @@ namespace WW.Gfx
             vig.color.Override(inj ? new Color(0.32f, 0f, 0f) : Color.black); vig.intensity.Override(inj ? 0.52f : 0.42f);
             chrom.intensity.Override(0.12f + Mathf.Min(0.5f, shake * 0.6f + red * 0.4f));
             cadj.saturation.Override(roleK ? -22f : -14f);
+        }
+        public static string Dbg = ""; bool dumped, stdDone;
+        void DebugToggles()
+        {
+            if (Dbg.Contains("dump") && !dumped)
+            {
+                dumped = true; var sb = new System.Text.StringBuilder("WW_GFX dump cam=" + cam.transform.position + " size=" + cam.orthographicSize + " rect=" + cam.rect + "\n");
+                foreach (var l in root.GetComponentsInChildren<Light2D>(false)) sb.Append(l.name + " ov=" + l.overlapOperation + " nq=" + l.normalMapQuality + " type=" + l.lightType + " en=" + l.isActiveAndEnabled + " I=" + l.intensity + " col=" + l.color + " pos=" + l.transform.position + " layers=" + l.targetSortingLayers.Length + " blend=" + l.blendStyleIndex + "\n");
+                foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false)) if (r.name.StartsWith("floor") || r.name.StartsWith("wall")) sb.Append(r.name + " order=" + r.sortingOrder + " layer=" + r.sortingLayerID + " bounds=" + r.bounds + " mat=" + r.sharedMaterial.shader.name + " tex=" + r.sharedMaterial.mainTexture + "\n");
+                Debug.Log(sb.ToString());
+            }
+            if (Dbg.Contains("onlyfloor")) foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false)) if (!r.name.StartsWith("floor")) r.enabled = false;
+            if (Dbg.Contains("unlitfloor")) { var um = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default") ?? Shader.Find("Sprites/Default")); foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false)) if (r.name.StartsWith("floor")) { var m2 = new Material(um); m2.mainTexture = r.sharedMaterial.mainTexture; r.sharedMaterial = m2; } }
+            if (Dbg.Contains("onlyglobal")) foreach (var l in root.GetComponentsInChildren<Light2D>(false)) if (l != global) l.enabled = false;
+            if (Dbg.Contains("flatnormal")) foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false)) r.sharedMaterial.SetTexture("_NormalMap", null);
+            if (Dbg.Contains("nonpass")) foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false)) r.sharedMaterial.SetShaderPassEnabled("NormalsRendering", false);
+            if (Dbg.Contains("stdlit") && !stdDone) { stdDone = true; var sh = Shader.Find("Universal Render Pipeline/2D/Mesh2D-Lit-Default"); Debug.Log("WW_GFX stdlit shader " + sh); if (sh != null) foreach (var r in root.GetComponentsInChildren<MeshRenderer>(false)) if (r.name.StartsWith("floor")) { var m2 = new Material(sh); m2.SetTexture("_MainTex", r.sharedMaterial.GetTexture("_MainTex")); m2.SetTexture("_NormalMap", r.sharedMaterial.GetTexture("_NormalMap")); r.sharedMaterial = m2; } }
+            if (Dbg.Contains("allnoshadow")) foreach (var l in root.GetComponentsInChildren<Light2D>(false)) l.shadowsEnabled = false;
+            if (Dbg.Contains("nolnorm")) foreach (var l in root.GetComponentsInChildren<Light2D>(false)) fNQ.SetValue(l, Light2D.NormalMapQuality.Disabled);
+            if (Dbg.Contains("onlyvision")) foreach (var l in root.GetComponentsInChildren<Light2D>(false)) if (l != global && l != own) l.enabled = false;
+            if (Dbg.Contains("onlynear")) foreach (var l in root.GetComponentsInChildren<Light2D>(false)) if (l != global && l != ownNear) l.enabled = false;
+            if (Dbg.Contains("onlyexp")) foreach (var l in root.GetComponentsInChildren<Light2D>(false)) if (l != global && l != explored) l.enabled = false;
+            if (Dbg.Contains("conerot0")) own.transform.localRotation = Quaternion.identity;
+            if (Dbg.Contains("cone360")) { own.pointLightOuterAngle = 360; own.pointLightInnerAngle = 360; }
+            if (Dbg.Contains("conehard")) { own.pointLightInnerAngle = own.pointLightOuterAngle - 1; }
+            if (Dbg.Contains("own0")) own.intensity = 0.001f;
+            if (Dbg.Contains("ownplain")) { own.shadowsEnabled = false; fNQ.SetValue(own, Light2D.NormalMapQuality.Disabled); }
+            if (Dbg.Contains("ownalpha")) own.overlapOperation = Light2D.OverlapOperation.AlphaBlend; else own.overlapOperation = Light2D.OverlapOperation.Additive;
+            if (Dbg.Contains("noexp")) explored.intensity = 0; if (Dbg.Contains("noglobal")) global.intensity = 0; if (Dbg.Contains("fullbright")) global.intensity = 1;
+            if (Dbg.Contains("noown")) { own.intensity = 0; ownNear.intensity = 0; }
+            if (Dbg.Contains("nopp")) camData.renderPostProcessing = false; else camData.renderPostProcessing = true;
+            if (Dbg.Contains("noshadow")) { own.shadowsEnabled = false; ownNear.shadowsEnabled = false; } else { own.shadowsEnabled = true; ownNear.shadowsEnabled = true; }
         }
         string S(int i) => i >= 0 && i < str.Length ? str[i] : "";
         static void Cone(Light2D l, float x, float y, float face, float len, float half, float k, Color col)
