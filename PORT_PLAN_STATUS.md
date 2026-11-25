@@ -36,3 +36,10 @@ Regenerate after any source change: `tools/gen.sh`. Quick compile check: `tools/
 - Tests: tools/web/test_pause.py (tap/Esc/Back/resume/icon centring), menu_cmp.py, pause_chrome.py, perf.py.
 - Known: box (CPU-only llvmpipe) ~7-13 fps; Boehm GC ~1 collection/frame (allocation-heavy compiled JS) = main perf limit.
   APK signed with debug key (can't update over 4.0.1 without the original LuntikVisuals keystore).
+
+## Update over 4.0.1 (2026-11-26)
+- 4.0.1: com.luntikvisuals.zavodnyekoshmary, versionCode 24, minSdk 24, cert CN=LuntikVisuals,OU=Games (SHA-256 0fa1f7e8…a501).
+- That cert is the key used by /workspace/horror-android (WW 4.x wrapper) via the untracked /workspace/apk-keys/keystore.properties.
+- WWBuild.BuildAndroid signs with it when the properties file exists ($WW_KEYSTORE_PROPS overrides the path); secrets never touch the project, settings are cleared after the build.
+- 5.0.0: versionCode 25, minSdk 25 (Unity 6000.3 rejects 24: "Minimum supported Android API level is 25").
+- Emulator: 4.0.1 installed, save changed (map Аквапарк, 2 на 6, 110 coins), `adb install -r` 5.0.0 -> Success (firstInstallTime kept), WW_MIGRATE imported 2 keys, settings and coins present. Shot: shots/final/10_update_401_to_500_save_migrated.png
