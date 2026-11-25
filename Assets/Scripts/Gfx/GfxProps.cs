@@ -8,7 +8,7 @@ namespace WW.Gfx
     {
         readonly Transform parent; Transform root; GfxMap map;
         class DoorO { public Transform pivot; public ShadowCaster2D caster; public int x, y; public bool vert; public GameObject brokenGo, leaf; }
-        class GenO { public Transform t; public MeshRenderer body; public Material[] lamps; public int tx, ty; }
+        class GenO { public Transform t; public MeshRenderer body; public Material[] lamps; public int tx, ty; public bool done; }
         readonly List<DoorO> doors = new List<DoorO>(); readonly List<GenO> gens = new List<GenO>();
         readonly Dictionary<int, Transform> lockers = new Dictionary<int, Transform>();
         readonly List<Transform> gates = new List<Transform>();
@@ -24,7 +24,7 @@ namespace WW.Gfx
             for (int y = 0; y < m.MH; y++) for (int x = 0; x < m.MW; x++)
                 {
                     int o = m.objAt[y * m.MW + x]; if (o == 0 || o == GfxMap.O_GEN) continue;
-                    if (o == GfxMap.O_LOCKER) { lockers[y * 1000 + x] = Sprite("locker", x * TS + 16, y * TS + 16, 32, 32, 20 + y, 0).transform; continue; }
+                    if (o == GfxMap.O_LOCKER) { lockers[y * 1000 + x] = Sprite("locker", x * TS + 16, y * TS + 16, 48, 48, 20 + y, 0).transform; continue; }
                     string s = PropSprite(o, x, y); if (s == null) continue;
                     Sprite(s, x * TS + 16, y * TS + 16, PropSize(o), PropSize(o), 12 + (o == GfxMap.O_TABLE ? 1 : 0), 0);
                     if (o == GfxMap.O_ARCADE) glowCol[(long)(y * TS + 14) * 100000 + x * TS + 16] = ArcadeCol(x, y);
@@ -32,12 +32,12 @@ namespace WW.Gfx
             for (int i = 0; i + 1 < m.grates.Length; i += 2) Sprite("grate", m.grates[i] * TS + 16, m.grates[i + 1] * TS + 16, 32, 32, 9, 0);
             for (int i = 0; i + 1 < m.speakers.Length; i += 2) Sprite("speaker", m.speakers[i] * TS + 16, m.speakers[i + 1] * TS + 16, 32, 32, 11, 0);
         }
-        static float PropSize(int o) => o == GfxMap.O_TABLE ? 40 : 34;
+        static float PropSize(int o) => 48;   // baked prop windows are 48x48 game px around the tile centre
         string PropSprite(int o, int x, int y)
         {
             switch (o)
             {
-                case GfxMap.O_TABLE: return "table"; case GfxMap.O_ARCADE: return "arcade"; case GfxMap.O_COUNTER: return "counter"; case GfxMap.O_CRATE: return "crate";
+                case GfxMap.O_TABLE: return "table"; case GfxMap.O_ARCADE: return "arcade" + (int)(GfxMap.Hash(x, y) * 3.99f); case GfxMap.O_COUNTER: return "counter"; case GfxMap.O_CRATE: return "crate";
                 case GfxMap.O_VENT: return "vent"; case GfxMap.O_DESK: return "desk"; case GfxMap.O_BOILER: return "boiler"; case GfxMap.O_RACK: return "rack"; case GfxMap.O_PRIZE: return "prize";
             }
             return null;
@@ -81,14 +81,14 @@ namespace WW.Gfx
             if (g == null || g.tx != tx || g.ty != ty)
             {
                 if (g != null) Object.Destroy(g.t.gameObject);
-                g = new GenO { tx = tx, ty = ty }; var go = Sprite("gen", tx * TS + 16, ty * TS + 16, 40, 40, 14, 0); g.t = go.transform; g.body = go.GetComponent<MeshRenderer>();
+                g = new GenO { tx = tx, ty = ty }; var go = Sprite("gen", tx * TS + 16, ty * TS + 16, 48, 48, 14, 0); g.t = go.transform; g.body = go.GetComponent<MeshRenderer>();
                 g.lamps = new Material[2];
-                for (int k = 0; k < 2; k++) { var l = Sprite("genlamp", -0.16f + k * 0.32f, -0.30f, 0.16f, 0.16f, 15, 0, g.t); l.transform.localPosition = new Vector3(-0.14f + k * 0.28f, 0.28f, 0); var m = new Material(GfxRes.Mat("props/genlamp")); l.GetComponent<MeshRenderer>().sharedMaterial = m; g.lamps[k] = m; }
+                for (int k = 0; k < 2; k++) { var l = Sprite("genlamp", -0.16f + k * 0.32f, -0.30f, 0.16f, 0.16f, 15, 0, g.t); l.transform.localPosition = new Vector3((-5f + k * 10f) / 48f, 4f / 48f, -0.01f); l.transform.localScale = new Vector3(7.5f / 48f, 7.5f / 48f, 1); var m = new Material(GfxRes.Mat("props/genlamp")); l.GetComponent<MeshRenderer>().sharedMaterial = m; g.lamps[k] = m; }
                 gens[i] = g;
             }
             for (int k = 0; k < 2; k++) { bool lit = prog >= (k + 1) * 0.5f - 1e-6f; g.lamps[k].SetColor("_EmisColor", lit ? new Color(0.3f, 1f, 0.35f, 1.6f) : new Color(0.5f, 0.05f, 0f, rep ? 0.6f + 0.4f * Mathf.Sin(t * 10) : 0.25f)); }
             float vib = rep && !done ? Mathf.Sin(t * 60) * 0.4f : 0; g.t.localPosition = GfxRes.P(tx * TS + 16 + vib, ty * TS + 16);
-            g.body.sharedMaterial.SetFloat("_Wet", 0);
+            if (g.done != done) { g.done = done; g.body.sharedMaterial = GfxRes.Mat(done ? "props/gen_done" : "props/gen"); }
         }
         public void GensUsed(int n) { for (int i = n; i < gens.Count; i++) if (gens[i] != null) { Object.Destroy(gens[i].t.gameObject); gens[i] = null; } }
 

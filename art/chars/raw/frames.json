@@ -1,0 +1,182 @@
+{
+ "marina": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a5570",
+   "col2": "#e0a020",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": null
+  }
+ },
+ "artem": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7a2620",
+   "col2": "#d8d8d0",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": null
+  }
+ },
+ "lida": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2a5f78",
+   "col2": "#d8463a",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": null
+  }
+ },
+ "gleb": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#262a28",
+   "col2": "#3e4640",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": null
+  }
+ },
+ "ksenia": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4a3a52",
+   "col2": "#cfc8c0",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": null
+  }
+ },
+ "pavel": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#232e46",
+   "col2": "#c9a227",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": null
+  }
+ },
+ "rosa": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2f6a68",
+   "col2": "#f0c23a",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": null
+  }
+ },
+ "cassidy": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4e2a66",
+   "col2": "#e2c062",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": null
+  }
+ },
+ "chorist": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "attack",
+   "idle",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4e3a5c",
+   "col2": "#ddd4c2",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff2a0"
+  }
+ },
+ "huntsman": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "attack",
+   "idle",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5a4632",
+   "col2": "#8a5a32",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffb020"
+  }
+ }
+}

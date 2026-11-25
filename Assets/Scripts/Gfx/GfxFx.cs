@@ -1,4 +1,5 @@
-// WW engine graphics: blood, decals, particles, weather.
+// WW engine graphics: blood (spray particles, splats on the floor, drips from injured survivors, pools under downed ones,
+// a burst on elimination). Purely visual, driven by the game state; procedural textures (no third-party assets).
 using System.Collections.Generic;
 using UnityEngine;
 namespace WW.Gfx
@@ -6,11 +7,130 @@ namespace WW.Gfx
     public class GfxFx
     {
         readonly Transform parent; Transform root; GfxMap map;
+        class P { public Vector2 p, v; public float life, max, size; public MeshRenderer r; public MaterialPropertyBlock mpb = new MaterialPropertyBlock(); }
+        class D { public MeshRenderer r; public float born, size; public MaterialPropertyBlock mpb = new MaterialPropertyBlock(); public float grow, target; public int owner = -1; }
+        readonly List<P> parts = new List<P>(); readonly List<D> decals = new List<D>(); int decalNext;
+        static Material dropMat, splatMat; static Texture2D splatTex; static readonly int ID_UV = Shader.PropertyToID("_UVRect"), ID_Col = Shader.PropertyToID("_Color");
+        readonly Dictionary<long, float> seen = new Dictionary<long, float>(); readonly List<long> tmpKeys = new List<long>();
+        int[] lastSt = new int[0]; Vector2[] lastPos = new Vector2[0]; float[] dripT = new float[0]; D[] pool = new D[0];
+        float now;
         public GfxFx(Transform p) { parent = p; }
-        public void Reset(GfxMap m) { map = m; if (root != null) Object.Destroy(root.gameObject); root = new GameObject("fx").transform; root.SetParent(parent, false); }
-        public void Event(int type, float x, float y, float t) { }
+        public void Reset(GfxMap m)
+        {
+            map = m; if (root != null) Object.Destroy(root.gameObject); root = new GameObject("fx").transform; root.SetParent(parent, false);
+            parts.Clear(); decals.Clear(); decalNext = 0; seen.Clear(); lastSt = new int[0];
+            if (splatTex == null) BuildTextures();
+        }
+        // 4x2 atlas: 0..5 splats, 6 = droplet, 7 = smear
+        static void BuildTextures()
+        {
+            int S = 128, W = S * 4, H = S * 2; var px = new Color32[W * H]; var hgt = new float[W * H]; var rnd = new System.Random(11);
+            for (int k = 0; k < 8; k++)
+            {
+                int ox = (k % 4) * S, oy = (k / 4) * S; var blobs = new List<Vector3>();
+                if (k == 6) blobs.Add(new Vector3(64, 64, 40));
+                else if (k == 7) { for (int i = 0; i < 9; i++) blobs.Add(new Vector3(24 + i * 10, 64 + (float)(rnd.NextDouble() - 0.5) * 8, 10 + (float)rnd.NextDouble() * 6)); }
+                else
+                {
+                    blobs.Add(new Vector3(64, 64, 22 + (float)rnd.NextDouble() * 10));
+                    int n = 5 + rnd.Next(6); for (int i = 0; i < n; i++) { float a = (float)(rnd.NextDouble() * 6.283), d = 14 + (float)rnd.NextDouble() * 26; blobs.Add(new Vector3(64 + Mathf.Cos(a) * d, 64 + Mathf.Sin(a) * d, 5 + (float)rnd.NextDouble() * 10)); }
+                    int nd = 8 + rnd.Next(10); for (int i = 0; i < nd; i++) { float a = (float)(rnd.NextDouble() * 6.283), d = 34 + (float)rnd.NextDouble() * 26; blobs.Add(new Vector3(64 + Mathf.Cos(a) * d, 64 + Mathf.Sin(a) * d, 1.5f + (float)rnd.NextDouble() * 3)); }
+                }
+                for (int y = 0; y < S; y++) for (int x = 0; x < S; x++)
+                    {
+                        float f = 0; foreach (var b in blobs) { float dx = x - b.x, dy = y - b.y; f += b.z * b.z / (dx * dx + dy * dy + 1); }
+                        float a = Mathf.Clamp01((f - 1f) * 1.5f); float h = Mathf.Clamp01((f - 1f) * 0.25f);
+                        int i2 = (oy + y) * W + ox + x; hgt[i2] = h;
+                        float dark = 0.55f + 0.45f * (1 - h);
+                        px[i2] = new Color32((byte)(120 * dark + 30), (byte)(8 * dark), (byte)(10 * dark), (byte)(a * 255));
+                    }
+            }
+            splatTex = new Texture2D(W, H, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp }; splatTex.SetPixels32(px); splatTex.Apply(true);
+            // wet normal map from the height
+            var nrm = new Texture2D(W, H, TextureFormat.RGBA32, true, true) { wrapMode = TextureWrapMode.Clamp }; var np = new Color32[W * H];
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++)
+                {
+                    float hx = hgt[y * W + Mathf.Min(W - 1, x + 1)] - hgt[y * W + Mathf.Max(0, x - 1)], hy = hgt[Mathf.Min(H - 1, y + 1) * W + x] - hgt[Mathf.Max(0, y - 1) * W + x];
+                    var n = new Vector3(-hx * 6, -hy * 6, 1).normalized; np[y * W + x] = new Color32((byte)(n.x * 127 + 128), (byte)(n.y * 127 + 128), (byte)(n.z * 127 + 128), 255);
+                }
+            nrm.SetPixels32(np); nrm.Apply(true);
+            splatMat = GfxRes.Plain("blood", splatTex, false); splatMat.SetTexture("_NormalMap", nrm); splatMat.SetFloat("_Relief", 1f);
+            dropMat = GfxRes.Plain("blooddrop", splatTex, false);
+        }
+        static Vector4 Cell(int k) => new Vector4((k % 4) * 0.25f, 1 - (k / 4 + 1) * 0.5f, 0.25f, 0.5f);
+        D Decal(float x, float y, float size, int cell, float rot, float alpha = 0.92f)
+        {
+            int max = GfxQuality.Particles; D d;
+            if (decals.Count < max) { d = new D(); d.r = GfxRes.MeshObj("blood", root, GfxRes.Quad, splatMat, 11).GetComponent<MeshRenderer>(); decals.Add(d); }
+            else { d = decals[decalNext]; decalNext = (decalNext + 1) % max; }
+            d.r.gameObject.SetActive(true); d.r.transform.localPosition = GfxRes.P(x, y); d.r.transform.localRotation = Quaternion.Euler(0, 0, rot);
+            d.r.transform.localScale = new Vector3(size, size, 1); d.size = size; d.born = now; d.grow = 0; d.target = size; d.owner = -1;
+            d.mpb.SetVector(ID_UV, Cell(cell)); d.mpb.SetColor(ID_Col, new Color(1, 1, 1, alpha)); d.r.SetPropertyBlock(d.mpb); return d;
+        }
+        void Spray(float x, float y, int n, float speed, float spread, float dir)
+        {
+            for (int i = 0; i < n; i++)
+            {
+                P p = null; foreach (var q in parts) if (q.life <= 0) { p = q; break; }
+                if (p == null) { if (parts.Count >= GfxQuality.Particles) return; p = new P(); p.r = GfxRes.MeshObj("drop", root, GfxRes.Quad, dropMat, 60).GetComponent<MeshRenderer>(); p.mpb.SetVector(ID_UV, Cell(6)); p.r.SetPropertyBlock(p.mpb); parts.Add(p); }
+                float a = dir + Random.Range(-spread, spread), s = speed * Random.Range(0.35f, 1f);
+                p.p = new Vector2(x, y); p.v = new Vector2(Mathf.Cos(a) * s, Mathf.Sin(a) * s); p.max = p.life = Random.Range(0.25f, 0.6f); p.size = Random.Range(2.5f, 5.5f);
+                p.r.gameObject.SetActive(true);
+            }
+        }
+        bool New(int type, float x, float y)
+        {
+            long k = ((long)type << 50) ^ ((long)Mathf.RoundToInt(x) << 25) ^ Mathf.RoundToInt(y);
+            if (seen.ContainsKey(k)) { seen[k] = now; return false; }
+            seen[k] = now; return true;
+        }
+        public void Event(int type, float x, float y, float t)
+        {
+            if (type == 3 && New(3, x, y))   // hit: spray + splats
+            {
+                Spray(x, y, 26, 260, Mathf.PI, Random.Range(0, Mathf.PI * 2));
+                Decal(x + Random.Range(-6, 6), y + Random.Range(-6, 6), Random.Range(34, 50), Random.Range(0, 6), Random.Range(0, 360));
+                for (int i = 0; i < 3; i++) Decal(x + Random.Range(-28, 28), y + Random.Range(-28, 28), Random.Range(10, 18), Random.Range(0, 6), Random.Range(0, 360));
+            }
+        }
         public void BeginSurv() { }
-        public void Surv(int i, float x, float y, int st, int hp, bool moving, float t) { }
-        public void Frame(float t, float dt) { }
+        public void Surv(int i, float x, float y, int st, int hp, bool moving, float t)
+        {
+            if (lastSt.Length <= i) { System.Array.Resize(ref lastSt, i + 1); System.Array.Resize(ref lastPos, i + 1); System.Array.Resize(ref dripT, i + 1); System.Array.Resize(ref pool, i + 1); lastSt[i] = st; lastPos[i] = new Vector2(x, y); }
+            int prev = lastSt[i]; lastSt[i] = st;
+            // eliminated (dead) right now: burst and a large splatter where they were
+            if (st == 6 && prev != 6 && prev != 7)
+            {
+                var lp = lastPos[i]; Spray(lp.x, lp.y, 60, 380, Mathf.PI, 0);
+                Decal(lp.x, lp.y, 92, Random.Range(0, 6), Random.Range(0, 360)); for (int k = 0; k < 6; k++) Decal(lp.x + Random.Range(-50, 50), lp.y + Random.Range(-50, 50), Random.Range(14, 30), Random.Range(0, 6), Random.Range(0, 360));
+            }
+            if (st == 6 || st == 7 || st == 4 || st == 5 || st == 8) { lastPos[i] = new Vector2(x, y); return; }
+            // downed: a pool grows slowly under them
+            if (st == 1)
+            {
+                if (pool[i] == null || pool[i].owner != i || prev != 1) { pool[i] = Decal(x, y, 20, Random.Range(0, 6), Random.Range(0, 360), 0.85f); pool[i].owner = i; pool[i].target = 64; }
+                var d = pool[i]; d.size = Mathf.MoveTowards(d.size, d.target, Time.deltaTime * 5f); d.r.transform.localScale = new Vector3(d.size, d.size, 1);
+            }
+            else if (pool[i] != null && pool[i].owner == i) pool[i].owner = -1;
+            // injured and moving: drips
+            if (hp == 1 && st == 0 && moving)
+            {
+                dripT[i] -= Time.deltaTime; if (dripT[i] <= 0) { dripT[i] = Random.Range(0.25f, 0.55f); Decal(x + Random.Range(-5, 5), y + Random.Range(-5, 5), Random.Range(5, 9), 6, 0, 0.85f); }
+            }
+            lastPos[i] = new Vector2(x, y);
+        }
+        public void Frame(float t, float dt)
+        {
+            now = t;
+            foreach (var p in parts)
+            {
+                if (p.life <= 0) continue; p.life -= dt;
+                if (p.life <= 0) { p.r.gameObject.SetActive(false); if (Random.value < 0.35f) Decal(p.p.x, p.p.y, p.size * 1.6f, 6, 0, 0.85f); continue; }
+                p.p += p.v * dt; p.v *= Mathf.Max(0, 1 - dt * 5f);
+                float k = p.life / p.max; p.r.transform.localPosition = GfxRes.P(p.p.x, p.p.y); p.r.transform.localScale = new Vector3(p.size * (0.6f + 0.4f * k), p.size * (0.6f + 0.4f * k), 1);
+            }
+            // forget events that disappeared
+            tmpKeys.Clear(); foreach (var kv in seen) if (t - kv.Value > 1.5f) tmpKeys.Add(kv.Key); foreach (var k in tmpKeys) seen.Remove(k);
+        }
     }
 }
