@@ -50,7 +50,7 @@ When the bridge is on, `renderGame` sends a numeric state packet (`tools/web/zz_
 | Chromatic aberration | off | off | on |
 | Particles + decals | 40 | 120 | 300 |
 
-Medium is designed for an Adreno 619-class GPU. The scene uses about 40–60 draw calls, 1 light draw, 1 small light buffer, texture atlases and no real-time Unity 2D lights. Medium is the Android default; `-gfxq low|medium|high` overrides it. The in-game choice needs one new line in Settings, and Максим has to approve that menu change.
+Medium is designed for an Adreno 619-class GPU. The scene uses about a few dozen draw calls (an estimate, not measured on device), 1 light draw, 1 small light buffer, texture atlases and no real-time Unity 2D lights. Medium is the Android default; `-gfxq low|medium|high` overrides it. The in-game choice needs one new line in Settings, and Максим has to approve that menu change.
 
 FPS measured on this box: see `shots/sample/final/fps.txt`. That is a CPU software renderer (llvmpipe, no GPU), so the absolute numbers are **not** phone numbers; only the relative cost between presets means something. It must be checked on the real phone.
 
