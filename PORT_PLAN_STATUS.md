@@ -24,3 +24,15 @@ Regenerate after any source change: `tools/gen.sh`. Quick compile check: `tools/
 ## State
 - sem: SEM_SAME. difftest: DT_SAME (bit-identical to V8 over the whole scenario).
 - Old hand-port (Assets/Scripts/Game.cs …), transpiler tools/tx and Gen~ removed (in git history).
+
+## Fixes 2026-11-25 (pause report from Максим)
+- Linear gradients drew with the wrong end point (SkiaExec read [x0,y0,r0,x1,y1,r1] as x1=r0,y1=x1): every CSS/canvas
+  linear-gradient was flat/pale (menu buttons, HUD, in-game shading). Fixed; all 21 screens now closer to 4.0.1
+  (e.g. game_k meanAbsDiff 105 -> 37, pause 74 -> 22; remaining diff = random scene/timing).
+- <button> with a fixed height: content now vertically centred like Chrome (pause "II" sat at the top of its frame).
+- Audio: native nodes of GC'd JS AudioNodes are collected (WebAudio semantics). Before: ~55k leaked nodes after 16 rounds,
+  O(n^2) sweep stalled the audio thread -> slow quit. Now max ~2.5k, quitSlow 0, rounds ~40% faster.
+- GC: non-incremental Boehm (avg frame -30% on box).
+- Tests: tools/web/test_pause.py (tap/Esc/Back/resume/icon centring), menu_cmp.py, pause_chrome.py, perf.py.
+- Known: box (CPU-only llvmpipe) ~7-13 fps; Boehm GC ~1 collection/frame (allocation-heavy compiled JS) = main perf limit.
+  APK signed with debug key (can't update over 4.0.1 without the original LuntikVisuals keystore).
