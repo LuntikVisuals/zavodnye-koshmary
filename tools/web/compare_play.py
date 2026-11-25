@@ -11,7 +11,7 @@ CASES=[('pizza','s','chorist','marina'),('park','s','huntsman','artem'),('anime'
 SECS=float(os.environ.get('SECS','6'))
 def setup_js(m,role,k,h):
     pk=('ZK.S.sel.k="%s";'%k) if role=='k' else ('ZK.S.sel.h="%s";'%h)
-    return 'window.__noIntro=1;window.__noLoad=1;window.__forceMap="%s";window.__forceKiller="%s";%sZK.startNight("%s",{});ZK.G.you.bot=true;ZK.setMode("game")'%(m,k,pk,role)
+    return 'document.getElementById("rwPop").classList.add("hidden");window.__noIntro=1;window.__noLoad=1;window.__forceMap="%s";window.__forceKiller="%s";%sZK.startNight("%s",{});ZK.G.you.bot=true;ZK.setMode("game")'%(m,k,pk,role)
 def label(img,t):
     d=ImageDraw.Draw(img);f=ImageFont.truetype(R+'/Assets/StreamingAssets/ww/fonts/Roboto-700.ttf',28)
     d.rectangle([0,0,len(t)*16+20,40],fill=(0,0,0));d.text((10,4),t,fill=(255,230,120),font=f)
