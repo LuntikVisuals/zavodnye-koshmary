@@ -54,7 +54,7 @@ namespace WW.Gfx
                     var n = new Vector3(-hx * 6, -hy * 6, 1).normalized; np[y * W + x] = new Color32((byte)(n.x * 127 + 128), (byte)(n.y * 127 + 128), (byte)(n.z * 127 + 128), 255);
                 }
             nrm.SetPixels32(np); nrm.Apply(true);
-            splatMat = GfxRes.Plain("blood", splatTex, false); splatMat.SetTexture("_NormalMap", nrm); splatMat.SetFloat("_Relief", 1f);
+            splatMat = GfxRes.Plain("blood", splatTex, false); splatMat.SetTexture("_NormalMap", nrm); splatMat.SetFloat("_Relief", 0.55f);
             dropMat = GfxRes.Plain("blooddrop", splatTex, false);
         }
         static Vector4 Cell(int k) => new Vector4((k % 4) * 0.25f, 1 - (k / 4 + 1) * 0.5f, 0.25f, 0.5f);

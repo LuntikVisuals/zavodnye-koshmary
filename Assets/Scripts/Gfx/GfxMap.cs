@@ -57,7 +57,7 @@ namespace WW.Gfx
                     if (T(x, y) == 1) continue; var r = RoomAt(x, y); var lk = FloorLook(r != null ? r.floor : "hall");
                     if (!fl.TryGetValue(lk.set, out var mb)) fl[lk.set] = mb = new MB();
                     // per-tile brightness variation (old, uneven floors)
-                    float k = 0.9f + 0.2f * Hash(x, y); mb.QuadW(x * TS, y * TS, (x + 1) * TS, (y + 1) * TS, lk.rep, lk.tint * k);
+                    float k = 0.95f + 0.1f * Hash(x, y); mb.QuadW(x * TS, y * TS, (x + 1) * TS, (y + 1) * TS, lk.rep, lk.tint * k);
                 }
             foreach (var kv in fl) GfxRes.MeshObj("floor_" + kv.Key, root, kv.Value.Build("floor_" + kv.Key), GfxRes.Surface(kv.Key), 0);
             // ---- stage platform (wood) with a dark front edge
