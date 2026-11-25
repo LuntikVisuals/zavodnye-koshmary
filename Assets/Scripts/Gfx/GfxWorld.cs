@@ -143,7 +143,7 @@ namespace WW.Gfx
             {
                 int kind = (int)N(); string id = S((int)N()); float x = F(), y = F(), face = F();
                 if (kind == 0) { int st = (int)N(); bool mv = N() > 0, sp = N() > 0; int hp = (int)N(); float a = F(); bool busy = N() > 0; float burst = F(); pi += 3; bool you = N() > 0; chars.Surv(id, x, y, face, st, mv, sp, hp, a, busy, burst, you, T); }
-                else { pi++; bool mv = N() > 0; pi += 2; float a = F(), swing = F(), lunge = F(), wipe = F(), stun = F(); bool you = N() > 0; int cs = (int)N(); int cstr = (int)N(); bool cown = N() > 0; chars.Killer(id, x, y, face, mv, a, swing, lunge, wipe, stun, you, cs >= 0 && cown ? S(cstr) : null, T); }
+                else { pi++; bool mv = N() > 0; pi += 2; float a = F(), swing = F(), lunge = F(), wipe = F(), stun = F(); bool you = N() > 0; int cs = (int)N(); int cstr = (int)N(); bool cown = N() > 0; chars.Killer(id, x, y, face, mv, a, swing, lunge, wipe, stun, you, cs >= 0 && cown ? S(cstr) : null, T); if (a > 0.05f) fx.WeaponDrip(x, y, face, wipe, Time.deltaTime); }
             }
             chars.End();
             // other survivors' flashlights
@@ -158,8 +158,8 @@ namespace WW.Gfx
                 else if (ty == 2) { float k = Mathf.Max(0, 1 - t / 0.4f); if (k > 0) L.Add(x, y, 260, Color.white, k * 1.4f, a, 0.5f, 1, 1.1f); }
                 fx.Event(ty, x, y, t);
             }
-            int ns = (int)N(); fx.BeginSurv(); for (int i = 0; i < ns; i++) { float x = F(), y = F(); int st = (int)N(), hp = (int)N(); bool mv = N() > 0; fx.Surv(i, x, y, st, hp, mv, T); }
-            fx.Frame(T, Time.deltaTime);
+            int ns = (int)N(); fx.BeginSurv(roleK); for (int i = 0; i < ns; i++) { float x = F(), y = F(); int st = (int)N(), hp = (int)N(); bool mv = N() > 0; fx.Surv(i, x, y, st, hp, mv, T); }
+            fx.Frame(T, Time.deltaTime); fx.Dust(cx, cy, cvW / sc / 2 + 20, cvH / sc / 2 + 20, T, Time.deltaTime);
             // screen look (replaces the canvas vignette / grain of the original): injured = red vignette, killer = harsher
             vig.color.Override(inj ? new Color(0.32f, 0f, 0f) : Color.black); vig.intensity.Override(inj ? 0.52f : 0.42f);
             chrom.intensity.Override(0.12f + Mathf.Min(0.5f, shake * 0.6f + red * 0.4f));

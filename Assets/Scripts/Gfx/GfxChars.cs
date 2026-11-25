@@ -78,6 +78,7 @@ namespace WW.Gfx
             string fr; float sc = 1;
             if (swing > 0) fr = "attack_" + Mathf.Clamp((int)((1 - swing / 0.25f) * 6), 0, 5);
             else if (stun > 0) fr = "stun_0";
+            else if (wipe > 0.65f && !moving) fr = "attack_5";   // follow-through held right after a landed hit
             else if (moving) fr = "walk_" + (Mathf.FloorToInt(t * 9 / (Mathf.PI * 2) * 8) & 7);
             else { fr = "idle_0"; sc = 1 + 0.01f * Mathf.Sin(t * 1.7f); }
             float jit = moving ? Mathf.Sin(t * 20) * 0.04f : 0;

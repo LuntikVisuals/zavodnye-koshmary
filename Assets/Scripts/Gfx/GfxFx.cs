@@ -8,7 +8,7 @@ namespace WW.Gfx
     {
         readonly Transform parent; Transform root; GfxMap map;
         class P { public Vector2 p, v; public float life, max, size; public MeshRenderer r; public MaterialPropertyBlock mpb = new MaterialPropertyBlock(); }
-        class D { public MeshRenderer r; public float born, size; public MaterialPropertyBlock mpb = new MaterialPropertyBlock(); public float grow, target; public int owner = -1; }
+        class D { public MeshRenderer r; public float born, size; public MaterialPropertyBlock mpb = new MaterialPropertyBlock(); public float grow, target, life, alpha; public int owner = -1; }
         readonly List<P> parts = new List<P>(); readonly List<D> decals = new List<D>(); int decalNext;
         static Material dropMat, splatMat; static Texture2D splatTex; static readonly int ID_UV = Shader.PropertyToID("_UVRect"), ID_Col = Shader.PropertyToID("_Color");
         readonly Dictionary<long, float> seen = new Dictionary<long, float>(); readonly List<long> tmpKeys = new List<long>();
@@ -18,7 +18,7 @@ namespace WW.Gfx
         public void Reset(GfxMap m)
         {
             map = m; if (root != null) Object.Destroy(root.gameObject); root = new GameObject("fx").transform; root.SetParent(parent, false);
-            parts.Clear(); decals.Clear(); decalNext = 0; seen.Clear(); lastSt = new int[0];
+            parts.Clear(); decals.Clear(); motes.Clear(); decalNext = 0; seen.Clear(); lastSt = new int[0];
             if (splatTex == null) BuildTextures();
         }
         // 4x2 atlas: 0..5 splats, 6 = droplet, 7 = smear
@@ -64,7 +64,7 @@ namespace WW.Gfx
             if (decals.Count < max) { d = new D(); d.r = GfxRes.MeshObj("blood", root, GfxRes.Quad, splatMat, 11).GetComponent<MeshRenderer>(); decals.Add(d); }
             else { d = decals[decalNext]; decalNext = (decalNext + 1) % max; }
             d.r.gameObject.SetActive(true); d.r.transform.localPosition = GfxRes.P(x, y); d.r.transform.localRotation = Quaternion.Euler(0, 0, rot);
-            d.r.transform.localScale = new Vector3(size, size, 1); d.size = size; d.born = now; d.grow = 0; d.target = size; d.owner = -1;
+            d.r.transform.localScale = new Vector3(size, size, 1); d.size = size; d.born = now; d.grow = 0; d.target = size; d.owner = -1; d.life = 12f; d.alpha = alpha;
             d.mpb.SetVector(ID_UV, Cell(cell)); d.mpb.SetColor(ID_Col, new Color(1, 1, 1, alpha)); d.r.SetPropertyBlock(d.mpb); return d;
         }
         void Spray(float x, float y, int n, float speed, float spread, float dir)
@@ -89,11 +89,36 @@ namespace WW.Gfx
             if (type == 3 && New(3, x, y))   // hit: spray + splats
             {
                 Spray(x, y, 26, 260, Mathf.PI, Random.Range(0, Mathf.PI * 2));
-                Decal(x + Random.Range(-6, 6), y + Random.Range(-6, 6), Random.Range(34, 50), Random.Range(0, 6), Random.Range(0, 360));
-                for (int i = 0; i < 3; i++) Decal(x + Random.Range(-28, 28), y + Random.Range(-28, 28), Random.Range(10, 18), Random.Range(0, 6), Random.Range(0, 360));
+                Decal(x + Random.Range(-6, 6), y + Random.Range(-6, 6), Random.Range(34, 50), Random.Range(0, 6), Random.Range(0, 360)).life = 7f;
+                for (int i = 0; i < 3; i++) Decal(x + Random.Range(-28, 28), y + Random.Range(-28, 28), Random.Range(10, 18), Random.Range(0, 6), Random.Range(0, 360)).life = 7f;
             }
         }
-        public void BeginSurv() { }
+        // floating dust: tiny motes around the view, only visible where light falls on them (lit material)
+        class M { public Vector2 p, v; public float ph, size; public Transform tr; }
+        readonly List<M> motes = new List<M>(); static Material dustMat;
+        public void Dust(float cx, float cy, float hw, float hh, float t, float dt)
+        {
+            int want = GfxQuality.Particles / 3;
+            if (dustMat == null) { dustMat = GfxRes.Plain("dust", splatTex, false); dustMat.SetVector(ID_UV, Cell(6)); dustMat.SetColor(ID_Col, new Color(0.9f, 0.85f, 0.75f, 0.35f)); }
+            while (motes.Count < want) { var m = new M { ph = Random.value * 6.28f, size = Random.Range(0.8f, 1.8f) }; m.tr = GfxRes.MeshObj("mote", root, GfxRes.Quad, dustMat, 70).transform; m.p = new Vector2(cx + Random.Range(-hw, hw), cy + Random.Range(-hh, hh)); m.v = Random.insideUnitCircle * 4; motes.Add(m); }
+            foreach (var m in motes)
+            {
+                m.p += (m.v + new Vector2(Mathf.Sin(t * 0.7f + m.ph), Mathf.Cos(t * 0.5f + m.ph * 1.3f)) * 3f) * dt;
+                if (m.p.x < cx - hw) m.p.x += 2 * hw; else if (m.p.x > cx + hw) m.p.x -= 2 * hw;
+                if (m.p.y < cy - hh) m.p.y += 2 * hh; else if (m.p.y > cy + hh) m.p.y -= 2 * hh;
+                float k = 0.6f + 0.4f * Mathf.Sin(t * 1.3f + m.ph);
+                m.tr.localPosition = GfxRes.P(m.p.x, m.p.y); m.tr.localScale = new Vector3(m.size * k, m.size * k, 1);
+            }
+        }
+        // blood dripping from the killer's weapon right after a landed hit (wipe > 0.65 only follows survivor hits)
+        float wdT;
+        public void WeaponDrip(float x, float y, float face, float wipe, float dt)
+        {
+            if (wipe <= 0.65f) return; wdT -= dt; if (wdT > 0) return; wdT = Random.Range(0.06f, 0.14f);
+            float d = Random.Range(14f, 24f), a = face + Random.Range(-0.5f, 0.5f);
+            Decal(x + Mathf.Cos(a) * d, y + Mathf.Sin(a) * d, Random.Range(4f, 8f), 6, 0, 0.85f).life = 4f;
+        }
+        bool viewerSurv; public void BeginSurv(bool killerView) { viewerSurv = !killerView; }
         public void Surv(int i, float x, float y, int st, int hp, bool moving, float t)
         {
             if (lastSt.Length <= i) { System.Array.Resize(ref lastSt, i + 1); System.Array.Resize(ref lastPos, i + 1); System.Array.Resize(ref dripT, i + 1); System.Array.Resize(ref pool, i + 1); lastSt[i] = st; lastPos[i] = new Vector2(x, y); }
@@ -102,7 +127,7 @@ namespace WW.Gfx
             if (st == 6 && prev != 6 && prev != 7)
             {
                 var lp = lastPos[i]; Spray(lp.x, lp.y, 60, 380, Mathf.PI, 0);
-                Decal(lp.x, lp.y, 92, Random.Range(0, 6), Random.Range(0, 360)); for (int k = 0; k < 6; k++) Decal(lp.x + Random.Range(-50, 50), lp.y + Random.Range(-50, 50), Random.Range(14, 30), Random.Range(0, 6), Random.Range(0, 360));
+                Decal(lp.x, lp.y, 92, Random.Range(0, 6), Random.Range(0, 360)).life = 40f; for (int k = 0; k < 6; k++) Decal(lp.x + Random.Range(-50, 50), lp.y + Random.Range(-50, 50), Random.Range(14, 30), Random.Range(0, 6), Random.Range(0, 360));
             }
             if (st == 6 || st == 7 || st == 4 || st == 5 || st == 8) { lastPos[i] = new Vector2(x, y); return; }
             // downed: a pool grows slowly under them
@@ -111,11 +136,11 @@ namespace WW.Gfx
                 if (pool[i] == null || pool[i].owner != i || prev != 1) { pool[i] = Decal(x, y, 20, Random.Range(0, 6), Random.Range(0, 360), 0.85f); pool[i].owner = i; pool[i].target = 64; }
                 var d = pool[i]; d.size = Mathf.MoveTowards(d.size, d.target, Time.deltaTime * 5f); d.r.transform.localScale = new Vector3(d.size, d.size, 1);
             }
-            else if (pool[i] != null && pool[i].owner == i) pool[i].owner = -1;
+            else if (pool[i] != null && pool[i].owner == i) { pool[i].owner = -1; pool[i].born = now; pool[i].life = 10f; }
             // injured and moving: drips
-            if (hp == 1 && st == 0 && moving)
+            if (viewerSurv && hp == 1 && st == 0 && moving)
             {
-                dripT[i] -= Time.deltaTime; if (dripT[i] <= 0) { dripT[i] = Random.Range(0.25f, 0.55f); Decal(x + Random.Range(-5, 5), y + Random.Range(-5, 5), Random.Range(5, 9), 6, 0, 0.85f); }
+                dripT[i] -= Time.deltaTime; if (dripT[i] <= 0) { dripT[i] = Random.Range(0.25f, 0.55f); { var dd = Decal(x + Random.Range(-5, 5), y + Random.Range(-5, 5), Random.Range(5, 9), 6, 0, 0.85f); dd.life = 2.5f; } }
             }
             lastPos[i] = new Vector2(x, y);
         }
@@ -125,9 +150,18 @@ namespace WW.Gfx
             foreach (var p in parts)
             {
                 if (p.life <= 0) continue; p.life -= dt;
-                if (p.life <= 0) { p.r.gameObject.SetActive(false); if (Random.value < 0.35f) Decal(p.p.x, p.p.y, p.size * 1.6f, 6, 0, 0.85f); continue; }
+                if (p.life <= 0) { p.r.gameObject.SetActive(false); if (Random.value < 0.35f) Decal(p.p.x, p.p.y, p.size * 1.6f, 6, 0, 0.85f).life = 8f; continue; }
                 p.p += p.v * dt; p.v *= Mathf.Max(0, 1 - dt * 5f);
                 float k = p.life / p.max; p.r.transform.localPosition = GfxRes.P(p.p.x, p.p.y); p.r.transform.localScale = new Vector3(p.size * (0.6f + 0.4f * k), p.size * (0.6f + 0.4f * k), 1);
+            }
+            // blood is a visual only: it fades so it never becomes a lasting clue the original does not give
+            foreach (var d in decals)
+            {
+                if (!d.r.gameObject.activeSelf || d.owner >= 0 || d.life <= 0) continue;
+                float age = t - d.born; if (age < 0) { d.born = t; age = 0; }
+                float k = Mathf.Clamp01((d.life - age) / Mathf.Min(3f, d.life * 0.5f));
+                if (k <= 0) { d.r.gameObject.SetActive(false); continue; }
+                if (k < 1) { d.mpb.SetColor(ID_Col, new Color(1, 1, 1, d.alpha * k)); d.r.SetPropertyBlock(d.mpb); }
             }
             // forget events that disappeared
             tmpKeys.Clear(); foreach (var kv in seen) if (t - kv.Value > 1.5f) tmpKeys.Add(kv.Key); foreach (var k in tmpKeys) seen.Remove(k);
