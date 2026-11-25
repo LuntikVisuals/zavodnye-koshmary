@@ -18,7 +18,7 @@ html+= '\n</script>\n</body>\n</html>\n'
 js={p:open(os.path.join(SRC,p),encoding='utf-8').read() for p in PARTS}
 html,js,log=apply_patches(html,js)
 open(os.path.join(OUT,'index.html'),'w',encoding='utf-8').write(html)
-ORDER=[p for p in PARTS if p!='n_boot.js']+['zz_unity_gens.js','n_boot.js']
+ORDER=[p for p in PARTS if p!='n_boot.js']+['zz_unity_gens.js','zz_gfx.js','n_boot.js']
 open(os.path.join(GEN,'game.js'),'w',encoding='utf-8').write('\n'.join(js[p] for p in ORDER))
 plat=os.path.join(ROOT,'web','platform')
 files=sorted(f for f in os.listdir(plat) if re.match(r'p\d.*\.js$',f))

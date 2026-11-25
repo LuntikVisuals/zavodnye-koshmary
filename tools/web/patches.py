@@ -25,4 +25,26 @@ def apply_patches(html, js):
     # --- 2) generators: appended part (runs after every map is defined)
     js['zz_unity_gens.js']=open(os.path.join(HERE,'zz_unity_gens.js'),encoding='utf-8').read()
     log.append('zz_unity_gens.js appended')
+    # --- 3) engine graphics bridge (zz_gfx.js): world part of renderGame drawn by the Unity URP renderer when the host enables it.
+    #        With the bridge off (default for every map except the sample) the code paths are exactly the original ones.
+    R='i_render.js'
+    rep(js,R,"ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);\n const sc=VS*DPR;",
+             "ctx.setTransform(1,0,0,1,0,0);const sc=VS*DPR;const GX=gfxBegin(cx,cy,sc);if(!GX){ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height)}\n",log)
+    rep(js,R,"if(sx1>sx0&&sy1>sy0)ctx.drawImage(mapCv,","if(!GX&&sx1>sx0&&sy1>sy0)ctx.drawImage(mapCv,",log)
+    rep(js,R,"if(!inView(px,py,40))continue;drawDoor(ctx,d,px,py)}","if(!inView(px,py,40))continue;if(GX)gfxDoorInfo(ctx,d,px,py);else drawDoor(ctx,d,px,py)}",log)
+    rep(js,R,"if(!inView(g.x,g.y,40))continue;drawGen(ctx,g,t,dist(V,g)<140)}","if(!inView(g.x,g.y,40))continue;if(GX)gfxGenInfo(ctx,g,t,dist(V,g)<140);else drawGen(ctx,g,t,dist(V,g)<140)}",log)
+    rep(js,R,"if(h.shake>0&&inView(h.x,h.y,30)){if(h.type==='locker'){","if(h.shake>0&&inView(h.x,h.y,30)){if(GX&&h.type==='locker'){}else if(h.type==='locker'){",log)
+    rep(js,R," ents.sort((a,b)=>a.y-b.y);\n"," ents.sort((a,b)=>a.y-b.y);\n if(GX)gfxPack(V,vis,ents,kA,t);\n",log)
+    rep(js,R,"if(e.invis>0)ctx.globalAlpha=0.4;drawSurvTop(ctx,e,t);","if(e.invis>0)ctx.globalAlpha=0.4;if(GX&&gfxOwns(e))gfxSurvInfo(ctx,e,t);else drawSurvTop(ctx,e,t);",log)
+    rep(js,R,"if(ka<1)ctx.globalAlpha=ka;drawKillTop(ctx,e,t);","if(ka<1)ctx.globalAlpha=ka;if(GX&&gfxOwns(e))gfxKillInfo(ctx,e,t);else drawKillTop(ctx,e,t);",log)
+    rep(js,R," renderDark(V,vis,cx,cy,x0,y0,vw,vh);\n ctx.setTransform(1,0,0,1,0,0);\n ctx.globalAlpha=1;ctx.drawImage(dk,0,0,cv.width,cv.height);\n",
+             " if(!GX)renderDark(V,vis,cx,cy,x0,y0,vw,vh);\n ctx.setTransform(1,0,0,1,0,0);\n if(GX)gfxEndWorld();else{ctx.globalAlpha=1;ctx.drawImage(dk,0,0,cv.width,cv.height)}\n",log)
+    rep(js,R," for(const l of LAMPS){if(l.cur<0.05||!inView(l.x,l.y,l.r)||lampHidden(l,V))continue;"," if(!GX)for(const l of LAMPS){if(l.cur<0.05||!inView(l.x,l.y,l.r)||lampHidden(l,V))continue;",log)
+    rep(js,R," if(V.kind==='s'){const g=ctx.createRadialGradient(V.x,V.y,10,V.x,V.y,vis.len);"," if(V.kind==='s'&&!GX){const g=ctx.createRadialGradient(V.x,V.y,10,V.x,V.y,vis.len);",log)
+    rep(js,R," const vg=ctx.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,Math.max(W,H)*0.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,inj?'rgba(70,0,0,.75)':'rgba(0,0,0,.7)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);",
+             " if(!GX){const vg=ctx.createRadialGradient(W/2,H/2,H*0.35,W/2,H/2,Math.max(W,H)*0.72);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,inj?'rgba(70,0,0,.75)':'rgba(0,0,0,.7)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H)}",log)
+    rep(js,R," ctx.globalAlpha=0.06;const gx=-rnd(0,160),gy=-rnd(0,160);for(let y=gy;y<H;y+=160)for(let x=gx;x<W;x+=160)ctx.drawImage(grainCv,x,y);ctx.globalAlpha=1;",
+             " if(!GX){ctx.globalAlpha=0.06;const gx=-rnd(0,160),gy=-rnd(0,160);for(let y=gy;y<H;y+=160)for(let x=gx;x<W;x+=160)ctx.drawImage(grainCv,x,y);ctx.globalAlpha=1}",log)
+    js['zz_gfx.js']=open(os.path.join(HERE,'zz_gfx.js'),encoding='utf-8').read()
+    log.append('zz_gfx.js appended')
     return html, js, log

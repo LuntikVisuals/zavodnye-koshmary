@@ -27,7 +27,7 @@ namespace WW
         static string jsEval(string src) => R.ToStr(CallG("__evalJSON", src));
         bool booted, reloadReq; float dpr = 1; int lastW, lastH; Rect lastSafe;
         Material mat;
-        readonly Layer game = new Layer(), ui = new Layer();
+        readonly Layer game = new Layer(), ui = new Layer(), world = new Layer();
         readonly List<string> evq = new List<string>();
         string[] args;
         int evalPort = -1; double fixedFps = 0; long frameNo;
@@ -51,6 +51,8 @@ namespace WW
             var sh = Resources.Load<Shader>("WWComposite"); mat = new Material(sh);
             var cam = Camera.main; if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(8, 4, 10, 255); }
             BuildOverlay();
+            WW.Gfx.GfxWorld.Enabled = !Has("-nogfx"); WW.Gfx.GfxWorld.Art = Arg("-gfxart") ?? "marina,artem,chorist";
+            WW.Gfx.GfxWorld.Create(cam);
             WWAudio.Rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
             var al = FindObjectOfType<AudioListener>(); if (al == null) (cam != null ? cam.gameObject : gameObject).AddComponent<AudioListener>();
             var tap = (cam != null ? cam.gameObject : gameObject).AddComponent<AudioTap>();
@@ -121,6 +123,7 @@ namespace WW
             {
                 Realm.Init();
                 Realm.G("__WWHost", HostJs.Create());
+                Realm.G("__gfxWant", WW.Gfx.GfxWorld.Enabled ? V.True : V.False); Realm.G("__gfxArt", WW.Gfx.GfxWorld.Art);
                 Realm.EvalHook = NativeEval.Eval;
                 Realm.UnhandledRejection = m => Host.Log(2, "Uncaught (in promise) " + m);
                 var html = Host.ReadFile("index.html");
@@ -174,6 +177,13 @@ namespace WW
                 ui.visible = true; ui.rect = new Rect(0, 0, Screen.width / dpr, Screen.height / dpr);
                 var t2 = Time.realtimeSinceStartupAsDouble;
                 if (game.visible) Upload(game); Upload(ui);
+                var gw = WW.Gfx.GfxWorld.I;
+                if (gw != null)
+                {
+                    gw.GameRectPx = new Rect(game.rect.x * dpr, game.rect.y * dpr, game.rect.width * dpr, game.rect.height * dpr);
+                    int wc = game.visible ? gw.Poll() : 0;
+                    if (wc > 0) { world.cid = wc; world.visible = true; Upload(world); gw.SetWorldTexture(world.visible ? world.Tex : null); } else gw.SetWorldTexture(null);
+                }
                 UploadMs = (Time.realtimeSinceStartupAsDouble - t2) * 1000;
             }
             catch (Exception e) { Debug.LogError("WW_FRAME_FAIL " + NativeEval.Describe(e)); }
