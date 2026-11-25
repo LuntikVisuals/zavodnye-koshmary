@@ -113,7 +113,6 @@ namespace WW.Gfx
                 var gold = new MB(); gold.Quad(curtain[0] * TS, y - 6, curtain[1] * TS, y - 3, 0, 0, 1, 1, new Color(0.85f, 0.65f, 0.19f));
                 GfxRes.MeshObj("curtain_rail", root, gold.Build("rail"), GfxRes.Surface("metal"), 9);
             }
-            BuildCasters();
         }
         static void Ring(MB m, float cx, float cy, float r, float w, Color c)
         {

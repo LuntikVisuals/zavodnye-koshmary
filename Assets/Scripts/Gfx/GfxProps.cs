@@ -65,16 +65,14 @@ namespace WW.Gfx
                 d.leaf = Sprite("door", vert ? 0 : 16, vert ? 16 : 0, vert ? 8 : 32, vert ? 32 : 8, 30, 0, pv);
                 if (vert) { d.leaf.transform.localScale = new Vector3(32, 8, 1); d.leaf.transform.localRotation = Quaternion.Euler(0, 0, 90); }
                 d.brokenGo = Sprite("door_broken", x * TS + 16, y * TS + 16, 32, 32, 29, 0);
-                d.caster = GfxMap.Caster(root, x * TS, y * TS, x * TS + TS, y * TS + TS);
                 doors[i] = d;
             }
             d.brokenGo.SetActive(broken); d.leaf.SetActive(!broken);
             float a = anim * 90f * 0.92f; float jx = 0, jy = 0; if (sinceHit < 0.18f) { jx = Random.Range(-2f, 2f); jy = Random.Range(-2f, 2f); }
             d.pivot.localRotation = Quaternion.Euler(0, 0, vert ? a : -a);
             int TS2 = map.TS; d.pivot.localPosition = (vert ? GfxRes.P(x * TS2 + 16, y * TS2) : GfxRes.P(x * TS2, y * TS2 + 16)) + new Vector3(jx, -jy, 0);
-            d.caster.castsShadows = !open && !broken;
         }
-        public void DoorsUsed(int n) { for (int i = n; i < doors.Count; i++) if (doors[i] != null) { Object.Destroy(doors[i].pivot.gameObject); Object.Destroy(doors[i].brokenGo); Object.Destroy(doors[i].caster.gameObject); doors[i] = null; } }
+        public void DoorsUsed(int n) { for (int i = n; i < doors.Count; i++) if (doors[i] != null) { Object.Destroy(doors[i].pivot.gameObject); Object.Destroy(doors[i].brokenGo); doors[i] = null; } }
 
         public void Gen(int i, int tx, int ty, float prog, bool done, bool rep, float t)
         {
