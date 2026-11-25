@@ -22,8 +22,10 @@ Shader "WW/Light"
                 if (_WWLightDbg > 0.5 && _WWLightDbg < 1.5) return float4(i.a.z / 1000, i.a.w / 10, i.b.x, 1);
                 if (_WWLightDbg > 1.5 && _WWLightDbg < 2.5) return float4(abs(i.a.xy) / 1000, i.col.a / 10, 1);
                 float d = length(i.a.xy); float r = i.a.z;
-                float k = saturate((1.0 - d / r) / max(1e-3, 1.0 - i.b.z));
-                k = pow(max(k, 1e-5), i.a.w);
+                // the original's radial(): 1 at the centre, 0.75 at 55 % of the radius, 0 at the edge (same readability)
+                float tt = saturate(d / r);
+                float k = tt < 0.55 ? 1.0 - 0.25 * tt / 0.55 : 0.75 * (1.0 - (tt - 0.55) / 0.45);
+                k = pow(max(k, 1e-5), max(0.6, i.a.w * 0.7));
                 float c = dot(i.a.xy / max(d, 1e-3), i.dir);
                 float cone = i.b.x < -1.5 ? 1.0 : saturate((c - i.b.x) / max(1e-3, i.b.y - i.b.x));
                 cone = d < 6.0 ? 1.0 : cone;

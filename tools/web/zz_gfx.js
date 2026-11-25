@@ -56,6 +56,8 @@ function gfxPack(V,vis,ents,kA,t){
  gfxP(G.fx.length);for(const f of G.fx){const ty=f.type==='flash'?1:f.type==='cone'?2:f.type==='hit'?3:f.type==='puff'?4:0;gfxP(ty,f.x,f.y,f.t,f.r||0,f.a||0)}
  // survivors (all, for blood trails / downed pools): x,y,state,hp
  gfxP(G.surv.length);for(const s of G.surv)gfxP(s.x,s.y,GFX_SST[s.state]||0,s.hp,s.moving?1:0);
+ // survivors' crosses light their room (as crossDarkLight): x,y,strength
+ const cl=crossList();gfxP(cl.length);for(const cr of cl){const hit=G.t-cr.hitT<0.2?0.25:0;gfxP(cr.x,cr.y,Math.min(1,(0.93+0.05*Math.sin(G.t*5.3+cr.x)-hit)*Math.max(0.9,br)))}
  if(GFX.n>GFX.pk.length-512){const nb=new Float64Array(GFX.pk.length*2);nb.set(GFX.pk);GFX.pk=nb}
  return GFX.n-n0;
 }

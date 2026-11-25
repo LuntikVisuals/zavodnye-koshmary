@@ -159,6 +159,7 @@ namespace WW.Gfx
                 fx.Event(ty, x, y, t);
             }
             int ns = (int)N(); fx.BeginSurv(roleK); for (int i = 0; i < ns; i++) { float x = F(), y = F(); int st = (int)N(), hp = (int)N(); bool mv = N() > 0; fx.Surv(i, x, y, st, hp, mv, T); }
+            int ncr = (int)N(); for (int i = 0; i < ncr; i++) { float x = F(), y = F(), a = F(); L.Add(x, y, 190, new Color(1f, 0.95f, 0.85f), a, 0, -1, 1, 1.0f); }
             fx.Frame(T, Time.deltaTime); fx.Dust(cx, cy, cvW / sc / 2 + 20, cvH / sc / 2 + 20, T, Time.deltaTime);
             // screen look (replaces the canvas vignette / grain of the original): injured = red vignette, killer = harsher
             vig.color.Override(inj ? new Color(0.32f, 0f, 0f) : Color.black); vig.intensity.Override(inj ? 0.52f : 0.42f);
