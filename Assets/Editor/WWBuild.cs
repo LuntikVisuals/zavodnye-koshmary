@@ -59,7 +59,7 @@ namespace WW.EditorTools
             PlayerSettings.Android.renderOutsideSafeArea = true;
             PlayerSettings.bundleVersion = "5.0.0";
             PlayerSettings.Android.bundleVersionCode = 25;
-            PlayerSettings.SplashScreen.show = false;
+            PlayerSettings.SplashScreen.show = false; PlayerSettings.SplashScreen.showUnityLogo = false; // no "Made with Unity" splash (Максим)
             PlayerSettings.MTRendering = false; // GPU Skia shares Unity's GL context on the main thread
             PlayerSettings.SetMobileMTRendering(NamedBuildTarget.Android, false);
             PlayerSettings.graphicsJobs = false;
