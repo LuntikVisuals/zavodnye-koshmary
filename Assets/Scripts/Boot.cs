@@ -55,8 +55,22 @@ namespace WW
             var al = FindObjectOfType<AudioListener>(); if (al == null) (cam != null ? cam.gameObject : gameObject).AddComponent<AudioListener>();
             var tap = (cam != null ? cam.gameObject : gameObject).AddComponent<AudioTap>();
             if (!Has("-cpu")) Gpu.TryInit();
+            GcPrewarm(ArgInt("-gcprewarm", 0)); // off by default: measured no gain without a held ballast
             if (evalPort > 0) StartEvalServer(evalPort);
             Debug.Log("WW_START unity=" + Application.unityVersion + " platform=" + Application.platform + " screen=" + Screen.width + "x" + Screen.height + " dpi=" + Screen.dpi + " audioRate=" + WWAudio.Rate + " skia=" + Gpu.Info + " threading=" + SystemInfo.renderingThreadingMode);
+        }
+        // Boehm GC (Mono & IL2CPP) collects whenever allocation since the last GC exceeds a fraction of the heap; the
+        // compiled JS allocates a lot per frame, so a small heap means a collection every few frames (profiled: ~half the
+        // frame in GC_mark). Growing the heap once at boot makes collections rarer. Pure engine tuning, no game logic.
+        static byte[][] ballast;
+        void GcPrewarm(int mb)
+        {
+            if (mb <= 0) return;
+            var t = System.Diagnostics.Stopwatch.StartNew();
+            var hold = new byte[mb][];
+            for (int i = 0; i < mb; i++) hold[i] = new byte[1 << 20];
+            if (Has("-gcballast")) ballast = hold; hold = null; GC.Collect();
+            Debug.Log("WW_GC prewarm " + mb + "MB in " + t.ElapsedMilliseconds + "ms total=" + (GC.GetTotalMemory(false) >> 20) + "MB");
         }
         void OnDestroy() { Camera.onPostRender -= OnCamPost; Host.StoreFlush(true); Lan.Shutdown(); }
         bool Has(string a) => Array.IndexOf(args, a) >= 0;
@@ -165,9 +179,10 @@ namespace WW
             catch (Exception e) { Debug.LogError("WW_FRAME_FAIL " + NativeEval.Describe(e)); }
             Host.StoreFlush(false);
             FrameMs = (Time.realtimeSinceStartupAsDouble - t0) * 1000;
+            { double dt = Time.unscaledDeltaTime * 1000; wN++; wSum += dt; if (dt > wMax) wMax = dt; if (dt > 50) wSlow++; }
             fpsAcc += Time.unscaledDeltaTime; fpsN++; if (fpsAcc >= 1) { Fps = fpsN / fpsAcc; fpsAcc = 0; fpsN = 0; }
         }
-        public static int FinN;
+        public static int FinN; static double wSum, wMax; static int wN, wSlow;
         static float F(string s) => float.Parse(s, System.Globalization.CultureInfo.InvariantCulture);
 
         void Upload(Layer L)
@@ -406,9 +421,11 @@ namespace WW
         }
         static string Q(string s) { var sb = new StringBuilder(); Host.Q(sb, s); return sb.ToString(); }
         string Stats() => string.Format(System.Globalization.CultureInfo.InvariantCulture,
-            "{{\"ok\":true,\"fps\":{0:0.0},\"frameMs\":{1:0.00},\"jsMs\":{2:0.00},\"uploadMs\":{3:0.00},\"errors\":{4},\"warns\":{5},\"frame\":{6},\"screen\":\"{7}x{8}\",\"dpr\":{9},\"game\":\"{10}x{11}\",\"ui\":\"{12}x{13}\",\"audioNodes\":{14},\"mem\":{15},\"skiaMs\":{16:0.00},\"measureMs\":{17:0.00},\"measureN\":{18},\"skia\":\"{19}\",\"canvases\":{20},\"finalized\":{21}}}",
+            "{{\"ok\":true,\"fps\":{0:0.0},\"frameMs\":{1:0.00},\"jsMs\":{2:0.00},\"uploadMs\":{3:0.00},\"errors\":{4},\"warns\":{5},\"frame\":{6},\"screen\":\"{7}x{8}\",\"dpr\":{9},\"game\":\"{10}x{11}\",\"ui\":\"{12}x{13}\",\"audioNodes\":{14},\"mem\":{15},\"skiaMs\":{16:0.00},\"measureMs\":{17:0.00},\"measureN\":{18},\"skia\":\"{19}\",\"canvases\":{20},\"finalized\":{21},\"win\":{22}}}",
             Fps, FrameMs, JsMs, UploadMs, Host.ErrorCount, Host.WarnCount, frameNo, Screen.width, Screen.height, dpr,
-            game.Tex ? game.Tex.width : 0, game.Tex ? game.Tex.height : 0, ui.Tex ? ui.Tex.width : 0, ui.Tex ? ui.Tex.height : 0, WWAudio.NodeCount, GC.GetTotalMemory(false) / 1048576, SkMs, MeasMs, MeasN, Gpu.Info, SkiaExec.CanvasCount, FinN);
+            game.Tex ? game.Tex.width : 0, game.Tex ? game.Tex.height : 0, ui.Tex ? ui.Tex.width : 0, ui.Tex ? ui.Tex.height : 0, WWAudio.NodeCount, GC.GetTotalMemory(false) / 1048576, SkMs, MeasMs, MeasN, Gpu.Info, SkiaExec.CanvasCount, FinN, Win());
+        // frame-time window since the previous stats call: avg/max dt, frames over 50ms, GC count
+        static string Win() { var r = string.Format(System.Globalization.CultureInfo.InvariantCulture, "{{\"n\":{0},\"avgMs\":{1:0.0},\"maxMs\":{2:0.0},\"slow50\":{3},\"gc\":{4}}}", wN, wN > 0 ? wSum / wN : 0, wMax, wSlow, GC.CollectionCount(0)); wN = 0; wSum = 0; wMax = 0; wSlow = 0; return r; }
         IEnumerator Shot(string path, Req r)
         {
             yield return new WaitForEndOfFrame();
