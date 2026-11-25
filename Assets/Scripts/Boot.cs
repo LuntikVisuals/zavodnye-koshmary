@@ -50,7 +50,7 @@ namespace WW
             Host.TestMode = Has("-test");
             var sh = Resources.Load<Shader>("WWComposite"); mat = new Material(sh);
             var cam = Camera.main; if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(8, 4, 10, 255); }
-            Camera.onPostRender += OnCamPost;
+            BuildOverlay();
             WWAudio.Rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
             var al = FindObjectOfType<AudioListener>(); if (al == null) (cam != null ? cam.gameObject : gameObject).AddComponent<AudioListener>();
             var tap = (cam != null ? cam.gameObject : gameObject).AddComponent<AudioTap>();
@@ -72,7 +72,7 @@ namespace WW
             if (Has("-gcballast")) ballast = hold; hold = null; GC.Collect();
             Debug.Log("WW_GC prewarm " + mb + "MB in " + t.ElapsedMilliseconds + "ms total=" + (GC.GetTotalMemory(false) >> 20) + "MB");
         }
-        void OnDestroy() { Camera.onPostRender -= OnCamPost; Host.StoreFlush(true); Lan.Shutdown(); }
+        void OnDestroy() { Host.StoreFlush(true); Lan.Shutdown(); }
         bool Has(string a) => Array.IndexOf(args, a) >= 0;
         string Arg(string a) { int i = Array.IndexOf(args, a); return i >= 0 && i + 1 < args.Length ? args[i + 1] : null; }
         int ArgInt(string a, int d) => int.TryParse(Arg(a), out var v) ? v : d;
@@ -225,24 +225,33 @@ namespace WW
             using (var p = new SKPaint { BlendMode = SKBlendMode.Src }) cc.DrawImage(img, 0, 0, p);
             cc.Flush();
         }
-        void OnCamPost(Camera cam)
+        // Composite: the two Skia layers are shown by a screen-space overlay canvas (drawn by URP after the world camera and
+        // its post-processing), premultiplied blending (WW/Composite). Same placement as the old GL quads.
+        UnityEngine.UI.RawImage gameImg, uiImg;
+        void BuildOverlay()
         {
-            if (!booted || mat == null) return;
-            GL.PushMatrix(); GL.LoadPixelMatrix(0, Screen.width, Screen.height, 0);
-            if (game.visible && game.Tex != null) Quad(game.Tex, game.rect);
-            if (ui.Tex != null) Quad(ui.Tex, ui.rect);
-            GL.PopMatrix();
+            var go = new GameObject("WWOverlay"); DontDestroyOnLoad(go);
+            var cvs = go.AddComponent<Canvas>(); cvs.renderMode = RenderMode.ScreenSpaceOverlay; cvs.sortingOrder = 1000; cvs.pixelPerfect = false;
+            gameImg = MkImg(go.transform, "game"); uiImg = MkImg(go.transform, "ui");
         }
-        void Quad(Texture t, Rect r)
+        UnityEngine.UI.RawImage MkImg(Transform parent, string n)
         {
-            mat.mainTexture = t; mat.SetPass(0);
-            float x0 = r.x * dpr, y0 = r.y * dpr, x1 = (r.x + r.width) * dpr, y1 = (r.y + r.height) * dpr;
-            GL.Begin(GL.QUADS);
-            GL.TexCoord2(0, 0); GL.Vertex3(x0, y0, 0);
-            GL.TexCoord2(1, 0); GL.Vertex3(x1, y0, 0);
-            GL.TexCoord2(1, 1); GL.Vertex3(x1, y1, 0);
-            GL.TexCoord2(0, 1); GL.Vertex3(x0, y1, 0);
-            GL.End();
+            var g = new GameObject(n, typeof(RectTransform)); g.transform.SetParent(parent, false);
+            var im = g.AddComponent<UnityEngine.UI.RawImage>(); im.material = mat; im.raycastTarget = false; im.uvRect = new Rect(0, 1, 1, -1);
+            var rt = im.rectTransform; rt.anchorMin = rt.anchorMax = new Vector2(0, 1); rt.pivot = new Vector2(0, 1); im.enabled = false;
+            return im;
+        }
+        void PlaceImg(UnityEngine.UI.RawImage im, Layer L, bool show)
+        {
+            show = show && L.Tex != null; if (im.enabled != show) im.enabled = show; if (!show) return;
+            if (im.texture != L.Tex) im.texture = L.Tex;
+            var rt = im.rectTransform; var c = im.canvas; float k = c != null && c.scaleFactor > 0 ? 1f / c.scaleFactor : 1f;
+            rt.anchoredPosition = new Vector2(L.rect.x * dpr * k, -L.rect.y * dpr * k); rt.sizeDelta = new Vector2(L.rect.width * dpr * k, L.rect.height * dpr * k);
+        }
+        void LateUpdate()
+        {
+            if (gameImg == null) return;
+            PlaceImg(gameImg, game, booted && game.visible); PlaceImg(uiImg, ui, booted);
         }
 
         // ----------------------------------------------------------- viewport

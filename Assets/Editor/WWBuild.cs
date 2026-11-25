@@ -69,6 +69,7 @@ namespace WW.EditorTools
             // legacy input manager
             var ps = AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/ProjectSettings.asset").FirstOrDefault();
             if (ps != null) { var so = new SerializedObject(ps); var p = so.FindProperty("activeInputHandler"); if (p != null) { p.intValue = 0; so.ApplyModifiedProperties(); } }
+            GfxSetup.Ensure();
             AssetDatabase.SaveAssets();
         }
 
