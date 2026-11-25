@@ -78,6 +78,11 @@ function __layoutBlockLevel(e,x,y,cbW,cbH,o){o=o||{};const cs=e._cs;const E=o.E|
   else contentH=0;
   let h=hSpec!=null?hSpec:__clampH(contentH+E.pt+E.pb+E.bt+E.bb,cs,cbH,E);
   box.bh=h;box.pw=w-E.bl-E.br;box.ph=h-E.bt-E.bb;box.cwid=cw;box.chei=h-E.bt-E.bb-E.pt-E.pb;
+  /* <button> with a definite height: Chrome centres its in-flow content vertically (safe centre: only when it fits) */
+  if(e._tag==='button'&&inner==='flow'&&hSpec!=null&&box.chei>contentH){const d=(box.chei-contentH)/2;
+    if(box.lines)for(const ln of box.lines){ln.y+=d;for(const f of ln.frags){if(f.x!==undefined)f.y+=d}}
+    if(box.contentBottom!=null)box.contentBottom+=d;
+    for(const c of e.childNodes)if(c.nodeType===1&&c._box&&c._cs&&!__isAbs(c._cs))__shiftBox(c,0,d)}
   /* scrollable overflow extents (relative to padding box) */
   box.ch=Math.max(box.ph,(box.contentBottom!=null?box.contentBottom-(by+E.bt):contentH+E.pt+E.pb)+E.pb*0);box.cw=Math.max(box.pw,box.contentRight!=null?box.contentRight-(bx+E.bl):0);
   if(e._peAbs&&holder){for(const pe of e._peAbs)holder.abs.push({el:pe,sx:cx,sy:cy})}
