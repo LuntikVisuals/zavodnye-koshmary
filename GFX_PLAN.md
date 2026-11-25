@@ -83,3 +83,26 @@ Risks: real-phone GPU behaviour (the box only has a CPU renderer), and memory fo
 - Playtest shots: `tools/gfx/play.py out pizza s|k chorist marina secs nshots`.
 - Video: `tools/gfx/video.py out.mp4 pizza s chorist marina secs`.
 - Asset bakers: `tools/gfx/bake_chars.py`, `tools/gfx/bake_props.py`, `art/tools/enhance_*.py`. Licences are in `art/LICENSES.md`.
+
+## Sample results (26 Nov 2026)
+
+Deliverables are in `shots/sample/final/`:
+
+- `surv_2_old_vs_new.png`: survivor gameplay.
+- `killer_2_old_vs_new.png`: killer view.
+- `attack_0/1_old_vs_new.png`: a hit landing, blood spray and splats.
+- `kill_0/1_old_vs_new.png`: the moment of elimination, with the burst and splatter.
+- `menu_chrome401_vs_gfxbuild.png`: the menu is unchanged.
+- `gameplay_killer_new.mp4` and `gameplay_survivor_new.mp4` (25 s each, real-time capture), plus `gameplay_survivor_old.mp4` for comparison.
+- `fps.txt`.
+
+Raw captures are in `raw/`. Note: old and new are separate bot rounds, so the moments are similar but not identical.
+
+Regression:
+
+- `test_play` skill suite: 136 OK. 2 timeouts (dolly/park, drowned/aqua) were on maps where the bridge is off; both pass on rerun, so they were load flakes.
+- Pizza-only kplayer, surv and modes: 51/51 OK.
+- After the last render change: kplayer and modes 38/38 OK.
+- `test_screens`: all 18 menu screens match master within ±0.4 mean abs diff, with 0 JS errors.
+- Known non-logic difference: the in-game screens differ by design. The first frame on Пиццерия builds the scene (textures, meshes), which takes a few seconds on this CPU box, so screenshots taken by a fixed timer can miss the 2.7 s killer intro. The intro itself still plays (checked).
+- To do: measure that load hitch on the phone and pre-warm the scene while the intro plays.
