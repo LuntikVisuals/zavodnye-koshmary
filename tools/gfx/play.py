@@ -18,6 +18,9 @@ time.sleep(1.5)
 pk=('ZK.S.sel.k="%s"'%k) if role=='k' else ('ZK.S.sel.h="%s"'%h)
 for st in ['document.getElementById("rwPop").classList.add("hidden")','window.__noIntro=1','window.__noLoad=1','window.__forceMap="%s"'%m,'window.__forceKiller="%s"'%k,pk,'ZK.startNight("%s",{})'%role,'ZK.G.you.bot=true','ZK.setMode("game")']:
     w.ev(st)
+if os.environ.get('PRE'):
+    w.wait(30)
+    for st in os.environ['PRE'].split('|'): print('pre', w.ev(st))
 for i in range(nshots):
     t0=time.time()
     while time.time()-t0<secs/nshots: w.wait(5); w.ev('ZK.G&&(ZK.G.you.bot=true)')

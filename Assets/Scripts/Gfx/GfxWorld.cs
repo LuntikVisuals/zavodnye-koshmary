@@ -17,6 +17,7 @@ namespace WW.Gfx
         Transform root; GfxMap map; int mapVer = -1; string mapId;
         double[] pk; string[] str = new string[0]; int pn, pi;
         public float cx, cy, sc, cvW, cvH, T; public bool roleK;
+        const int EX = 4; float[] expF, expT;
         public GfxLight L; Texture2D expTex; byte[] expBuf, expPrev; Color32[] expPix; Vector2 mainL; float mainR, mainK;
         MeshRenderer worldQuad; Mesh worldMesh; Material worldMat;
         public GfxProps props; public GfxChars chars; public GfxFx fx;
@@ -81,8 +82,8 @@ namespace WW.Gfx
             if (map != null && map.root != null) Destroy(map.root.gameObject);
             map = GfxMap.Load(GfxJs.Call("__gfxMap")); mapId = map.id; map.Build(root);
             props.Build(map); fx.Reset(map);
-            expTex = new Texture2D(map.MW, map.MH, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
-            expPix = new Color32[map.MW * map.MH]; expPrev = null;
+            expTex = new Texture2D(map.MW * EX, map.MH * EX, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
+            expPix = new Color32[map.MW * map.MH * EX * EX]; expF = new float[expPix.Length]; expT = new float[expPix.Length]; expPrev = null;
             L.SetMap(map); L.expTex = expTex;
             Debug.Log("WW_GFX map " + mapId + " " + map.MW + "x" + map.MH);
         }
@@ -183,7 +184,12 @@ namespace WW.Gfx
             var e = GfxJs.Bytes(GfxJs.Get(g, "explored"), ref expBuf); if (e == null || map == null || e.Length != map.MW * map.MH) return;
             bool ch = expPrev == null; if (!ch) for (int i = 0; i < e.Length; i++) if (e[i] != expPrev[i]) { ch = true; break; }
             if (!ch) return; expPrev = (byte[])e.Clone();
-            for (int y = 0; y < map.MH; y++) for (int x = 0; x < map.MW; x++) { byte b = e[y * map.MW + x] != 0 ? (byte)255 : (byte)0; expPix[(map.MH - 1 - y) * map.MW + x] = new Color32(b, b, b, 255); }
+            // explored memory per tile (as the original), upsampled x4 and softened so the remembered area has no hard tile steps
+            int W = map.MW * EX, H = map.MH * EX;
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) expF[y * W + x] = e[(y / EX) * map.MW + x / EX] != 0 ? 1f : 0f;
+            const int R = 2; float inv = 1f / (2 * R + 1);
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float a = 0; for (int k = -R; k <= R; k++) a += expF[y * W + Mathf.Clamp(x + k, 0, W - 1)]; expT[y * W + x] = a * inv; }
+            for (int y = 0; y < H; y++) for (int x = 0; x < W; x++) { float a = 0; for (int k = -R; k <= R; k++) a += expT[Mathf.Clamp(y + k, 0, H - 1) * W + x]; byte b = (byte)(a * inv * 255); expPix[(H - 1 - y) * W + x] = new Color32(b, b, b, 255); }
             expTex.SetPixels32(expPix); expTex.Apply(false);
         }
 

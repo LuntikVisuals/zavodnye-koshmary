@@ -34,15 +34,15 @@ namespace WW.Gfx
         {
             switch (f)
             {
-                case "checker": return ("checker", 64, new Color(0.82f, 0.80f, 0.78f));
-                case "wood": return ("woodstage", 160, new Color(0.62f, 0.45f, 0.36f));
-                case "concrete": return ("concrete", 160, new Color(0.34f, 0.33f, 0.32f));
-                case "carpet": return ("carpet", 96, new Color(0.30f, 0.20f, 0.46f));
-                case "carpet2": return ("carpet2", 96, new Color(0.62f, 0.22f, 0.22f));
-                case "tile": return ("tile", 40, new Color(1.0f, 1.08f, 1.10f));
-                case "office": return ("office", 96, new Color(0.40f, 0.45f, 0.55f));
-                case "party": return ("party", 128, new Color(0.25f, 0.62f, 0.62f));
-                default: return ("hall", 128, new Color(0.80f, 0.62f, 0.55f));
+                case "checker": return ("checker", 64, new Color(1.08f, 1.16f, 1.26f));
+                case "wood": return ("woodstage", 160, new Color(0.89f, 0.77f, 0.82f));
+                case "concrete": return ("concrete", 160, new Color(0.32f, 0.31f, 0.30f));
+                case "carpet": return ("carpet", 96, new Color(0.24f, 0.13f, 0.41f));
+                case "carpet2": return ("carpet2", 96, new Color(0.63f, 0.19f, 0.18f));
+                case "tile": return ("tile", 40, new Color(0.93f, 1.01f, 1.03f));
+                case "office": return ("office", 96, new Color(0.27f, 0.31f, 0.38f));
+                case "party": return ("party", 128, new Color(0.15f, 0.42f, 0.42f));
+                default: return ("hall", 128, new Color(0.58f, 0.46f, 0.51f));
             }
         }
         static bool Papered(Room r) => r != null && (r.id == "dine" || r.id == "party" || r.id == "arc" || r.id == "prize" || r.id == "stage" || r.id == "off");

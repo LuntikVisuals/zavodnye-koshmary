@@ -42,7 +42,7 @@ namespace WW.Gfx
                         float a = Mathf.Clamp01((f - 1f) * 1.5f); float h = Mathf.Clamp01((f - 1f) * 0.25f);
                         int i2 = (oy + y) * W + ox + x; hgt[i2] = h;
                         float dark = 0.55f + 0.45f * (1 - h);
-                        px[i2] = new Color32((byte)(120 * dark + 30), (byte)(8 * dark), (byte)(10 * dark), (byte)(a * 255));
+                        px[i2] = new Color32((byte)(85 * dark + 22), (byte)(5 * dark + 2), (byte)(6 * dark + 3), (byte)(a * 255));
                     }
             }
             splatTex = new Texture2D(W, H, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp }; splatTex.SetPixels32(px); splatTex.Apply(true);

@@ -57,6 +57,8 @@ Shader "WW/Lit2D"
                 if (main.a <= 0.001) discard;
                 float2 suv = i.sp.xy / i.sp.w; if (_WWLightFlip.x > 0.5) suv.y = 1 - suv.y;
                 half3 light = SAMPLE_TEXTURE2D(_WWLightTex, sampler_WWLightTex, suv).rgb / max(0.25, _WWLightK);
+                // soft shoulder: overlapping lights never wash surfaces out (the original caps visibility at full colour)
+                light = light < 0.85 ? light : 0.85 + (light - 0.85) / (1.0 + (light - 0.85) * 3.0);
                 // relief: normal map lit from the main light (player's flashlight) with a fixed height
                 half3 n = UnpackNormal(SAMPLE_TEXTURE2D(_NormalMap, sampler_NormalMap, i.uv));
                 float3 L = normalize(float3(_WWMainLight.xy - i.wp, 70.0));
