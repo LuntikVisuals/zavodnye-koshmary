@@ -111,3 +111,10 @@ notes chip, roster cards (colour disc, status ring with the same timers, hp pips
   - A→B→A 3.4 → 0.9;
   - escape rate 0.80 → 0.80.
 - Bot Knight alone (30 rounds, 5 maps): escape 0.71 / kill 0.29, against 0.80 / 0.20 for the killer mix. He is stronger than average. His ability numbers are Максим's; bot dash use (70–150 px) is NEW, so this is for Максим to judge.
+
+## APK 5.1.0 (not published)
+- Builds/Android/WindupWonderland-5.1.0.apk is 138,131,922 bytes. Package com.luntikvisuals.zavodnyekoshmary, versionCode 26, minSdk 25, arm64-v8a + x86_64.
+- apksigner verifies it (v2). The signing cert, CN=LuntikVisuals, has SHA-256 0fa1f7e8…b15a501, the same as horror-game-v401.apk.
+- Emulator install over 5.0.0 was NOT done. The old emulator instance (emulator-5554, from 00:09) hung while the disk was full and still holds the AVD image lock, and the disk is almost full (the emulator refuses to start).
+- Kill feed «… исчезла за занавесом сцены» is the original text for a 'stage' elimination, the same on every map. On Castle the stage is the dungeon cages. Not changed.
+- Room names on the floor skip corridors in the game, as in the original, so there is no overlap. Only the debug overview had corridor labels; it was regenerated.
