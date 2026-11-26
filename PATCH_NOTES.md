@@ -87,3 +87,27 @@ notes chip, roster cards (colour disc, status ring with the same timers, hp pips
   - (c) The accessory designs.
   - (d) In LAN, flags and King tasks are not synced to clients (host-only visuals).
   - (e) The nyan tribute is an original 8-bit rainbow trail on the rage aura, and nyan.mp3 is not included.
+
+## 7. Training — DONE (zz_p51_rec.js, tools/p51/train.js, TRAINING.md)
+- Settings → «Запись матчей (обучение ботов)»: off by default, local only, last 10 matches. «Экспорт» copies JSON; «Очистить» deletes.
+- Recording does not change the game: the same seed gives an identical result with it on and off (checked).
+- `node tools/p51/train.js <export.json>` fits WW51.LOOP.enter/exit/maxTime and WW51.AI.minCommit/margin/switchDelay to the players' behaviour:
+  - logistic behaviour cloning plus percentiles;
+  - at least 20 samples per value, clamped to ½…2×;
+  - `--check N` runs a bot balance check.
+- It only writes a proposal (tools/p51/train_out/); nothing is applied without Максим's OK.
+- Self-test on bots (tools/p51/train_selftest.sh): target inference is 92 % right; loop detection precision 53 %, recall 75 %.
+
+## Final regression (2026-11-26)
+- test_play (Unity Linux player, every killer × map incl. castle + Knight, all survivors, modes): 390/390 OK, 0 BAD.
+- test_screens: 21 screens with 0 JS errors.
+  - Menus are the same as the gfx baseline (logs/screens_gfx.json).
+  - Settings differs by the new recording row; game screens differ by the new HUD.
+- sem SEM_SAME; dt.sh DT_SAME; qc clean.
+- knight_test 20 OK; gen_test 16 OK; rec_test OK; castle map_check 0 unreachable, all objects OK.
+- ai_metric (30 rounds, SEED=23), old → new:
+  - flicker 49.3 → 6.1 per chase-min;
+  - switches 16.8 → 8.5;
+  - A→B→A 3.4 → 0.9;
+  - escape rate 0.80 → 0.80.
+- Bot Knight alone (30 rounds, 5 maps): escape 0.71 / kill 0.29, against 0.80 / 0.20 for the killer mix. He is stronger than average. His ability numbers are Максим's; bot dash use (70–150 px) is NEW, so this is for Максим to judge.
