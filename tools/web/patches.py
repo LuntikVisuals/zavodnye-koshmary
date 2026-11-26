@@ -5,7 +5,7 @@ Allowed changes only:
 The native runtime supports Unicode property escapes, so the original \\p{L}\\p{N} nick check is kept as is."""
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-P51=['zz_p51_cfg.js','zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js']
+P51=['zz_p51_cfg.js','zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js','zz_p51_genart.js']
 GFX_DPR='3'        # was 2
 GFX_PX='4.2e6'     # was 2.6e6 (game canvas pixel budget)
 def rep(js,part,old,new,log,count=1):
