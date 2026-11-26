@@ -19,7 +19,7 @@ fonts/Roboto-900.ttf	158584	d8f1836ceb
 fonts/Roboto-900Italic.ttf	164472	3c5fd844af
 fonts/RobotoMono-Bold.ttf	87008	e72fdf1cca
 fonts/RobotoMono-Regular.ttf	86908	e5ca8c0ac4
-index.html	50660	064d21b6e9
+index.html	50967	3c6426365c
 music/r_carnies.js	1601715	7f4a74c087
 music/r_fairy.js	1254249	b48fe8b203
 music/r_gone.js	1281502	b40d69228f
