@@ -5,7 +5,7 @@ Allowed changes only:
 The native runtime supports Unicode property escapes, so the original \\p{L}\\p{N} nick check is kept as is."""
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-P51=['zz_p51_cfg.js','zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js']
+P51=['zz_p51_cfg.js','zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js']
 GFX_DPR='3'        # was 2
 GFX_PX='4.2e6'     # was 2.6e6 (game canvas pixel budget)
 def rep(js,part,old,new,log,count=1):
@@ -58,5 +58,9 @@ def apply_patches(html, js):
     H='i_render.js'
     i0=js[H].index(' // timer & gens panel\n');i1=js[H].index('  x+=36}\n',i0)+len('  x+=36}\n')
     js[H]=js[H][:i0]+' wwHud51(V,top);\n'+js[H][i1:];log.append('i_render.js: HUD panel+team -> wwHud51')
+    rep(js,'f_update.js',"*(s===listener()?0.5:1)*s.ch.stealth;AU.step(v);","*(s===listener()?0.5:1)*s.ch.stealth;AU.step(v,false,s);",log)
+    rep(js,'f_update.js',"G.scratches.push({x:s.x+rnd(-8,8),y:s.y+rnd(-8,8),a:rnd(0,TAU),t:0})","s.wwSide=-(s.wwSide||1);G.scratches.push({x:s.x+rnd(-2,2),y:s.y+rnd(-2,2),a:rnd(0,TAU),d:Math.atan2(s.wantY||Math.sin(s.face),s.wantX||Math.cos(s.face)),side:s.wwSide,t:0})",log)
+    rep(js,'i_render.js',"for(const sc2 of G.scratches){if(!inView(sc2.x,sc2.y,20))continue;const a=1-sc2.t/7;ctx.strokeStyle='rgba(255,40,60,'+a*0.75+')';ctx.lineWidth=1.6;ctx.save();ctx.translate(sc2.x,sc2.y);ctx.rotate(sc2.a);ctx.beginPath();for(let i=-1;i<=1;i++){ctx.moveTo(-5,i*3);ctx.lineTo(5,i*3+1.5)}ctx.stroke();ctx.restore()}",
+             "for(const sc2 of G.scratches){if(!inView(sc2.x,sc2.y,20))continue;wwDrawPrint(ctx,sc2,1-sc2.t/7)}",log)
     for f in P51: js[f]=open(os.path.join(HERE,f),encoding='utf-8').read();log.append(f+' appended')
     return html, js, log

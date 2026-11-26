@@ -12,6 +12,10 @@ const WW51={
   mistake:0.12,     // chance that a fresh choice is the 2nd-best survivor instead of the best
   dnKeep:100,       // px: once heading for a downed survivor, a visible one pulls it away only if closer than this (was flip at 150)
  },
+ STEPS:{ // realistic footsteps (sound only changes timbre; when/how loud stays the original rule)
+  variants:6,   // different recorded-like samples per surface and gait
+  gain:0.55,    // output level of a step relative to the old step sound's level parameter
+ },
  LOOP:{ // survivor bots run around small obstacles during a chase
   minTiles:2, maxTiles:12, maxSpan:5, ringFree:0.8, // what counts as a loopable obstacle (tiles), free ring around it
   enter:150,       // px: killer closer than this and visible → may start looping
