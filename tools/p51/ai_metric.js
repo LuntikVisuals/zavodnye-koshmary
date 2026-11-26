@@ -1,6 +1,6 @@
 // Killer target dithering metric (per-frame hook on botKiller). args: rounds [verbose]
 module.exports=(env,args)=>{const N=+(args[0]||20);const maps=(process.env.MAPS||'pizza,park,anime,winslow,aqua').split(',');
-const ks=env.ev('__T.lists().K');if(process.env.OFF)env.ev('window.__ww51AIoff=1');const tot={loopF:0,flick:0,sw:0,ab:0,chaseF:0,dnflip:0,t:0,gens:0,esc:0,kills:0,vis2:0,vis2sw:0};
+const ks=env.ev('__T.lists().K');if(process.env.OFF)env.ev('window.__ww51AIoff=1');if(process.env.CFG)env.ev('(function(c){for(const k in c)Object.assign(WW51[k],c[k])})('+process.env.CFG+')');const tot={loopF:0,flick:0,sw:0,ab:0,chaseF:0,dnflip:0,t:0,gens:0,esc:0,kills:0,vis2:0,vis2sw:0};
 env.ev(`(function(){const _b=botKiller;botKiller=function(k,dt){_b.apply(this,arguments);const G=ZK.G,a=k.ai;if(!a||!k.bot)return;const m=__m;
   const cur=a.state==='chase'?a.tgt:null;if(cur)m.chaseF++;const ps=m.ps.get(k);if(ps==='chase'&&a.state==='hunt')m.lostT.set(k,G.t);if(ps&&ps!=='chase'&&a.state==='chase'&&G.t-(m.lostT.get(k)||-9)<1)m.flick++;m.ps.set(k,a.state);
   let nv=0;for(const s of G.surv)if(s.state==='normal'&&killerSees(k,s))nv++;if(cur&&nv>=2)m.vis2++;

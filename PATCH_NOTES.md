@@ -25,12 +25,18 @@ small chance of a sub-optimal pick. Downed branch gets hysteresis.
 Files: tools/web/zz_p51_ai.js (wwKTarget), hooks in tools/web/patches.py (section 4), constants WW51.AI.
 Trace (tools/p51/ai_trace.js) showed the real cause: chase→hunt→chase flicker at the edge of the vision range
 (each re-acquire also restarted the 0.4-speed reaction pause), plus fresh target picks after every flicker.
-Measured with tools/p51/ai_metric.js, 40 bot rounds (5 maps, rotating killers, diff 0–2, SEED=7), OFF=old logic:
+Measured with tools/p51/ai_metric.js, 60 bot rounds (5 maps, rotating killers, diff 0–2, SEED=23), OFF=old logic:
 | metric | old | new |
 |---|---|---|
-| chase↔lost flicker per chase-minute | 52.5 | 5.5 |
-| target switches per chase-minute | 16.5 | 9.0 |
-| A→B→A within 4 s per chase-minute | 3.4 | 1.2 |
-| downed/visible ping-pong (dnflip) | 1309 | 178 |
-| survivor escape rate / killed rate | 0.85 / 0.15 | 0.79 / 0.21 |
-The killer bot is a bit more effective because it no longer wastes time dithering; it sees nothing more than before.
+| chase↔lost flicker per chase-minute | 57.1 | 6.0 |
+| target switches per chase-minute | 17.7 | 8.1 |
+| A→B→A within 4 s per chase-minute | 4.2 | 0.9 |
+| survivor escape rate / killed rate | 0.82 / 0.18 | 0.83 / 0.17 |
+Balance unchanged (escape rate same within noise ±0.03); the killer just stops running back and forth.
+
+### Survivor bots: loops (zz_p51_loop.js, WW51.LOOP)
+Small obstacles (2–12 blocked tiles, ≤5 wide, free ring) are found per map automatically (pizza 36, park 39, anime 53,
+winslow 32, aqua 21 incl. 1-tile ones; 1-tile pillars are not used). When the killer chases *this* bot and is close,
+it may circle the obstacle keeping it between them, and breaks off cleanly when the killer is on the far side.
+First version (enter 220 px, 12 s) made survivors die MORE (escape 0.73) — tuned to enter 150 px / 7 s → neutral.
+One bot per obstacle.

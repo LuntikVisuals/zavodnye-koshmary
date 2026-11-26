@@ -27,7 +27,7 @@ function wwSurvLoop(s,dt){
  const chasingMe=k.bot?(k.ai&&k.ai.state==='chase'&&k.ai.tgt===s):(killerVisibleTo(s,k)&&Math.abs(angDiff(k.face,Math.atan2(s.y-k.y,s.x-k.x)))<0.9);
  if(L){const sepNow=Math.abs(angDiff(Math.atan2(k.y-L.o.cy,k.x-L.o.cx),Math.atan2(s.y-L.o.cy,s.x-L.o.cx)));
   // leave: killer gone far / lost interest, or loop time over AND the killer is on the far side (a clean break, like a player)
-  if(dk>C.exit||dk<C.tooClose||(!chasingMe&&G.t>L.t0+C.cooldown)||(G.t>L.until&&sepNow>2.5)){ai.wwLoop=null;ai.wwLoopCd=G.t+C.cooldown;ai.flee=null;return}}
+  if(dk>C.exit||dk<C.tooClose||(!chasingMe&&G.t>L.t0+0.5)||(G.t>L.until&&sepNow>2.5)){ai.wwLoop=null;ai.wwLoopCd=G.t+C.cooldown;ai.flee=null;return}}
  if(!L){
   if(G.t<(ai.wwLoopCd||0)||dk>C.enter||!chasingMe||!killerVisibleTo(s,k))return;
   if(ai.wwLoopRoll!==ai.lastKt){ai.wwLoopRoll=ai.lastKt;ai.wwLoopUse=Math.random()<C.skill0+C.skill1*G.diff.sSmart}
