@@ -52,3 +52,15 @@ notes chip, roster cards (colour disc, status ring with the same timers, hp pips
 - Bots: the old random repair fail is replaced by the same mini-game moment as a skill roll (0.45–0.60), tuned:
   bot-round escape rate 0.80 (old 0.82, ±0.03 noise). With 0.70–0.85 it was 0.87 (too easy).
 - LAN: host decides; it asks the remote player to play the mini-game through a synced field; result back via 'mg'.
+
+## 3. Castle «Замок» — map DONE (zz_p51_castle.js layout, zz_p51_castleart.js art)
+- Built on the proven pizzeria room skeleton (doors, gates, vents, cage stage unchanged → known-good connectivity), like «Аквапарк».
+- Rooms: Башня принцессы, Темница (cages), Оружейная, Королевский сад*, Тронный зал, Внутренний двор*, Погреб, Пиршественный зал,
+  Ров и подъёмный мост*, Конюшня*, galleries (*outdoor: visual-only rain, no vision penalty).
+- Loops: hedge jungle gyms (garden, yard), 4 pillars + throne (throne room), long feast tables, stable stalls + 2 L walls, barrel stacks,
+  the moat crossable only over the drawbridge. wwLoops finds 38 loop obstacles here (survivor bots use them).
+- No new mechanics: DBD pallets/vault windows do NOT exist in the game; NOT added (would be new mechanics + new numbers — Максим's call).
+- In rotation, map menu and LAN map list. Validator: `MAP=castle node tools/p51/sim.js tools/p51/map_check.js` → 0 unreachable, all objects OK.
+- Bots on castle (30 rounds SEED=23): no errors/stuck, escape 0.82 (pizza same seed 0.88), target switches 6.9/chase-min.
+- Finding (pre-existing, NOT changed): bot Michael stands over a survivor his grab dropped at a wall (can't be carried) until bleed-out
+  (40+ s, also on pizza/park). A fix (ignore uncarriable) drops bot Michael's kill rate 0.20→0.13 (30 rounds) → balance → needs Максим.
