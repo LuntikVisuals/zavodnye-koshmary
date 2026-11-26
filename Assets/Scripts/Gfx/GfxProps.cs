@@ -83,7 +83,7 @@ namespace WW.Gfx
                 if (g != null) Object.Destroy(g.t.gameObject);
                 g = new GenO { tx = tx, ty = ty }; var go = Sprite("gen", tx * TS + 16, ty * TS + 16, 48, 48, 14, 0); g.t = go.transform; g.body = go.GetComponent<MeshRenderer>();
                 g.lamps = new Material[2];
-                for (int k = 0; k < 2; k++) { var l = Sprite("genlamp", -0.16f + k * 0.32f, -0.30f, 0.16f, 0.16f, 15, 0, g.t); l.transform.localPosition = new Vector3((-5f + k * 10f) / 48f, 4f / 48f, -0.01f); l.transform.localScale = new Vector3(7.5f / 48f, 7.5f / 48f, 1); var m = new Material(GfxRes.Mat("props/genlamp")); l.GetComponent<MeshRenderer>().sharedMaterial = m; g.lamps[k] = m; }
+                for (int k = 0; k < 2; k++) { var l = Sprite("genlamp", -0.16f + k * 0.32f, -0.30f, 0.16f, 0.16f, 15, 0, g.t); l.transform.localPosition = new Vector3((-2f + k * 4.4f) / 48f, 2f / 48f, -0.01f); l.transform.localScale = new Vector3(4.2f / 48f, 4.2f / 48f, 1); // 5.1 generator panel lamps var m = new Material(GfxRes.Mat("props/genlamp")); l.GetComponent<MeshRenderer>().sharedMaterial = m; g.lamps[k] = m; }
                 gens[i] = g;
             }
             for (int k = 0; k < 2; k++) { bool lit = prog >= (k + 1) * 0.5f - 1e-6f; g.lamps[k].SetColor("_EmisColor", lit ? new Color(0.3f, 1f, 0.35f, 1.6f) : new Color(0.5f, 0.05f, 0f, rep ? 0.6f + 0.4f * Mathf.Sin(t * 10) : 0.25f)); }

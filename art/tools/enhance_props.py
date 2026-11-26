@@ -94,8 +94,9 @@ raw={}
 for k in meta:
     im=Image.open(f'{RAW}/{k}.png').convert('RGBA'); raw[k]=im.resize((meta[k]['w']*8,meta[k]['h']*8),Image.LANCZOS)
 # generator 'done' variant: the original only swaps the body colour
-g=np.asarray(raw['gen']).copy(); m=(np.abs(g[...,:3].astype(int)-[0x4a,0x44,0x36]).max(2)<4); g[m,:3]=[0x2e,0x4a,0x32]
-raw['gen_done']=Image.fromarray(g); meta['gen_done']=meta['gen']
+if 'gen_done' not in raw:  # 5.1 bakes gen_done itself (tools/p51/bake_gen.py)
+    g=np.asarray(raw['gen']).copy(); m=(np.abs(g[...,:3].astype(int)-[0x4a,0x44,0x36]).max(2)<4); g[m,:3]=[0x2e,0x4a,0x32]
+    raw['gen_done']=Image.fromarray(g); meta['gen_done']=meta['gen']
 for i,(k,img) in enumerate(sorted(raw.items())):
     c,n_,e=enhance(k,img,i*13+1)
     Image.fromarray(c,'RGBA').save(f'{OUT}/{k}_c.png'); Image.fromarray(n_).save(f'{OUT}/{k}_n.png')
