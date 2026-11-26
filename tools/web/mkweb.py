@@ -27,7 +27,7 @@ open(os.path.join(GEN,'platform.js'),'w',encoding='utf-8').write('(function(){\n
 for d in ('music','voice'):
     s=os.path.join(SRC,d);t=os.path.join(OUT,d)
     if os.path.isdir(s):
-        if not os.path.isdir(t) or sorted(os.listdir(s))!=sorted(os.listdir(t)):
+        if not os.path.isdir(t) or sorted(os.listdir(s))!=sorted(f for f in os.listdir(t) if not f.endswith('.meta')):
             shutil.rmtree(t,ignore_errors=True);shutil.copytree(s,t)
 # manifest (Android extracts StreamingAssets/ww to app storage on first start / after updates)
 import hashlib

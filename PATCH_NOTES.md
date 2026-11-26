@@ -40,3 +40,15 @@ winslow 32, aqua 21 incl. 1-tile ones; 1-tile pillars are not used). When the ki
 it may circle the obstacle keeping it between them, and breaks off cleanly when the killer is on the far side.
 First version (enter 220 px, 12 s) made survivors die MORE (escape 0.73) — tuned to enter 150 px / 7 s → neutral.
 One bot per obstacle.
+
+## 2. HUD — DONE (zz_p51_hud.js): glass panels, timer + generator pictograms (lit = done, yellow + bar = in progress),
+notes chip, roster cards (colour disc, status ring with the same timers, hp pips, «ТЫ»). Same information as before.
+## 1. Footsteps — DONE (zz_p51_steps.js): synthesised per-surface samples (hard/wood/soft/loose/grass/mud; walk/run,
+6 variants, stereo). Previews: shots/patch/steps/*.wav. Killer's run marks = alternating shoe prints (fade 7 s as before).
+## 5. Generators — mechanics DONE (zz_p51_gen.js), tests tools/p51/gen_test.js (all OK).
+- Players hold «Чинить» (release/move = stop). Repair speed = the bots' existing speed (70 s × character × difficulty).
+- Mini-game (existing wires/arcade/mbox) pops after a random 18–38 % → success +5 %, fail = blow (old fail effect + bigger fx).
+- Killer «Сломать» at a generator: −10 % (not below a finished half), 20 s per-generator cooldown; bots do it on patrol.
+- Bots: the old random repair fail is replaced by the same mini-game moment as a skill roll (0.45–0.60), tuned:
+  bot-round escape rate 0.80 (old 0.82, ±0.03 noise). With 0.70–0.85 it was 0.87 (too easy).
+- LAN: host decides; it asks the remote player to play the mini-game through a synced field; result back via 'mg'.

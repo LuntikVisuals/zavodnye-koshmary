@@ -15,7 +15,7 @@ const WW51={
  GEN:{ // generator rework
   mgMin:0.18, mgMax:0.38, // a mini-game pops up after a random 18…38 % of repair (≈2–4 per generator)
   mgBonus:0.05,     // success: +5 % (Максим)
-  botWin0:0.55, botWin1:0.3, // bots pass the mini-game with chance 0.55 + 0.3 × smartness (0.70…0.85)
+  botWin0:0.3, botWin1:0.3, // bots pass the mini-game with chance 0.3 + 0.3 × smartness (0.45…0.60) — tuned so bot rounds keep the old escape rate
   breakLoss:0.10,   // a killer's break takes 10 % (never below a finished half)  ← number not given by Максим
   breakMin:0.05,    // nothing to break below 5 %
   breakCd:20,       // s: the same generator can't be broken again for 20 s
