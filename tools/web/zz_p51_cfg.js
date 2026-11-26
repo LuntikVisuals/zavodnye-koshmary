@@ -37,4 +37,19 @@ const WW51={
   cooldown:4,      // s: no new loop right after leaving one
   skill0:0.35, skill1:0.5, // chance to use a loop at all = skill0 + skill1 × difficulty "smartness" (0.5…1.0)
  },
+ KNIGHT:{ // «Рыцарь». Numbers marked (M) are Максим's approved design; all others are NEW and need his OK
+  spd:1.0,          // base speed multiplier = the standard animatronic speed (most killers have 1)
+  dashCd:20,        // (M) «Голову с плеч!» cooldown
+  dashT:0.45,       // s: dash length using the existing lunge speed (330 px/s → ≈4.5 m); the hit is a normal lunge hit
+  rageCd:30, rageT:20, rageSpd:0.15, rageAtk:0.06, // (M) «Взгляд силы»: 20 s, +15 % speed, recovery after a hit 6 % shorter
+  flagCd:15, flagMax:3, flagPlant:3, flagR:8, // (M) «Моё!»: cd 15 s, up to 3, 3 s to plant, radius 8 m (1 m = 32 px)
+  flagBreak:6, flagLock:30, // (M) a survivor breaks a flag in 6 s; that flag type is locked 30 s
+  flagSpd:0.05,     // the Knight is 5 % faster inside his speed flag
+  flagDrain:0.25,   // survivors inside a stamina flag spend stamina 25 % faster while running
+  botDashMin:70, botDashMax:150, // px: bot uses the dash on a visible target this far away
+  kingT:90,         // (M) a King task lasts 90 s
+  torchHold:1.0, bowHold:3, winchHold:8, gobletPick:1.0, // s to hold: torch (NEW), bow (M), drawbridge winch (NEW), take the goblet (NEW)
+  escortR:70,       // px: the Princess follows a survivor within this distance
+  roses:{task:25,escape:50,gift:100,knight:1500,badge:300,acc:[200,400,600]}, // (M) roses economy (accessory prices inside the approved 200–600)
+ },
 };

@@ -18,8 +18,8 @@ html+= '\n</script>\n</body>\n</html>\n'
 js={p:open(os.path.join(SRC,p),encoding='utf-8').read() for p in PARTS}
 html,js,log=apply_patches(html,js)
 open(os.path.join(OUT,'index.html'),'w',encoding='utf-8').write(html)
-from patches import P51
-ORDER=[p for p in PARTS if p!='n_boot.js']+['zz_unity_gens.js','zz_gfx.js']+P51+['n_boot.js']
+from patches import P51,P51_EARLY
+ORDER=[q for p in PARTS if p!='n_boot.js' for q in ([p]+P51_EARLY if p=='zg_v40a_chars.js' else [p])]+['zz_unity_gens.js','zz_gfx.js']+P51+['n_boot.js']
 open(os.path.join(GEN,'game.js'),'w',encoding='utf-8').write('\n'.join(js[p] for p in ORDER))
 plat=os.path.join(ROOT,'web','platform')
 files=sorted(f for f in os.listdir(plat) if re.match(r'p\d.*\.js$',f))
