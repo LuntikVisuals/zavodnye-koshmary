@@ -130,7 +130,7 @@ SVG.k51flag='<svg viewBox="0 0 24 24"><path d="M6 22V3" stroke="#c8ccd2" stroke-
  set('b5',Y.k51rage>0?'Ярость '+Math.ceil(Y.k51rage):Y.ch.pow2.name,(Y.powCd2||0)/KN.rageCd,(Y.powCd2||0)>0,!((Y.powCd2||0)>0));
  const nf=G.k51?k51NextFlag():K51_FLAGS[0];set('b6',Y.k51plant?'Втыкаю…':nf?'Моё! · '+(nf.id==='speed'?'скорость':'усталость'):'Моё! · нет',(Y.powCd3||0)/KN.flagCd,(Y.powCd3||0)>0||!nf||!!Y.carry,!((Y.powCd3||0)>0)&&!!nf&&!Y.carry)}}
 {const _ks=v31KillerStatus;v31KillerStatus=function(Y){if(isKnight(Y)){const E=G.k51||{flags:[],lock:{}};const p=[];if(Y.k51plant)p.push('Втыкаю флаг '+Math.ceil(WW51.KNIGHT.flagPlant-Y.k51plant.t)+' с');if(Y.k51rage>0)p.push('Ярость '+Math.ceil(Y.k51rage)+' с');
-  p.push('Флаги '+E.flags.length+'/'+WW51.KNIGHT.flagMax);for(const id in E.lock)if(E.lock[id]>0)p.push((id==='speed'?'скорость':'усталость')+' сломан: '+Math.ceil(E.lock[id])+' с');return p.join(' · ')}return _ks(Y)}}
+  p.push('Флаги '+E.flags.length+'/'+Math.min(WW51.KNIGHT.flagMax,K51_FLAGS.length));for(const id in E.lock)if(E.lock[id]>0)p.push((id==='speed'?'скорость':'усталость')+' сломан: '+Math.ceil(E.lock[id])+' с');return p.join(' · ')}return _ks(Y)}}
 /* ---------- HUD: the King task line ---------- */
 {const _dh=drawHUD;drawHUD=function(V){_dh.apply(this,arguments);try{if(!G||!G.k51||G.role!=='s')return;const T=G.k51.tasks.find(t=>t.s===G.you);if(!T)return;const c=ctx;
  const txt=(T.done?'✓ ':T.fail?'✗ ':'')+'Задание Короля: '+T.name+(T.id==='torches'&&!T.done?' ('+T.lit.length+'/3)':'')+(T.id==='goblet'&&T.goblet&&!T.done?' · кубок у тебя':'');

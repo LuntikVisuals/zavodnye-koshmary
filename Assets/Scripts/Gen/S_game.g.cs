@@ -122385,7 +122385,7 @@ if (R.Gt(R.Get(Y_16542, KG.k_k51rage), ((V)0)))
 R.CallM(p_16544, KG.k_push, R.Add(R.Add(((V)"Ярость "), R.CallM(GL.c_Math.Get(), KG.k_ceil, R.Get(Y_16542, KG.k_k51rage))), ((V)" с")));
 }
 #line 11832 "game"
-R.CallM(p_16544, KG.k_push, R.Add(R.Add(R.Add(((V)"Флаги "), R.Get(R.Get(E_16543, KG.k_flags), KG.k_length)), ((V)"/")), R.Get(R.Get(GL.c_WW51.v, KG.k_KNIGHT), KG.k_flagMax)));
+R.CallM(p_16544, KG.k_push, R.Add(R.Add(R.Add(((V)"Флаги "), R.Get(R.Get(E_16543, KG.k_flags), KG.k_length)), ((V)"/")), R.CallM(GL.c_Math.Get(), KG.k_min, R.Get(R.Get(GL.c_WW51.v, KG.k_KNIGHT), KG.k_flagMax), R.Get(GL.c_K51_FLAGS.v, KG.k_length))));
 #line 11832 "game"
 {
 foreach (V _it22303 in R.ForIn(R.Get(E_16543, KG.k_lock)))
