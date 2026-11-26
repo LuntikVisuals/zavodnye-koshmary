@@ -20,3 +20,17 @@ small chance of a sub-optimal pick. Downed branch gets hysteresis.
 ## Generators today (for rework)
 - Human: interact → mini-game (wires/arcade/mbox); success = +50 % step; fail = loud noise 620, zap, spark, shake,
   progress −3 % (this is the "explosion" Максим means). Bots: progress over time + random fail noise.
+
+## 6. AI target fix — DONE (commit after this note)
+Files: tools/web/zz_p51_ai.js (wwKTarget), hooks in tools/web/patches.py (section 4), constants WW51.AI.
+Trace (tools/p51/ai_trace.js) showed the real cause: chase→hunt→chase flicker at the edge of the vision range
+(each re-acquire also restarted the 0.4-speed reaction pause), plus fresh target picks after every flicker.
+Measured with tools/p51/ai_metric.js, 40 bot rounds (5 maps, rotating killers, diff 0–2, SEED=7), OFF=old logic:
+| metric | old | new |
+|---|---|---|
+| chase↔lost flicker per chase-minute | 52.5 | 5.5 |
+| target switches per chase-minute | 16.5 | 9.0 |
+| A→B→A within 4 s per chase-minute | 3.4 | 1.2 |
+| downed/visible ping-pong (dnflip) | 1309 | 178 |
+| survivor escape rate / killed rate | 0.85 / 0.15 | 0.79 / 0.21 |
+The killer bot is a bit more effective because it no longer wastes time dithering; it sees nothing more than before.

@@ -5,6 +5,7 @@ Allowed changes only:
 The native runtime supports Unicode property escapes, so the original \\p{L}\\p{N} nick check is kept as is."""
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
+P51=['zz_p51_cfg.js','zz_p51_ai.js']
 GFX_DPR='3'        # was 2
 GFX_PX='4.2e6'     # was 2.6e6 (game canvas pixel budget)
 def rep(js,part,old,new,log,count=1):
@@ -47,4 +48,12 @@ def apply_patches(html, js):
              " if(!GX){ctx.globalAlpha=0.06;const gx=-rnd(0,160),gy=-rnd(0,160);for(let y=gy;y<H;y+=160)for(let x=gx;x<W;x+=160)ctx.drawImage(grainCv,x,y);ctx.globalAlpha=1}",log)
     js['zz_gfx.js']=open(os.path.join(HERE,'zz_gfx.js'),encoding='utf-8').read()
     log.append('zz_gfx.js appended')
+    # --- 4) patch 5.1 «Замок» (approved by Максим 2026-11-26). New numbers: zz_p51_cfg.js (WW51).
+    A='g_ai.js'
+    rep(js,A," let vis=null,vd=1e9;\n for(const s of G.surv){if(!killerSees(k,s))continue;const sc=dist(k,s)-(s===ai.tgt?80:0);if(sc<vd){vd=sc;vis=s}}",
+             " let vis=wwKTarget(k,dt);",log)
+    rep(js,A,"if(ai.tgt!==vis&&(!ai.tgt||!killerSees(k,ai.tgt)))ai.tgt=vis;","ai.tgt=vis;",log)
+    rep(js,A,"if(dn&&(!vis||dist(k,vis)>150||vis.hp===0)){","if(dn&&(!vis||dist(k,vis)>(ai.dnT===dn?WW51.AI.dnKeep:150)||vis.hp===0)){",log)
+    rep(js,A," if(vis){\n  if(ai.state!=='chase')"," if(vis){ai.dnT=null;\n  if(ai.state!=='chase')",log)
+    for f in P51: js[f]=open(os.path.join(HERE,f),encoding='utf-8').read();log.append(f+' appended')
     return html, js, log
