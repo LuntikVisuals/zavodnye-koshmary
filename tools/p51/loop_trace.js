@@ -1,0 +1,3 @@
+module.exports=(env)=>{env.start({map:'pizza',role:'s',killer:'chorist',diff:1});
+env.ev(`__lt=[];(function(){const _b=botSurv;botSurv=function(s,dt){const r=_b.apply(this,arguments);const L=s.ai&&s.ai.wwLoop;if(L&&__lt.length<400&&ZK.G.t%0.5<0.034){const k=nearestKiller(s);__lt.push(ZK.G.t.toFixed(1)+' '+s.ch.id+' dk='+dist(s,k).toFixed(0)+' ds='+dxy(s.x,s.y,L.o.cx,L.o.cy).toFixed(0)+' r='+L.o.r.toFixed(0)+' n='+L.o.n+' dir='+L.dir+' sep='+angDiff(Math.atan2(k.y-L.o.cy,k.x-L.o.cx),Math.atan2(s.y-L.o.cy,s.x-L.o.cx)).toFixed(2)+' st='+s.stamina.toFixed(2)+' w='+s.wantX.toFixed(2)+','+s.wantY.toFixed(2)+' kst='+k.ai.state+' ktgt='+(k.ai.tgt===s))}return r}})()`);
+env.step(4000,0);console.log(env.ev('__lt.join("\\n")'))}

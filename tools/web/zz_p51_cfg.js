@@ -12,4 +12,14 @@ const WW51={
   mistake:0.12,     // chance that a fresh choice is the 2nd-best survivor instead of the best
   dnKeep:100,       // px: once heading for a downed survivor, a visible one pulls it away only if closer than this (was flip at 150)
  },
+ LOOP:{ // survivor bots run around small obstacles during a chase
+  minTiles:2, maxTiles:12, maxSpan:5, ringFree:0.8, // what counts as a loopable obstacle (tiles), free ring around it
+  enter:220,       // px: killer closer than this and visible → may start looping
+  find:190,        // px: looks for an obstacle this close
+  exit:320,        // px: killer this far → leave the loop
+  tooClose:26,     // px: killer basically on top → stop looping (let the old flee logic run)
+  maxTime:12,      // s: after this long the bot breaks off and runs (like a player leaving a loop)
+  cooldown:4,      // s: no new loop right after leaving one
+  skill0:0.35, skill1:0.5, // chance to use a loop at all = skill0 + skill1 × difficulty "smartness" (0.5…1.0)
+ },
 };
