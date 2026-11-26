@@ -6,7 +6,7 @@ The native runtime supports Unicode property escapes, so the original \\p{L}\\p{
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 P51_EARLY=['zz_p51_cfg.js','zz_p51_kdata.js']  # loaded right after zg_v40a_chars.js (before b2_meta: mastery skins/badges get generated)
-P51=['zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js','zz_p51_genart.js','zz_p51_castle.js','zz_p51_castleart.js','zz_p51_knight.js','zz_p51_knightart.js','zz_p51_test.js']
+P51=['zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js','zz_p51_genart.js','zz_p51_castle.js','zz_p51_castleart.js','zz_p51_knight.js','zz_p51_knightart.js','zz_p51_rec.js','zz_p51_test.js']
 GFX_DPR='3'        # was 2
 GFX_PX='4.2e6'     # was 2.6e6 (game canvas pixel budget)
 def rep(js,part,old,new,log,count=1):
@@ -66,5 +66,8 @@ def apply_patches(html, js):
     rep(js,'g_ai.js',"if(Math.random()<dt*0.022*(2-D.sSmart)){makeNoise(g.x,g.y,560,'fail',s);g.prog=Math.max(Math.floor(g.prog/0.5)*0.5,g.prog-0.04);AU.spark();G.fx.push({type:'spark',x:g.x,y:g.y,t:0})}","wwBotGenTick(s,g);",log)
     rep(js,'ze_lan.js',"for(const id of ['pizza','park','winslow','anime','aqua'])","for(const id of ['pizza','park','winslow','anime','aqua','castle'])",log)
     rep(js,'ze_lan.js',"if(y.kind==='s'&&IN.pressed.act&&y.ctx&&y.ctx.type==='gen'&&!MG&&!y.ch.noRepair){try{openMinigame(y.ctx.o.mgNext,y.ctx.o)}catch(e){console.error(e)}}","wwClientMgCheck();",log)
+    H0='<span>Вибрация / тряска экрана</span><div class="row"><div class="tog" id="sVib">Вибрация</div><div class="tog" id="sShake">Тряска</div></div>\n'
+    if html.count(H0)!=1: raise SystemExit('patch failed in index.html: settings row')
+    html=html.replace(H0,H0+'      <span>Запись матчей (обучение ботов) <small id="sRec51N" style="opacity:.6"></small></span><div class="row"><div class="tog" id="sRec51">Записывать</div><div class="tog" id="sRec51Exp">Экспорт</div><div class="tog" id="sRec51Clr">Очистить</div></div>\n');log.append('index.html: settings rec51 row')
     for f in P51_EARLY+P51: js[f]=open(os.path.join(HERE,f),encoding='utf-8').read();log.append(f+' appended')
     return html, js, log

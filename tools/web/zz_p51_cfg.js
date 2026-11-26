@@ -37,6 +37,11 @@ const WW51={
   cooldown:4,      // s: no new loop right after leaving one
   skill0:0.35, skill1:0.5, // chance to use a loop at all = skill0 + skill1 × difficulty "smartness" (0.5…1.0)
  },
+ REC:{ // match recording for offline bot tuning (not gameplay)
+  dt:0.2,           // s between recorded frames (5 per second)
+  maxMatches:10,    // keep the last 10 recorded matches
+  maxChars:1500000, // storage cap for all recordings (≈1.5 MB)
+ },
  KNIGHT:{ // «Рыцарь». Numbers marked (M) are Максим's approved design; all others are NEW and need his OK
   spd:1.0,          // base speed multiplier = the standard animatronic speed (most killers have 1)
   dashCd:20,        // (M) «Голову с плеч!» cooldown
