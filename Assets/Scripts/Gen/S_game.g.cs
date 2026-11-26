@@ -86133,13 +86133,7 @@ s_16457 = _it20347;
 {
 V def_16458 = default;
 #line 11781 "game"
-if ((R.T(R.Get(s_16457, KG.k_bot)) && R.SNe(s_16457, R.Get(GL.c_G.v, KG.k_you))))
-{
-#line 11781 "game"
-continue;
-}
-#line 11781 "game"
-if ((R.SNe(R.Get(GL.c_G.v, KG.k_role), ((V)"s")) && !R.T(R.Get(s_16457, KG.k_netHuman))))
+if (!((R.SEq(R.Get(GL.c_G.v, KG.k_role), ((V)"s")) && R.SEq(s_16457, R.Get(GL.c_G.v, KG.k_you))) || R.T(R.Get(s_16457, KG.k_netHuman))))
 {
 #line 11781 "game"
 continue;
@@ -121743,7 +121737,7 @@ st0_16411 = R.Get(s_16409, KG.k_stamina);
 #line 11747 "game"
 R.CallM(_us_16408, KG.k_apply, th22229, arguments22229);
 #line 11748 "game"
-if ((((((((R.T(GL.c_G.v) && R.T(R.Get(GL.c_G.v, KG.k_k51))) && R.T(R.Get(R.Get(R.Get(GL.c_G.v, KG.k_k51), KG.k_flags), KG.k_length))) && R.SEq(R.Get(s_16409, KG.k_state), ((V)"normal"))) && R.Lt(R.Get(s_16409, KG.k_stamina), st0_16411)) && R.T(R.Get(s_16409, KG.k_sprint))) && R.T(R.Get(s_16409, KG.k_moving))) && R.T(R.Call(GL.c_k51InFlag.v, V.Undef, R.Get(s_16409, KG.k_x), R.Get(s_16409, KG.k_y), ((V)"drain")))))
+if (((((((R.T(GL.c_G.v) && R.T(R.Get(GL.c_G.v, KG.k_k51))) && R.T(R.Get(R.Get(R.Get(GL.c_G.v, KG.k_k51), KG.k_flags), KG.k_length))) && R.SEq(R.Get(s_16409, KG.k_state), ((V)"normal"))) && R.Lt(R.Get(s_16409, KG.k_stamina), st0_16411)) && R.T(R.Get(s_16409, KG.k_sprint))) && R.T(R.Call(GL.c_k51InFlag.v, V.Undef, R.Get(s_16409, KG.k_x), R.Get(s_16409, KG.k_y), ((V)"drain")))))
 {
 #line 11748 "game"
 R.Set(s_16409, KG.k_stamina, R.CallM(GL.c_Math.Get(), KG.k_max, ((V)0), R.Sub(R.Get(s_16409, KG.k_stamina), R.Mul(R.Div(dt_16410, R.Mul(((V)4), R.Get(R.Get(s_16409, KG.k_ch), KG.k_sta))), R.Get(R.Get(GL.c_WW51.v, KG.k_KNIGHT), KG.k_flagDrain)))));

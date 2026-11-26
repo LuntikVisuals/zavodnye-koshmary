@@ -46,7 +46,7 @@ function k51BreakFlag(fl,s){const E=k51();const i=E.flags.indexOf(fl);if(i<0)ret
  k.k51pa=k.atkCd;k.k51pw=k.wipe}}
 // survivors: stamina flag
 {const _us=updateSurv;updateSurv=function(s,dt){const st0=s.stamina;_us.apply(this,arguments);
- if(G&&G.k51&&G.k51.flags.length&&s.state==='normal'&&s.stamina<st0&&s.sprint&&s.moving&&k51InFlag(s.x,s.y,'drain')){s.stamina=Math.max(0,s.stamina-dt/(4*s.ch.sta)*WW51.KNIGHT.flagDrain);if(s.stamina<=0)s.exhausted=true}}}
+ if(G&&G.k51&&G.k51.flags.length&&s.state==='normal'&&s.stamina<st0&&s.sprint&&k51InFlag(s.x,s.y,'drain')){s.stamina=Math.max(0,s.stamina-dt/(4*s.ch.sta)*WW51.KNIGHT.flagDrain);if(s.stamina<=0)s.exhausted=true}}}
 // survivors break a flag (hold 6 s)
 {const _fi=findInteractS;findInteractS=function(s){const r=_fi(s);if(r&&(r.type==='revive'||r.type==='rescue'||r.type==='unweb'||r.type==='gate'))return r;
  if(s.state==='normal'&&G.k51&&G.k51.flags.length){const f=nearestBy(G.k51.flags,s,46);if(f)return {type:'k51flag',o:f,label:'Сломать флаг',hold:true}}
@@ -79,7 +79,7 @@ const K51_TASKS=[{id:'goblet',name:'Принеси кубок из Погреб�
  {id:'winch',name:'Почини подъёмный мост'},{id:'escort',name:'Проводи Принцессу из башни в Тронный зал'}];
 function k51TaskOf(s){return G.k51?G.k51.tasks.find(t=>t.s===s&&!t.done&&!t.fail):null}
 function k51InitTasks(){const E=k51();E.init=true;if(!isCastle()||G.ev)return;const K=MAPDEF.KING;
- for(const s of G.surv){if(s.bot&&s!==G.you)continue;if(G.role!=='s'&&!s.netHuman)continue;const def=K51_TASKS[Math.floor(Math.random()*K51_TASKS.length)];
+ for(const s of G.surv){if(!((G.role==='s'&&s===G.you)||s.netHuman))continue;const def=K51_TASKS[Math.floor(Math.random()*K51_TASKS.length)];
   E.tasks.push({s,id:def.id,name:def.name,t:WW51.KNIGHT.kingT,done:false,fail:false,lit:[],goblet:false})}
  if(E.tasks.some(t=>t.id==='escort'))E.princess={x:K.princess[0]*TS+16,y:K.princess[1]*TS+16,follow:null,face:0,moving:false,home:true}}
 function k51ThroneRoom(x,y){return roomNameAt(x,y)==='Тронный зал'}
