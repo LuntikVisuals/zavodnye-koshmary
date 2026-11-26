@@ -43,10 +43,13 @@ drawGen=function(c,g,t,near){
  // states
  if(done){c.fillStyle='rgba(120,255,140,'+(0.35+0.2*Math.sin(t*4))+')';c.beginPath();c.arc(px+16,py+16,20,0,TAU);c.fill()}
  else if(g.rep>0&&Math.random()<0.3){c.fillStyle='#ffe066';for(let i=0;i<3;i++)c.fillRect(px+16+rnd(-14,14),py+rnd(0,10),1.6,1.6)}
- if(broken){const k=(g.wwSmokeT-G_t())/WW51.GEN.smoke;for(let i=0;i<4;i++){const ph=(t*0.7+i*0.25)%1;c.fillStyle='rgba(70,70,74,'+(0.45*(1-ph)*k).toFixed(3)+')';c.beginPath();c.arc(px+20+Math.sin(i*2+t)*3,py+5-ph*18,2+ph*6,0,TAU);c.fill()}
-  if(Math.random()<0.25){c.fillStyle='#ffd27a';c.fillRect(px+13+rnd(0,12),py+11+rnd(0,8),1.4,1.4)}
-  if(Math.sin(t*14)>0){c.fillStyle='rgba(255,60,40,.85)';c.beginPath();c.arc(px+14,py+14,1.7,0,TAU);c.fill()}}
+ if(broken)wwGenBrokenFx(c,g,t,px,py);
  if(near&&!done){c.fillStyle='rgba(0,0,0,.7)';c.fillRect(px-2,py-10,36,6);c.fillStyle='#ffd23a';c.fillRect(px-1,py-9,34*g.prog,4);
 }
 };
 function G_t(){return G?G.t:0}
+
+function wwGenBrokenFx(c,g,t,px,py){const k=(g.wwSmokeT-G_t())/WW51.GEN.smoke;for(let i=0;i<4;i++){const ph=(t*0.7+i*0.25)%1;c.fillStyle='rgba(70,70,74,'+(0.45*(1-ph)*k).toFixed(3)+')';c.beginPath();c.arc(px+20+Math.sin(i*2+t)*3,py+5-ph*18,2+ph*6,0,TAU);c.fill()}
+  if(Math.random()<0.25){c.fillStyle='#ffd27a';c.fillRect(px+13+rnd(0,12),py+11+rnd(0,8),1.4,1.4)}
+  if(Math.sin(t*14)>0){c.fillStyle='rgba(255,60,40,.85)';c.beginPath();c.arc(px+14,py+14,1.7,0,TAU);c.fill()}}
+{const _gi=gfxGenInfo;gfxGenInfo=function(c,g,t,near){if(g.wwSmokeT>G_t()&&!g.done)wwGenBrokenFx(c,g,t,g.tx*TS,g.ty*TS);return _gi.apply(this,arguments)}}

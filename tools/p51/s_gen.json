@@ -1,0 +1,10 @@
+{"map":"pizza","role":"s","hero":"marina","bot":false,"dpr":2,
+ "setup":"p51NoKillers();p51AtGen(0,0.42)",
+ "steps":[{"wait":60,"js":"p51Hold()","each":"p51Hold()"},
+  {"wait":40,"each":"p51Hold()","shot":"shots/patch/raw/gen_repair.png"},
+  {"js":"p51MgSoon(0)","wait":10,"each":"p51Hold()"},
+  {"wait":20,"js":"MG&&MG.ww51","shot":"shots/patch/raw/gen_minigame.png"},
+  {"js":"closeMinigame('fail');p51Release()","wait":6,"shot":"shots/patch/raw/gen_blow.png"},
+  {"wait":40,"shot":"shots/patch/raw/gen_smoke.png"},
+  {"js":"p51KillerAt(0,0,40)","wait":15,"js2":"","shot":"shots/patch/raw/gen_killer_near.png"},
+  {"js":"p51Kick(0)","wait":8,"shot":"shots/patch/raw/gen_kick.png"}]}
