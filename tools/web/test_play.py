@@ -14,7 +14,7 @@ def stop(w,p):
         p.kill(); return 'killed'
 ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 HARN=open(os.path.join(ROOT,'tools/web/harness.js')).read()
-MAPS=['pizza','park','anime','winslow','aqua']
+MAPS=['pizza','park','anime','winslow','aqua','castle']
 PORT=int(os.environ.get('WW_PORT','7792'))
 SHARD=os.environ.get('WW_SHARD','0/1'); SH_I,SH_N=map(int,SHARD.split('/')); SKIP=int(os.environ.get('WW_SKIP','0'))
 def new():
