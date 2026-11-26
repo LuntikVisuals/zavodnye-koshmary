@@ -1,0 +1,1 @@
+chase-min 21.5 ABA/chase-min 0.88 switch/chase-min 8.46 switch while 2+ visible per min of that 5.28 dnflip 40 flicker/chase-min 6.09 escRate 0.80 killRate 0.20
