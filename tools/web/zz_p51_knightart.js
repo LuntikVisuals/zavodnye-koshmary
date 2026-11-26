@@ -93,3 +93,17 @@ function k51World(c,t,inView,V){if(!G||!G.k51)return;const E=G.k51;
   if(T.id==='winch'){const q=P(K.winch);if(inView(q[0],q[1],20))k51Mark(c,q[0],q[1],t,'#ffd27a','⚙')}
   if(T.id==='escort'&&E.princess&&!E.princess.follow&&inView(E.princess.x,E.princess.y,20))k51Mark(c,E.princess.x,E.princess.y,t,'#ff9ad0','')}}}
 {const _dw=drawV31World;drawV31World=function(c,t,inView,V){_dw.apply(this,arguments);try{k51World(c,t,inView,V)}catch(e){console.error(e)}}}
+
+/* Tribute to the track nyan.mp3 (the track itself is NOT included): during «Взгляд силы» the Knight leaves an 8-bit
+   rainbow pixel trail, and the rage starts with a short ORIGINAL square-wave arpeggio. Visual/sound only, no gameplay effect. */
+function k51RageJingle(v){try{const N=[1047,1319,1568,2093,1976,1568,1319,1568];N.forEach((f,i)=>AU.tone(f,0.085,'square',0.045*v,{delay:0.25+i*0.085,lp:5000}))}catch(e){}}
+const K51_RAINBOW=['#ff3a3a','#ff9a2a','#ffe23a','#4ad84a','#3aa0ff','#8a5aff'];
+{const _uk=updateKiller;updateKiller=function(k,dt){_uk.apply(this,arguments);if(!isKnight(k))return;const T=k.k51trail||(k.k51trail=[]);
+ if(k.k51rage>0&&!k.gone){k.k51tt=(k.k51tt||0)+dt;if(k.k51tt>=0.05){k.k51tt=0;const l=T[T.length-1];if(!l||dxy(l.x,l.y,k.x,k.y)>2)T.push({x:k.x,y:k.y});else if(T.length)T.shift();if(T.length>16)T.shift()}}
+ else if(T.length){k.k51tt=(k.k51tt||0)+dt;if(k.k51tt>=0.03){k.k51tt=0;T.shift()}}}}
+function k51DrawTrail(c,k,t,inView){const T=k.k51trail;if(!T||T.length<2||!inView(k.x,k.y,300))return;c.save();
+ for(let i=0;i<T.length-1;i++){const a=T[i],b=T[i+1];const ang=Math.atan2(b.y-a.y,b.x-a.x);const len=Math.hypot(b.x-a.x,b.y-a.y)+1;c.save();c.translate(a.x,a.y);c.rotate(ang);c.globalAlpha=0.25+0.55*(i/T.length);
+  const wob=(Math.floor(t*8+i)%2)?1:-1;for(let j=0;j<6;j++){c.fillStyle=K51_RAINBOW[j];c.fillRect(0,-9+j*3+wob,Math.ceil(len),3)}c.restore()}
+ c.restore()}
+{const _kw=k51World;k51World=function(c,t,inView,V){if(G&&G.killer&&isKnight(G.killer)&&k51TrailVis(G.killer))k51DrawTrail(c,G.killer,t,inView);_kw.apply(this,arguments)}}
+function k51TrailVis(k){return G.you===k||!!G.kShowDbg}

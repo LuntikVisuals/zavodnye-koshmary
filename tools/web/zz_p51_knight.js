@@ -16,7 +16,7 @@ function k51Dash(k){if(k.carry||k.lunge>0||k.k51plant||k.atkCd>0)return false;k.
 {const _vp=v31Power;v31Power=function(k){if(isKnight(k))return k51Dash(k);return _vp.apply(this,arguments)}}
 /* ---------- «Взгляд силы»: rage ---------- */
 {const _p2=killerPower2;killerPower2=function(k){if(isKnight(k)){if((k.powCd2||0)>0||k.stun>0||k.gone||k.k51plant)return false;k.k51rage=WW51.KNIGHT.rageT;k.powCd2=WW51.KNIGHT.rageCd;
-  try{AU.tone(70,0.7,'sawtooth',0.16*Math.max(0.3,vAt(k.x,k.y,700)),{slide:140});AU.scream&&k!==G.you&&dist(listener(),k)<500&&0}catch(e){}G.fx.push({type:'ring',x:k.x,y:k.y,t:0,col:'#ff3a2a',r:60});
+  try{AU.tone(70,0.7,'sawtooth',0.16*Math.max(0.3,vAt(k.x,k.y,700)),{slide:140});k51RageJingle(Math.max(0.3,vAt(k.x,k.y,700)))}catch(e){}G.fx.push({type:'ring',x:k.x,y:k.y,t:0,col:'#ff3a2a',r:60});
   msg(kName(k)+': «Взгляд силы»!','#ff6a5a');if(k===G.you)toast('Ярость: 20 с',900);return true}return _p2.apply(this,arguments)}}
 /* ---------- «Моё!»: flags ---------- */
 function k51NextFlag(){const E=k51();for(const f of K51_FLAGS){if(E.flags.some(x=>x.type===f.id))continue;if((E.lock[f.id]||0)>0)continue;return f}return null}

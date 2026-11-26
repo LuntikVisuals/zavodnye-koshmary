@@ -29,6 +29,9 @@ const d6=ev(`(function(){const G=ZK.G,s=G.surv[3],f=G.k51.flags.find(f=>f.type==
 ok(d6.c==='k51flag'&&Math.abs(d6.t-6)<0.05&&d6.n===1&&d6.lock===30&&!d6.nf,'survivor breaks a flag in '+d6.t+' s; speed type locked 30 s');
 const d6b=ev(`(function(){${U(905)}const nf=k51NextFlag();return nf&&nf.id})()`);
 ok(d6b==='speed','after 30 s the speed flag can be planted again');
+// 6c nyan tribute trail during rage (visual only)
+const d6c=ev(`(function(){const G=ZK.G,k=G.you;k.k51rage=5;k.k51trail=[];IN.mx=1;IN.my=0;${U(30)}IN.mx=0;const n=k.k51trail.length;k.k51rage=0;${U(30)}return {n,m:k.k51trail.length,f:typeof k51RageJingle}})()`);
+ok(d6c.n>=8&&d6c.m===0&&d6c.f==='function','rage rainbow trail '+d6c.n+' segments, fades after rage; jingle present');
 // 7 kill with blood
 const d7=ev(`(function(){const G=ZK.G,s=G.surv[0];s.state='stage';const b0=G.k51.blood.length;elimSurv(s,'stage');return {b:G.k51.blood.length-b0,fx:G.fx.some(f=>f.type==='k51kill')}})()`);
 ok(d7.b===1&&d7.fx,'kill on the cage stage leaves blood + kill animation');

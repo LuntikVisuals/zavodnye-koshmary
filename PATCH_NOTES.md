@@ -64,3 +64,26 @@ notes chip, roster cards (colour disc, status ring with the same timers, hp pips
 - Bots on castle (30 rounds SEED=23): no errors/stuck, escape 0.82 (pizza same seed 0.88), target switches 6.9/chase-min.
 - Finding (pre-existing, NOT changed): bot Michael stands over a survivor his grab dropped at a wall (can't be carried) until bleed-out
   (40+ s, also on pizza/park). A fix (ignore uncarriable) drops bot Michael's kill rate 0.20→0.13 (30 rounds) → balance → needs Максим.
+
+## 4. Knight «Рыцарь» — DONE (zz_p51_kdata.js data, zz_p51_knight.js logic, zz_p51_knightart.js art; tests tools/p51/knight_test.js 19 OK)
+- «Голову с плеч!» (b3): a short dash forward plus an overhead sword slash, using the existing lunge (a hit is a normal hit). Cooldown 20 s.
+- «Взгляд силы» (b5): rage for 20 s with +15 % speed; recovery after a hit is 6 % faster. Cooldown 30 s.
+- «Моё!» (b6): 3 s to plant a flag, during which he can't move or attack. Radius 8 m. Cooldown 15 s.
+  - Speed flag: the Knight is +5 % faster inside it.
+  - Stamina flag: survivors inside it spend stamina 25 % faster while sprinting.
+  - A survivor breaks a flag in 6 s, and that type is then locked for 30 s.
+- Bots: the bot Knight dashes from 70–150 px, rages in chase and plants flags near generators. Survivor bots break flags.
+- King tasks: on Castle only, one random task per human survivor, 90 s. Bots get none, so balance is unchanged.
+  - The 5 tasks: bow at the throne (3 s), drawbridge winch (8 s), goblet cellar→throne, light 3 torches, escort the Princess from her tower to the throne room.
+  - Reward: 25 🌹. Escaping from the Castle gives +50 🌹.
+- Roses 🌹 are a NEW save field S.v51 (no roses currency existed). The Roses shop is in the Knight card:
+  - Knight 1500
+  - badge «Рыцарь сердца» 300
+  - plume / cape / gilded armour 200/400/600 (placeholder designs)
+- Kill: blood pool plus a slash fx. Mastery skins and badges come from the existing generator (P51_EARLY order).
+- OPEN for Максим:
+  - (a) Only 2 flag types are defined (speed and stamina). What is the 3rd? Until then he plants at most 2.
+  - (b) What is the "bouquet gift 100 🌹"? Not implemented.
+  - (c) The accessory designs.
+  - (d) In LAN, flags and King tasks are not synced to clients (host-only visuals).
+  - (e) The nyan tribute is an original 8-bit rainbow trail on the rage aura, and nyan.mp3 is not included.
