@@ -12,6 +12,17 @@ const WW51={
   mistake:0.12,     // chance that a fresh choice is the 2nd-best survivor instead of the best
   dnKeep:100,       // px: once heading for a downed survivor, a visible one pulls it away only if closer than this (was flip at 150)
  },
+ GEN:{ // generator rework
+  mgMin:0.18, mgMax:0.38, // a mini-game pops up after a random 18…38 % of repair (≈2–4 per generator)
+  mgBonus:0.05,     // success: +5 % (Максим)
+  botWin0:0.55, botWin1:0.3, // bots pass the mini-game with chance 0.55 + 0.3 × smartness (0.70…0.85)
+  breakLoss:0.10,   // a killer's break takes 10 % (never below a finished half)  ← number not given by Максим
+  breakMin:0.05,    // nothing to break below 5 %
+  breakCd:20,       // s: the same generator can't be broken again for 20 s
+  breakLock:1.0,    // s: the killer can't attack right after breaking (the kick takes time)
+  botBreakMin:0.2, botBreakRate:1.5, // bot killers break a generator with ≥20 % they pass by (chance/s while next to it)
+  smoke:6,          // s: a broken / blown generator smokes and sparks for 6 s (visual only)
+ },
  STEPS:{ // realistic footsteps (sound only changes timbre; when/how loud stays the original rule)
   variants:6,   // different recorded-like samples per surface and gait
   gain:0.55,    // output level of a step relative to the old step sound's level parameter

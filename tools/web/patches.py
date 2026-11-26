@@ -5,7 +5,7 @@ Allowed changes only:
 The native runtime supports Unicode property escapes, so the original \\p{L}\\p{N} nick check is kept as is."""
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
-P51=['zz_p51_cfg.js','zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js']
+P51=['zz_p51_cfg.js','zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js']
 GFX_DPR='3'        # was 2
 GFX_PX='4.2e6'     # was 2.6e6 (game canvas pixel budget)
 def rep(js,part,old,new,log,count=1):
@@ -62,5 +62,7 @@ def apply_patches(html, js):
     rep(js,'f_update.js',"G.scratches.push({x:s.x+rnd(-8,8),y:s.y+rnd(-8,8),a:rnd(0,TAU),t:0})","s.wwSide=-(s.wwSide||1);G.scratches.push({x:s.x+rnd(-2,2),y:s.y+rnd(-2,2),a:rnd(0,TAU),d:Math.atan2(s.wantY||Math.sin(s.face),s.wantX||Math.cos(s.face)),side:s.wwSide,t:0})",log)
     rep(js,'i_render.js',"for(const sc2 of G.scratches){if(!inView(sc2.x,sc2.y,20))continue;const a=1-sc2.t/7;ctx.strokeStyle='rgba(255,40,60,'+a*0.75+')';ctx.lineWidth=1.6;ctx.save();ctx.translate(sc2.x,sc2.y);ctx.rotate(sc2.a);ctx.beginPath();for(let i=-1;i<=1;i++){ctx.moveTo(-5,i*3);ctx.lineTo(5,i*3+1.5)}ctx.stroke();ctx.restore()}",
              "for(const sc2 of G.scratches){if(!inView(sc2.x,sc2.y,20))continue;wwDrawPrint(ctx,sc2,1-sc2.t/7)}",log)
+    rep(js,'g_ai.js',"if(Math.random()<dt*0.022*(2-D.sSmart)){makeNoise(g.x,g.y,560,'fail',s);g.prog=Math.max(Math.floor(g.prog/0.5)*0.5,g.prog-0.04);AU.spark();G.fx.push({type:'spark',x:g.x,y:g.y,t:0})}","wwBotGenTick(s,g);",log)
+    rep(js,'ze_lan.js',"if(y.kind==='s'&&IN.pressed.act&&y.ctx&&y.ctx.type==='gen'&&!MG&&!y.ch.noRepair){try{openMinigame(y.ctx.o.mgNext,y.ctx.o)}catch(e){console.error(e)}}","wwClientMgCheck();",log)
     for f in P51: js[f]=open(os.path.join(HERE,f),encoding='utf-8').read();log.append(f+' appended')
     return html, js, log
