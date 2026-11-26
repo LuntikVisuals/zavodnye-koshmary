@@ -151,7 +151,10 @@ function c51Flame(c,px,py,t,s){const f=Math.sin(t*11+px)*0.15+Math.sin(t*17.3+py
 function c51Hash(n){n=Math.sin(n*127.1+311.7)*43758.5453;return n-Math.floor(n)}
 const C51_RAIN={on:true};
 function c51World(c,t,inView){if(!isCastle())return;
- for(const [x,y] of MAPDEF.TORCHES){const px=x*TS+16,py=y*TS+2;if(inView(px,py,40))c51Flame(c,px,py,t,1)}
+ const KT=MAPDEF.KING.torches,lit=(G&&G.k51)?G.k51.lit:[];
+ for(const [x,y] of MAPDEF.TORCHES){const px=x*TS+16,py=y*TS+2;if(!inView(px,py,40))continue;const king=KT.some(p=>p[0]===x&&p[1]===y);
+  if(king&&!lit.some(p=>p[0]===x&&p[1]===y)){c.fillStyle='#1a1410';c.beginPath();c.ellipse(px,py+1,3,2,0,0,TAU);c.fill();continue}
+  c51Flame(c,px,py,t,1);if(king){const g=c.createRadialGradient(px,py,4,px,py,120);g.addColorStop(0,'rgba(255,170,90,.22)');g.addColorStop(1,'rgba(255,140,60,0)');c.fillStyle=g;c.beginPath();c.arc(px,py,120,0,TAU);c.fill()}}
  const m=MAPDEF.MOAT;{const X=m.x0*TS,Y=m.y0*TS,Wd=(m.x1-m.x0+1)*TS,Hd=(m.y1-m.y0+1)*TS;if(inView(X+Wd/2,Y+Hd/2,Wd)){c.strokeStyle='rgba(150,200,230,.14)';c.lineWidth=1.2;for(let i=0;i<14;i++){const px=X+((i*61.7+t*12)%Wd),py=Y+6+((i*23.3)%(Hd-12));if(px>m.bx0*TS-6&&px<(m.bx1+1)*TS+6)continue;c.beginPath();c.moveTo(px-6,py);c.quadraticCurveTo(px,py-2+Math.sin(t*2+i)*1.5,px+6,py);c.stroke()}}}
  if(!C51_RAIN.on)return;
  for(const r of ROOMS){if(!r.outdoor)continue;const X=r.x*TS,Y=r.y*TS,Wd=r.w*TS,Hd=r.h*TS;if(!inView(X+Wd/2,Y+Hd/2,Math.max(Wd,Hd)/2+60))continue;

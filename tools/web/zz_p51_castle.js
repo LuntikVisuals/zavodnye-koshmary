@@ -34,7 +34,8 @@ const isCastle=()=>!!(MAPDEF&&MAPDEF.castle);
   MOAT:{x0:32,x1:45,y0:33,y1:34,bx0:38,bx1:39},
  });
  C.GATE_DEF=P.GATE_DEF.map(g=>Object.assign({},g,{name:g.side<0?'Задние ворота':'Главные ворота'}));
- C.LAMP_DEF=C.TORCHES.map(([x,y])=>[x,y+0.35,150,.55,0,'#ffa860']).concat([
+ const kt=(x,y)=>C.KING.torches.some(p=>p[0]===x&&p[1]===y); // King-task torches start unlit (no light until a survivor lights them)
+ C.LAMP_DEF=C.TORCHES.filter(([x,y])=>!kt(x,y)).map(([x,y])=>[x,y+0.35,150,.55,0,'#ffa860']).concat([
   [8,18,230,.33,0,'#8fa8d8'],[56,19,230,.33,0,'#8fa8d8'],[38,35,210,.33,0,'#8fa8d8'],[55,34,170,.3,0,'#8fa8d8'],   // moonlight on the open parts
   [31.5,22.6,150,.6,0,'#ffd090'],[17.5,19,100,.38,0,'#ffa860'],[45.5,19,100,.38,0,'#ffa860'],[31,4,150,.5,0,'#ff9a50']]); // throne candles, galleries, cells
 })();
