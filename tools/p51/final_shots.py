@@ -27,7 +27,7 @@ def castle_loops(pg):
 def castle_overview(pg):
     start(pg,role='s',bot=False)
     u=pg.evaluate('''()=>{const src=mapCv;const s=0.5;const c=document.createElement('canvas');c.width=src.width*s;c.height=src.height*s;const x=c.getContext('2d');x.drawImage(src,0,0,c.width,c.height);
-     const k=c.width/(MW*TS);x.font='bold 22px sans-serif';x.textAlign='center';for(const r of (ROOMS||[])){const cx=(r.x+r.w/2)*TS*k,cy=(r.y+r.h/2)*TS*k;const t=r.name||r.n||'';if(!t)continue;const w=x.measureText(t).width+14;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(cx-w/2,cy-16,w,26);x.fillStyle='#ffe6b0';x.fillText(t,cx,cy+4)}
+     const k=c.width/(MW*TS);x.font='bold 22px sans-serif';x.textAlign='center';for(const r of (ROOMS||[])){if(r.id.indexOf('cor')>=0)continue;const cx=(r.x+r.w/2)*TS*k,cy=(r.y+r.h/2)*TS*k;const t=r.name||r.n||'';if(!t)continue;const w=x.measureText(t).width+14;x.fillStyle='rgba(0,0,0,.6)';x.fillRect(cx-w/2,cy-16,w,26);x.fillStyle='#ffe6b0';x.fillText(t,cx,cy+4)}
      return c.toDataURL('image/png')}''')
     open(O+'/00_castle_overview.png','wb').write(base64.b64decode(u.split(',')[1]))
 @shot
