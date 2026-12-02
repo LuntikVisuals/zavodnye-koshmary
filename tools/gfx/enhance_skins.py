@@ -69,13 +69,20 @@ def enhance_one(cid):
     return cid, ok, time.time() - t0, (r.stdout or '').strip()[-200:]
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith('--')]
     jobs = 5
-    if '--jobs' in sys.argv:
-        jobs = int(sys.argv[sys.argv.index('--jobs') + 1])
+    count = None
+    argv = sys.argv[1:]
+    i = 0
+    while i < len(argv):
+        if argv[i] in ('--jobs', '-j') and i + 1 < len(argv):
+            jobs = int(argv[i + 1]); i += 2
+            continue
+        if count is None and argv[i].isdigit():
+            count = int(argv[i])
+        i += 1
     all_ids = load_ids()
     todo = pending(all_ids)
-    limit = int(args[0]) if args else len(todo)
+    limit = count if count is not None else len(todo)
     batch = todo[:limit]
     print(f'skins {len(all_ids)} done {len(all_ids)-len(todo)} todo {len(todo)} this {len(batch)} jobs {jobs}', flush=True)
     ok_n = fail_n = 0
