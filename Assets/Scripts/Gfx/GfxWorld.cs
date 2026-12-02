@@ -28,7 +28,7 @@ namespace WW.Gfx
             I.camData = cam.GetUniversalAdditionalCameraData(); I.camData.renderPostProcessing = false;
             I.root = new GameObject("world").transform; I.root.SetParent(go.transform, false); I.root.gameObject.SetActive(false);
             I.BuildVolume(); I.L = new GfxLight();
-            I.props = new GfxProps(I.root); I.chars = new GfxChars(I.root); I.fx = new GfxFx(I.root);
+            I.props = new GfxProps(I.root); I.chars = new GfxChars(I.root); I.fx = new GfxFx(I.root); I.fx.Attach(cam);
             if (!string.IsNullOrEmpty(Art)) I.chars.Preload(Art);
             Debug.Log("WW_GFX create pipeline=" + (GraphicsSettings.currentRenderPipeline != null ? GraphicsSettings.currentRenderPipeline.name : "none") + " art=" + Art + " maps=" + Maps);
         }
@@ -100,7 +100,7 @@ namespace WW.Gfx
         }
         void SetActive(bool on)
         {
-            Active = on; root.gameObject.SetActive(on); vol.enabled = on; camData.renderPostProcessing = on;
+            Active = on; root.gameObject.SetActive(on); vol.enabled = on; camData.renderPostProcessing = on; if (fx != null) fx.SetOverlay(on);
             if (!on) { cam.orthographicSize = 5; cam.transform.position = new Vector3(0, 0, -10); cam.rect = new Rect(0, 0, 1, 1); }
         }
         void RebuildMap()
@@ -170,7 +170,7 @@ namespace WW.Gfx
             {
                 int kind = (int)N(); string id = S((int)N()); float x = F(), y = F(), face = F();
                 if (kind == 0) { int st = (int)N(); bool mv = N() > 0, sp = N() > 0; int hp = (int)N(); float a = F(); bool busy = N() > 0; float burst = F(); pi += 3; bool you = N() > 0; chars.Surv(id, x, y, face, st, mv, sp, hp, a, busy, burst, you, T); }
-                else { pi++; bool mv = N() > 0; pi += 2; float a = F(), swing = F(), lunge = F(), wipe = F(), stun = F(); bool you = N() > 0; int cs = (int)N(); int cstr = (int)N(); bool cown = N() > 0; chars.Killer(id, x, y, face, mv, a, swing, lunge, wipe, stun, you, cs >= 0 && cown ? S(cstr) : null, T); if (a > 0.05f) { GfxAttack.Motion(swing, wipe, face, out float ox, out float oy, out float slashK, out float flashK); float ix = x + ox + Mathf.Cos(face) * 38f, iy = y + oy + Mathf.Sin(face) * 38f; fx.Slash(ix, iy, face, slashK, flashK); if (flashK > 0.05f) L.Add(ix, iy, 110, new Color(1f, 0.93f, 0.8f), flashK * 1.7f, 0, -1, 1, 1.15f); fx.WeaponDrip(x + ox, y + oy, face, wipe, Time.deltaTime); } }
+                else { pi++; bool mv = N() > 0; pi += 2; float a = F(), swing = F(), lunge = F(), wipe = F(), stun = F(); bool you = N() > 0; int cs = (int)N(); int cstr = (int)N(); bool cown = N() > 0; chars.Killer(id, x, y, face, mv, a, swing, lunge, wipe, stun, you, cs >= 0 && cown ? S(cstr) : null, T); if (a > 0.05f) { GfxAttack.Motion(swing, wipe, face, out float ox, out float oy, out float slashK, out float flashK); float ix = x + ox + Mathf.Cos(face) * 24f, iy = y + oy + Mathf.Sin(face) * 24f; fx.Slash(id, ix, iy, face, slashK, flashK); if (flashK > 0.05f) L.Add(ix, iy, 110, new Color(1f, 0.93f, 0.8f), flashK * 1.7f, 0, -1, 1, 1.15f); fx.WeaponDrip(x + ox, y + oy, face, wipe, Time.deltaTime); } }
             }
             chars.End(); fx.EndSlash();
             // other survivors' flashlights

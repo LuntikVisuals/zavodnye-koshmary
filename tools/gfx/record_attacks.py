@@ -12,8 +12,11 @@ from PIL import Image, ImageDraw, ImageFont
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(R, 'shots/sample/full/atk_ingame')
 os.makedirs(OUT, exist_ok=True)
-KILLERS = (sys.argv[1].split(',') if len(sys.argv) > 1 else
-           ['catdog', 'dolly', 'hippo86', 'suzuya', 'knight'])
+ALL_KILLERS = ['chorist','huntsman','announcer','midnight','moloch','springtrap',
+               'freddy','hippo86','catdog','spinner','grimy','dolly','ryuk',
+               'michael','ennard','mikami','krik','suzuya','e001','jester',
+               'echo','drowned','jasonk','knight']
+KILLERS = sys.argv[1].split(',') if len(sys.argv) > 1 else ALL_KILLERS
 MAP = os.environ.get('MAP', 'pizza')
 PORT0 = int(os.environ.get('PORT', '7860'))
 DISP = os.environ.get('VDISPLAY', ':97')
@@ -22,23 +25,29 @@ CELL = 300
 # swing values that map to attack_0,2,3,5 via (1-swing/0.25)*6
 SWINGS = [('wind-up', 0.25), ('swing', 0.25 * (1 - 2 / 6)), ('contact', 0.25 * (1 - 3 / 6)), ('recoil', 0.02)]
 
-def start(port, killer):
+def boot(port):
     ww.xvfb(DISP, '1280x720x24')
     p = ww.launch(1280, 720, 1, port=port, log=os.path.join(R, 'logs/gfx_atk.log'), extra=[], display=DISP)
     w = ww.WW(port)
     t0 = time.time()
-    while time.time() - t0 < 40:
+    while time.time() - t0 < 80:
         try:
             if w.ev('typeof ZK==="object"'):
                 break
         except RuntimeError:
             pass
-        time.sleep(0.2)
+        time.sleep(0.3)
     else:
         raise SystemExit('ZK not ready')
     time.sleep(1.0)
+    w.ev('document.getElementById("rwPop")&&document.getElementById("rwPop").classList.add("hidden")')
+    w.ev('window.__noIntro=1')
+    w.ev('window.__noLoad=1')
+    w.ev('window.__forceMap="%s"' % MAP)
+    return p, w
+
+def start_night(w, killer):
     for st in [
-        'document.getElementById("rwPop").classList.add("hidden")',
         'window.__noIntro=1', 'window.__noLoad=1',
         'window.__forceMap="%s"' % MAP,
         'window.__forceKiller="%s"' % killer,
@@ -46,7 +55,7 @@ def start(port, killer):
         'ZK.S.sel.k="%s"' % killer,
         'S.sel.k="%s"' % killer,
         'ZK.startNight("k",{})',
-        'ZK.G.you.bot=false',
+        'ZK.G.you&&(ZK.G.you.bot=false,true)',
         'ZK.setMode("game")',
     ]:
         w.ev(st)
@@ -54,7 +63,15 @@ def start(port, killer):
     freeze(w)
     park_you(w)
     print("you", w.ev("ZK.G.you&&ZK.G.you.ch&&ZK.G.you.ch.id"))
-    return p, w
+
+def hold_pose(w, swing, wipe, phase, frames=3):
+    """Re-apply the pose for a few frames so the unlit slash trail has 3-4 visible copies."""
+    for _ in range(frames):
+        place(w, swing, wipe, phase)
+        w.wait(1)
+    place(w, swing, wipe, phase)
+    w.wait(0)
+    place(w, swing, wipe, phase)
 
 def freeze(w):
     """Stop AI and leftover combat so stills aren't a pile of bodies and toasts."""
@@ -101,29 +118,22 @@ def crop_zoom(path, dest, box=300):
 clips = []
 stills = []  # (killer, label, Image)
 port = PORT0
+p, w = boot(port)
 for kid in KILLERS:
     print('===', kid, flush=True)
     try:
-        p, w = start(port, kid)
+        start_night(w, kid)
     except Exception as e:
         print('start fail', kid, e)
         continue
     # stills at phases
     for lab, sw in SWINGS:
-        place(w, sw, phase=lab)
-        w.wait(1)
-        place(w, sw, phase=lab)
-        w.wait(0)  # present this exact pose
-        place(w, sw, phase=lab)
+        hold_pose(w, sw, 0, lab, 3)
         fn = os.path.join(OUT, '%s_%s.png' % (kid, lab.replace('-', '')))
         print(w.shot(fn))
         stills.append((kid, lab, crop_zoom(fn, fn.replace('.png', '_z.png'))))
     # one kill still: wipe only, so kill frames play (swing would win otherwise)
-    place(w, 0, wipe=0.45, phase='kill')
-    w.wait(1)
-    place(w, 0, wipe=0.45, phase='kill')
-    w.wait(0)
-    place(w, 0, wipe=0.45, phase='kill')
+    hold_pose(w, 0, 0.45, 'kill', 3)
     fn = os.path.join(OUT, '%s_kill.png' % kid)
     print(w.shot(fn))
     stills.append((kid, 'kill', crop_zoom(fn, fn.replace('.png', '_z.png'))))
@@ -148,13 +158,12 @@ for kid in KILLERS:
     if os.path.exists(clip) and os.path.getsize(clip) > 1000:
         clips.append(clip)
         print('clip', clip, os.path.getsize(clip))
-    try:
-        w.quit(); p.wait(15)
-    except Exception:
-        pass
-    # unique port per launch in case the old one is slow to die
-    port += 1
-    time.sleep(0.4)
+    time.sleep(0.15)
+
+try:
+    w.quit(); p.wait(15)
+except Exception:
+    pass
 
 # contact sheet of in-game zooms
 if stills:

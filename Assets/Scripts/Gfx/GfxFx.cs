@@ -2,6 +2,7 @@
 // a burst on elimination). Purely visual, driven by the game state; procedural textures (no third-party assets).
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 namespace WW.Gfx
 {
     public class GfxFx
@@ -14,14 +15,19 @@ namespace WW.Gfx
         readonly Dictionary<long, float> seen = new Dictionary<long, float>(); readonly List<long> tmpKeys = new List<long>();
         int[] lastSt = new int[0]; Vector2[] lastPos = new Vector2[0]; float[] dripT = new float[0]; D[] pool = new D[0];
         float now;
-        class SInst { public GameObject slash, flash; public MeshRenderer sr, fr; public MaterialPropertyBlock smpb = new MaterialPropertyBlock(); public MaterialPropertyBlock fmpb = new MaterialPropertyBlock(); }
-        readonly List<SInst> slashes = new List<SInst>(); int slashUsed; D slashDecal, flashDecal;
-        static Texture2D slashTex, flashTex; static Material slashMat, flashMat;
+        class Trail { public Vector2 p; public float face, born, flash; public Color tint; public bool claw; }
+        class UISlot { public GameObject go; public RawImage img; public Image solid; public RectTransform rt; }
+        readonly List<Trail> trails = new List<Trail>(); readonly List<UISlot> uiSlots = new List<UISlot>();
+        int slashUsed; float lastSpawn = -1f; Camera cam; Canvas overlay; bool loggedSlash;
+        static Texture2D slashTex, clawTex, flashTex; static Material slashUIMat, flashUIMat;
+        static Sprite bladeSp, clawSp, flashSp;
+        const float SLASH_LIFE = 0.18f, SLASH_GAP = 0.033f; // ~5 frames at 30 fps, spawn every frame
         public GfxFx(Transform p) { parent = p; }
+        public void Attach(Camera c) { cam = c; }
         public void Reset(GfxMap m)
         {
             map = m; if (root != null) Object.Destroy(root.gameObject); root = new GameObject("fx").transform; root.SetParent(parent, false);
-            parts.Clear(); decals.Clear(); motes.Clear(); slashes.Clear(); decalNext = 0; slashUsed = 0; slashDecal = flashDecal = null; seen.Clear(); lastSt = new int[0];
+            parts.Clear(); decals.Clear(); motes.Clear(); trails.Clear(); decalNext = 0; slashUsed = 0; lastSpawn = -1f; seen.Clear(); lastSt = new int[0]; HideOverlay();
             if (splatTex == null) BuildTextures();
         }
         // 4x2 atlas: 0..5 splats, 6 = droplet, 7 = smear
@@ -165,32 +171,56 @@ namespace WW.Gfx
             }
             return best;
         }
-        static void BuildSlashTextures()
+        static void Stroke(float u, float v, float cy, float coreW, float edgeW, float tip, ref float a, ref float core)
         {
-            if (slashTex != null) return;
+            float fade = Mathf.SmoothStep(0f, 0.06f, u) * Mathf.SmoothStep(1f, tip, u);
+            if (fade <= 0f) return;
+            float d = Mathf.Abs(v - cy);
+            float aa, cc;
+            if (d <= coreW) { aa = 1f; cc = 1f; }
+            else if (d < coreW + edgeW) { float k = 1f - (d - coreW) / edgeW; aa = k; cc = k * k; }
+            else return;
+            aa *= fade; cc *= fade;
+            if (aa > a) a = aa;
+            if (cc > core) core = cc;
+        }
+        static Texture2D MakeCrescent(bool claws)
+        {
             int N = 256;
-            slashTex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var tex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             var px = new Color32[N * N];
             for (int y = 0; y < N; y++)
             for (int x = 0; x < N; x++)
             {
-                float u = (x + 0.5f) / N, v = (y + 0.5f) / N, a = 0f;
-                // three claw / blade strokes, left (body) to right (target)
-                // bold curved ribbon, opaque core (the solid gold bar test was readable; keep that density)
-                float cy = 0.50f + 0.14f * (u - 0.12f) * (u + 0.05f);
-                float d0 = Mathf.Abs(v - cy);
-                float core = 0.12f, edge = 0.22f;
-                if (d0 <= core) a = 1f;
-                else if (d0 < edge) a = 1f - (d0 - core) / (edge - core);
-                a = Mathf.Max(a, Mathf.Clamp01(1f - Mathf.Abs(v - (cy + 0.20f)) / 0.06f) * 0.85f);
-                a = Mathf.Max(a, Mathf.Clamp01(1f - Mathf.Abs(v - (cy - 0.18f)) / 0.06f) * 0.85f);
-                float fade = Mathf.SmoothStep(0f, 0.04f, u) * Mathf.SmoothStep(1f, 0.88f, u);
-                a = Mathf.Clamp01(a * fade);
+                float u = (x + 0.5f) / N, v = (y + 0.5f) / N, a = 0f, core = 0f;
+                // thick curved crescent, left (body) to right (target)
+                float cy = 0.50f + 0.16f * (u - 0.10f) * (u + 0.08f);
+                Stroke(u, v, cy, 0.055f, 0.11f, 0.86f, ref a, ref core);
+                if (claws)
+                {
+                    Stroke(u, v, cy + 0.20f, 0.028f, 0.055f, 0.82f, ref a, ref core);
+                    Stroke(u, v, cy - 0.19f, 0.028f, 0.055f, 0.82f, ref a, ref core);
+                    Stroke(u, v, cy + 0.34f, 0.018f, 0.040f, 0.78f, ref a, ref core);
+                }
                 byte A = (byte)(Mathf.Clamp01(a) * 255f);
-                px[y * N + x] = new Color32(255, 220, 80, A);
+                byte R = (byte)(Mathf.Clamp01(core) * 255f);
+                px[y * N + x] = new Color32(R, R, R, A);
             }
-            slashTex.SetPixels32(px); slashTex.Apply(true, false);
-
+            tex.SetPixels32(px); tex.Apply(true, false);
+            return tex;
+        }
+        static Material MakeUI(string name, Shader sh)
+        {
+            if (sh == null) { Debug.LogError("WW_GFX missing WW/SlashUI shader"); return GfxRes.Plain(name, Texture2D.whiteTexture, false); }
+            var m = new Material(sh) { name = name };
+            m.SetColor("_Color", Color.white);
+            return m;
+        }
+        static void BuildSlashTextures()
+        {
+            if (slashTex != null && slashUIMat != null) return;
+            slashTex = MakeCrescent(false);
+            clawTex = MakeCrescent(true);
             int F = 128;
             flashTex = new Texture2D(F, F, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
             var fp = new Color32[F * F];
@@ -202,99 +232,154 @@ namespace WW.Gfx
                 float d = Mathf.Sqrt(dx * dx + dy * dy);
                 float a = Mathf.Clamp01(1f - d);
                 a = a * a * (0.45f + 0.55f * Mathf.Clamp01(1.4f - d * 1.4f));
-                fp[y * F + x] = new Color32(255, 250, 220, (byte)(a * 255f));
+                float core = Mathf.Clamp01(1.15f - d * 2.2f);
+                byte R = (byte)(core * 255f);
+                fp[y * F + x] = new Color32(R, R, R, (byte)(a * 255f));
             }
             flashTex.SetPixels32(fp); flashTex.Apply(false, false);
-
-            // Lit2D + emission (added after the light buffer) so the slash still reads on a dark map.
-            // Additive blend: SrcAlpha One.
-            slashMat = GfxRes.Plain("ww-slash", slashTex, false);
-            slashMat.SetTexture("_EmisTex", slashTex);
-            slashMat.SetColor("_EmisColor", new Color(3.2f, 2.8f, 1.5f, 1f));
-            slashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
-            slashMat.SetColor(ID_Col, Color.white);
-            slashMat.SetFloat("_Relief", 0);
-            flashMat = GfxRes.Plain("ww-flash", flashTex, false);
-            flashMat.SetTexture("_EmisTex", flashTex);
-            flashMat.SetColor("_EmisColor", new Color(3.4f, 3.0f, 2.0f, 1f));
-            flashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
-            flashMat.SetColor(ID_Col, Color.white);
-            flashMat.SetFloat("_Relief", 0);
+            var sh = Shader.Find("WW/SlashUI");
+            if (sh == null) sh = Resources.Load<Shader>("gfx/WWSlashUI");
+            slashUIMat = MakeUI("ww-slash-ui", sh);
+            flashUIMat = MakeUI("ww-flash-ui", sh);
+            Sprite Spr(Texture2D tex) => Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
+            bladeSp = Spr(slashTex); clawSp = Spr(clawTex); flashSp = Spr(flashTex);
         }
-        SInst MakeSlash()
+        static bool IsClaw(string id)
         {
-            BuildSlashTextures();
-            var it = new SInst();
-            it.slash = GfxRes.MeshObj("slash", root, GfxRes.Quad, slashMat, 60);
-            it.sr = it.slash.GetComponent<MeshRenderer>();
-            it.flash = GfxRes.MeshObj("flash", root, GfxRes.Quad, flashMat, 61);
-            it.fr = it.flash.GetComponent<MeshRenderer>();
-            it.slash.SetActive(false); it.flash.SetActive(false);
-            slashes.Add(it); return it;
+            return id != "knight" && id != "huntsman" && id != "jasonk" && id != "ryuk";
         }
-        public void BeginSlash() { slashUsed = 0; }
-        public void Slash(float x, float y, float face, float slashK, float flashK)
+        static Color TintOf(string id)
         {
-            if (root == null) return;
-            if (slashK <= 0.02f && flashK <= 0.02f) return;
-            BuildSlashTextures();
-            // copy the working blood material so the 2D pass treats the slash like a decal
-            if (splatMat != null && slashMat != null && slashMat.name != "ww-slash-copy")
+            switch (id)
             {
-                slashMat = new Material(splatMat);
-                slashMat.name = "ww-slash-copy";
-                slashMat.SetTexture("_MainTex", slashTex);
-                slashMat.SetTexture("_EmisTex", slashTex);
-                slashMat.SetColor("_EmisColor", new Color(3.2f, 2.8f, 1.5f, 1f));
-                slashMat.SetFloat("_Relief", 0);
-                slashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
-                if (flashMat == null || flashMat.shader != splatMat.shader)
+                case "catdog": return new Color(1.00f, 0.72f, 0.28f, 1f);
+                case "dolly": return new Color(0.95f, 0.42f, 0.55f, 1f);
+                case "hippo86": return new Color(0.55f, 0.78f, 0.95f, 1f);
+                case "suzuya": return new Color(0.95f, 0.22f, 0.22f, 1f);
+                case "knight": return new Color(0.80f, 0.88f, 1.00f, 1f);
+                case "grimy": return new Color(0.55f, 0.85f, 0.45f, 1f);
+                case "jester": return new Color(0.95f, 0.35f, 0.85f, 1f);
+                case "michael": return new Color(0.95f, 0.95f, 0.85f, 1f);
+                case "jasonk": return new Color(0.55f, 0.85f, 0.55f, 1f);
+                case "springtrap": return new Color(0.70f, 0.85f, 0.35f, 1f);
+                default: return new Color(1.00f, 0.82f, 0.32f, 1f);
+            }
+        }
+        bool ownCanvas;
+        void EnsureOverlay()
+        {
+            if (overlay != null) return;
+            var existing = GameObject.Find("WWOverlay");
+            if (existing != null)
+            {
+                overlay = existing.GetComponent<Canvas>();
+                ownCanvas = false;
+            }
+            else
+            {
+                var go = new GameObject("WWSlashOverlay");
+                Object.DontDestroyOnLoad(go);
+                overlay = go.AddComponent<Canvas>();
+                overlay.renderMode = RenderMode.ScreenSpaceOverlay;
+                overlay.sortingOrder = 1100;
+                overlay.pixelPerfect = false;
+                ownCanvas = true;
+            }
+        }
+        UISlot MakeSlot()
+        {
+            EnsureOverlay();
+            var g = new GameObject("slash", typeof(RectTransform));
+            g.transform.SetParent(overlay.transform, false);
+            var rt = g.GetComponent<RectTransform>();
+            rt.anchorMin = rt.anchorMax = new Vector2(0, 0);
+            rt.pivot = new Vector2(0.5f, 0.5f);
+            var solid = g.AddComponent<Image>();
+            solid.raycastTarget = false;
+            solid.type = Image.Type.Simple;
+            solid.preserveAspect = false;
+            var it = new UISlot { go = g, img = null, solid = solid, rt = rt };
+            uiSlots.Add(it);
+            return it;
+        }
+        void HideOverlay()
+        {
+            for (int i = 0; i < uiSlots.Count; i++)
+                if (uiSlots[i].go.activeSelf) uiSlots[i].go.SetActive(false);
+            slashUsed = 0;
+        }
+        public void SetOverlay(bool on)
+        {
+            if (ownCanvas && overlay != null) overlay.enabled = on;
+            if (!on) { trails.Clear(); HideOverlay(); }
+        }
+        public void BeginSlash()
+        {
+            float t = Time.unscaledTime;
+            for (int i = trails.Count - 1; i >= 0; i--)
+                if (t - trails[i].born > SLASH_LIFE) trails.RemoveAt(i);
+        }
+        public void Slash(string id, float x, float y, float face, float slashK, float flashK)
+        {
+            if (slashK > 0.12f)
+            {
+                float t = Time.unscaledTime;
+                if (trails.Count == 0 || t - lastSpawn >= SLASH_GAP)
                 {
-                    flashMat = new Material(splatMat);
-                    flashMat.name = "ww-flash-copy";
-                    flashMat.SetTexture("_MainTex", flashTex);
-                    flashMat.SetTexture("_EmisTex", flashTex);
-                    flashMat.SetColor("_EmisColor", new Color(3.4f, 3.0f, 2.0f, 1f));
-                    flashMat.SetFloat("_Relief", 0);
-                    flashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+                    trails.Add(new Trail { p = new Vector2(x, y), face = face, born = t, flash = flashK, tint = TintOf(id), claw = IsClaw(id) });
+                    lastSpawn = t;
+                    if (trails.Count > 8) trails.RemoveAt(0);
                 }
-                slashes.Clear(); slashUsed = 0; // rebuild insts with the copied mats
-            }
-            SInst it = slashUsed < slashes.Count ? slashes[slashUsed] : MakeSlash();
-            slashUsed++;
-            // Per-frame decal retarget: this is the path that made the solid gold bar visible.
-            if (slashK > 0.02f)
-            {
-                var d = Decal(x, y, 150f, 0, -face * Mathf.Rad2Deg + 16f, 0.95f);
-                d.life = 0.12f;
-                d.r.sharedMaterial = slashMat;
-                d.r.transform.localScale = new Vector3(150f * (0.85f + 0.15f * slashK), 80f, 1);
-                d.mpb.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
-                d.mpb.SetColor(ID_Col, new Color(1.25f, 1.1f, 0.65f, Mathf.Clamp01(0.85f + 0.15f * slashK)));
-                d.r.SetPropertyBlock(d.mpb);
-                it.slash.SetActive(false);
-            }
-            if (flashK > 0.02f)
-            {
-                var f = Decal(x, y, 80f, 0, 0, 0.9f);
-                f.life = 0.10f;
-                f.r.sharedMaterial = flashMat;
-                float s = 80f * (0.55f + 0.7f * flashK);
-                f.r.transform.localScale = new Vector3(s, s, 1);
-                f.mpb.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
-                f.mpb.SetColor(ID_Col, new Color(1.3f, 1.2f, 0.9f, Mathf.Clamp01(flashK)));
-                f.r.SetPropertyBlock(f.mpb);
-                it.flash.SetActive(false);
             }
             if (flashK > 0.25f) Event(3, x, y, now);
         }
         public void EndSlash()
         {
-            for (int i = slashUsed; i < slashes.Count; i++)
+            BuildSlashTextures();
+            EnsureOverlay();
+            if (overlay != null && !overlay.enabled) overlay.enabled = true;
+            if (cam == null) return;
+            float t = Time.unscaledTime;
+            slashUsed = 0;
+            // 1.2x a typical 80 px killer, converted to screen pixels of the game camera
+            const float LEN = 96f, THICK = 52f, CLAW_THICK = 64f;
+            float kScale = overlay != null && overlay.scaleFactor > 0 ? 1f / overlay.scaleFactor : 1f;
+            float ppu = cam.pixelRect.height / (cam.orthographicSize * 2f) * kScale;
+            for (int i = 0; i < trails.Count; i++)
             {
-                if (slashes[i].slash.activeSelf) slashes[i].slash.SetActive(false);
-                if (slashes[i].flash.activeSelf) slashes[i].flash.SetActive(false);
+                var tr = trails[i];
+                float age = t - tr.born;
+                float k = Mathf.Clamp01(1f - age / SLASH_LIFE);
+                if (k <= 0.02f) continue;
+                k = Mathf.SmoothStep(0f, 1f, k);
+                PlaceOverlay(tr, k, LEN * (0.92f + 0.08f * k) * ppu, (tr.claw ? CLAW_THICK : THICK) * (0.92f + 0.08f * k) * ppu, false);
+                if (tr.flash > 0.08f && k > 0.35f)
+                    PlaceOverlay(tr, k * tr.flash, 72f * (0.55f + 0.7f * tr.flash) * k * ppu, 72f * (0.55f + 0.7f * tr.flash) * k * ppu, true);
             }
+            for (int i = slashUsed; i < uiSlots.Count; i++)
+                if (uiSlots[i].go.activeSelf) uiSlots[i].go.SetActive(false);
+            if (!loggedSlash && trails.Count > 0)
+            {
+                loggedSlash = true;
+                Debug.Log("WW_GFX slash overlay trails=" + trails.Count + " ppu=" + ppu.ToString("0.00") + " shader=" + (slashUIMat != null && slashUIMat.shader != null ? slashUIMat.shader.name : "null"));
+            }
+        }
+        void PlaceOverlay(Trail tr, float a, float w, float h, bool flash)
+        {
+            UISlot it = slashUsed < uiSlots.Count ? uiSlots[slashUsed] : MakeSlot();
+            slashUsed++;
+            Vector3 sp = cam.WorldToScreenPoint(GfxRes.P(tr.p.x, tr.p.y));
+            float ks = overlay.scaleFactor > 0 ? 1f / overlay.scaleFactor : 1f;
+            it.rt.anchoredPosition = new Vector2(sp.x, sp.y) * ks;
+            it.rt.sizeDelta = new Vector2(Mathf.Max(12f, w), Mathf.Max(12f, h));
+            it.rt.localEulerAngles = new Vector3(0, 0, flash ? 0f : -tr.face * Mathf.Rad2Deg + 14f);
+            var img = it.solid;
+            img.sprite = flash ? flashSp : (tr.claw ? clawSp : bladeSp);
+            img.material = null; // default UI shader (custom WW/SlashUI is skipped by the canvas batcher)
+            var col = flash ? new Color(1.15f, 1.05f, 0.85f, a) : tr.tint;
+            if (!flash) col.a = Mathf.Clamp01(a);
+            img.color = col;
+            it.go.SetActive(true);
         }
 
         public void Frame(float t, float dt)

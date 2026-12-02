@@ -119,21 +119,21 @@ namespace WW.Gfx
             if (phase <= Wind)
             {
                 float u = phase / Wind;
-                dx = -36f * u;
+                dx = -50f * u;
             }
             else if (phase <= Hit)
             {
                 float u = (phase - Wind) / (Hit - Wind);
                 float u2 = Mathf.Pow(u, 1.2f);
-                dx = Mathf.Lerp(-36f, 52f, u2);
+                dx = Mathf.Lerp(-50f, 80f, u2);
                 slashK = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.02f) / 0.32f));
                 if (u > 0.70f) flashK = Mathf.Clamp01((u - 0.70f) / 0.22f);
             }
             else
             {
                 float u = (phase - Hit) / (1f - Hit);
-                dx = Mathf.Lerp(52f, 10f, u);
-                slashK = Mathf.Clamp01(1f - u * 1.55f);
+                dx = Mathf.Lerp(80f, 16f, u);
+                slashK = Mathf.Clamp01(1f - u * 0.85f);
                 flashK = Mathf.Clamp01(1f - u / 0.32f);
             }
             ox = Mathf.Cos(face) * dx;
