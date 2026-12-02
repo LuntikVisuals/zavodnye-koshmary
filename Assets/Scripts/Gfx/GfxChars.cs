@@ -90,7 +90,7 @@ namespace WW.Gfx
             else if (moving) fr = "walk_" + (Mathf.FloorToInt(t * 9 / (Mathf.PI * 2) * 8) & 7);
             else { fr = "idle_0"; sc = 1 + 0.01f * Mathf.Sin(t * 1.7f); }
             float jit = moving ? Mathf.Sin(t * 20) * 0.04f : 0;
-            GfxAttack.Motion(swing, wipe, face, out float ox, out float oy, out _, out float flashK);
+            GfxAttack.Motion(swing, wipe, face, out float ox, out float oy, out _, out float flashK, out _);
             x += ox; y += oy;
             if (lunge > 0 || swing > 0 || (wipe > 0 && wipe < 1f)) sc *= 1.05f + 0.04f * flashK;
             Place(it, s, fr, x, y, face + jit, alpha, sc, 40 + Mathf.Clamp((int)(y / 4), 0, 20000), 40, 28);
@@ -108,9 +108,9 @@ namespace WW.Gfx
     public static class GfxAttack
     {
         public const float Wind = 0.18f, Hit = 0.58f;
-        public static void Motion(float swing, float wipe, float face, out float ox, out float oy, out float slashK, out float flashK)
+        public static void Motion(float swing, float wipe, float face, out float ox, out float oy, out float slashK, out float flashK, out float sweep)
         {
-            ox = oy = slashK = flashK = 0f;
+            ox = oy = slashK = flashK = sweep = 0f;
             float phase = -1f;
             if (swing > 0f) phase = Mathf.Clamp01(1f - swing / 0.25f);
             else if (wipe > 0f) phase = Mathf.Clamp01(1f - Mathf.Clamp01(wipe));
@@ -120,6 +120,7 @@ namespace WW.Gfx
             {
                 float u = phase / Wind;
                 dx = -50f * u;
+                sweep = Mathf.Lerp(-58f, -42f, u);
             }
             else if (phase <= Hit)
             {
@@ -128,6 +129,7 @@ namespace WW.Gfx
                 dx = Mathf.Lerp(-50f, 80f, u2);
                 slashK = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.02f) / 0.32f));
                 if (u > 0.70f) flashK = Mathf.Clamp01((u - 0.70f) / 0.22f);
+                sweep = Mathf.Lerp(-42f, 10f, u2);
             }
             else
             {
@@ -135,6 +137,7 @@ namespace WW.Gfx
                 dx = Mathf.Lerp(80f, 16f, u);
                 slashK = Mathf.Max(0.55f, Mathf.Clamp01(1f - u * 0.85f));
                 flashK = Mathf.Clamp01(1f - u / 0.32f);
+                sweep = Mathf.Lerp(10f, 58f, u);
             }
             ox = Mathf.Cos(face) * dx;
             oy = Mathf.Sin(face) * dx;

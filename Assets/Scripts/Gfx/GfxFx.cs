@@ -15,7 +15,7 @@ namespace WW.Gfx
         readonly Dictionary<long, float> seen = new Dictionary<long, float>(); readonly List<long> tmpKeys = new List<long>();
         int[] lastSt = new int[0]; Vector2[] lastPos = new Vector2[0]; float[] dripT = new float[0]; D[] pool = new D[0];
         float now;
-        class Trail { public Vector2 p; public float face, born, flash; public Color tint; public bool claw; }
+        class Trail { public Vector2 p; public float face, born, flash, sweep; public Color tint; public bool claw; }
         class UISlot { public GameObject go; public RawImage img; public Image solid; public RectTransform rt; }
         readonly List<Trail> trails = new List<Trail>(); readonly List<UISlot> uiSlots = new List<UISlot>();
         int slashUsed; float lastSpawn = -1f; Camera cam; Canvas overlay; bool loggedSlash;
@@ -329,14 +329,14 @@ namespace WW.Gfx
             for (int i = trails.Count - 1; i >= 0; i--)
                 if (t - trails[i].born > SLASH_LIFE) trails.RemoveAt(i);
         }
-        public void Slash(string id, float x, float y, float face, float slashK, float flashK)
+        public void Slash(string id, float x, float y, float face, float slashK, float flashK, float sweep)
         {
             if (slashK > 0.12f)
             {
                 float t = Time.unscaledTime;
                 if (trails.Count == 0 || t - lastSpawn >= SLASH_GAP)
                 {
-                    trails.Add(new Trail { p = new Vector2(x, y), face = face, born = t, flash = flashK, tint = TintOf(id), claw = IsClaw(id) });
+                    trails.Add(new Trail { p = new Vector2(x, y), face = face, born = t, flash = flashK, sweep = sweep, tint = TintOf(id), claw = IsClaw(id) });
                     lastSpawn = t;
                     if (trails.Count > 8) trails.RemoveAt(0);
                 }
@@ -351,10 +351,12 @@ namespace WW.Gfx
             if (cam == null) return;
             float t = Time.unscaledTime;
             slashUsed = 0;
-            // 1.2x a typical 80 px killer, converted to screen pixels of the game camera
-            const float LEN = 96f, THICK = 52f, CLAW_THICK = 64f;
+            // Square quad sized so the baked arc (at r=0.78 of half-quad) has world radius ~0.70× killer size,
+            // i.e. a ~1.2×-killer-wide 120° crescent sitting in front of the body, not over it.
+            const float KILLER = 80f, ARC_R = 0.70f * KILLER, ARC_FRAC = 0.78f;
             float kScale = overlay != null && overlay.scaleFactor > 0 ? 1f / overlay.scaleFactor : 1f;
             float ppu = cam.pixelRect.height / (cam.orthographicSize * 2f) * kScale;
+            float quad = (ARC_R / ARC_FRAC) * 2f * ppu;
             for (int i = 0; i < trails.Count; i++)
             {
                 var tr = trails[i];
@@ -362,9 +364,14 @@ namespace WW.Gfx
                 float k = Mathf.Clamp01(1f - age / SLASH_LIFE);
                 if (k <= 0.02f) continue;
                 k = Mathf.SmoothStep(0f, 1f, k);
-                PlaceOverlay(tr, k, LEN * (0.92f + 0.08f * k) * ppu, (tr.claw ? CLAW_THICK : THICK) * (0.92f + 0.08f * k) * ppu, false);
+                PlaceOverlay(tr, k, quad, quad, false, 0f, 0f);
                 if (tr.flash > 0.08f && k > 0.35f)
-                    PlaceOverlay(tr, k * tr.flash, 72f * (0.55f + 0.7f * tr.flash) * k * ppu, 72f * (0.55f + 0.7f * tr.flash) * k * ppu, true);
+                {
+                    float fx = tr.p.x + Mathf.Cos(tr.face) * ARC_R;
+                    float fy = tr.p.y + Mathf.Sin(tr.face) * ARC_R;
+                    float fs = 22f * ppu;
+                    PlaceOverlay(tr, k * tr.flash * 0.55f, fs, fs, true, fx, fy);
+                }
             }
             for (int i = slashUsed; i < uiSlots.Count; i++)
                 if (uiSlots[i].go.activeSelf) uiSlots[i].go.SetActive(false);
@@ -374,21 +381,23 @@ namespace WW.Gfx
                 Debug.Log("WW_GFX slash overlay trails=" + trails.Count + " ppu=" + ppu.ToString("0.00") + " shader=" + (slashUIMat != null && slashUIMat.shader != null ? slashUIMat.shader.name : "null"));
             }
         }
-        void PlaceOverlay(Trail tr, float a, float w, float h, bool flash)
+        void PlaceOverlay(Trail tr, float a, float w, float h, bool flash, float wx, float wy)
         {
             UISlot it = slashUsed < uiSlots.Count ? uiSlots[slashUsed] : MakeSlot();
             slashUsed++;
-            Vector3 sp = cam.WorldToScreenPoint(GfxRes.P(tr.p.x, tr.p.y));
+            float px = flash ? wx : tr.p.x, py = flash ? wy : tr.p.y;
+            Vector3 sp = cam.WorldToScreenPoint(GfxRes.P(px, py));
             float ks = overlay.scaleFactor > 0 ? 1f / overlay.scaleFactor : 1f;
             it.rt.anchoredPosition = new Vector2(sp.x, sp.y) * ks;
-            it.rt.sizeDelta = new Vector2(Mathf.Max(12f, w), Mathf.Max(12f, h));
-            it.rt.localEulerAngles = new Vector3(0, 0, flash ? 0f : -tr.face * Mathf.Rad2Deg + 14f);
+            it.rt.sizeDelta = new Vector2(Mathf.Max(8f, w), Mathf.Max(8f, h));
+            // trail copies keep the sweep they were born with; fading ones drift a little further
+            float rot = flash ? 0f : -tr.face * Mathf.Rad2Deg + tr.sweep + (1f - a) * 16f;
+            it.rt.localEulerAngles = new Vector3(0, 0, rot);
             var img = it.img;
             img.texture = flash ? flashTex : (tr.claw ? clawTex : slashTex);
             img.material = null;
-            // baked PNG already has a white core + gold edge; killer tint is a light multiply
-            var col = flash ? new Color(1f, 1f, 1f, Mathf.Clamp01(a)) : Color.Lerp(Color.white, tr.tint, 0.4f);
-            col.a = Mathf.Clamp01(Mathf.Max(a, 0.75f)); // stay readable over the 180 ms trail
+            var col = flash ? new Color(1f, 1f, 1f, 1f) : Color.Lerp(Color.white, tr.tint, 0.35f);
+            col.a = Mathf.Clamp01(a) * (flash ? 0.50f : 0.70f);
             img.color = col;
             it.go.SetActive(true);
             if (!loggedSlash)
