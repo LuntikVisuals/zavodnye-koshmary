@@ -4,6 +4,14 @@ import os,sys,base64
 from playwright.sync_api import sync_playwright
 R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))));D=R+'/build/chrome';O=R+'/shots/p51/final'
 os.makedirs(O,exist_ok=True)
+def bake():
+    html=open(R+'/Assets/StreamingAssets/ww/index.html',encoding='utf-8').read()
+    js=open(R+'/build/web/game.js',encoding='utf-8').read()
+    i=html.rindex('<script>')+len('<script>')
+    open(D+'/game.html','w',encoding='utf-8').write(html[:i]+'\n'+js+'\n'+html[i:])
+    for d in ('music','voice'):
+        t=D+'/'+d
+        if not os.path.exists(t): os.symlink(R+'/Assets/StreamingAssets/ww/'+d,t)
 START='''(o)=>{for(let i=0;i<10&&window.__gameBack&&window.__gameBack();i++);document.querySelectorAll('.pop,.modal').forEach(e=>e.classList.add('hidden'));
  window.__noIntro=1;window.__noLoad=1;window.__noVoice=1;window.__forceMap=o.map;window.__forceKiller=o.killer;
  ZK.S.sel.h=o.surv;ZK.S.sel.k=o.killer;if(!ZK.S.unl.k.includes(o.killer))ZK.S.unl.k.push(o.killer);if(!ZK.S.unl.h.includes(o.surv))ZK.S.unl.h.push(o.surv);
@@ -33,9 +41,9 @@ def castle_overview(pg):
 @shot
 def knight_flags(pg):
     start(pg,role='k',bot=False)
-    pg.evaluate('''()=>{const G=ZK.G,k=G.you;k.x=31.5*32;k.y=19*32;for(const s of G.surv){s.x=60*32;s.y=37*32}const E=k51();E.flags.length=0;
-     E.flags.push({type:'speed',x:k.x-140,y:k.y+20,t:0,brk:0,by:k});E.flags.push({type:'drain',x:k.x+150,y:k.y+70,t:0,brk:0,by:k});const s=G.surv[0];s.x=k.x+180;s.y=k.y+40;s.bot=false}''')
-    pg.wait_for_timeout(900);hide(pg);pg.screenshot(path=O+'/11_knight_flags.png')
+    pg.evaluate('''()=>{const G=ZK.G,k=G.you;k.x=31.5*32;k.y=22*32;k.face=0;for(const s of G.surv){s.x=70*32;s.y=40*32;s.bot=true}const E=k51();E.flags.length=0;
+     E.flags.push({type:'speed',x:k.x-200,y:k.y-20,t:0,brk:0,by:k});E.flags.push({type:'hit',x:k.x+210,y:k.y-70,t:0,brk:0,by:k});E.flags.push({type:'cd',x:k.x+150,y:k.y+115,t:0,brk:0,by:k});const s=G.surv[0];s.x=k.x+230;s.y=k.y+50;s.bot=false;s.state='normal';G.msgs.length=0}''')
+    pg.wait_for_timeout(250);pg.evaluate('()=>{ZK.G.msgs.length=0}');hide(pg);pg.screenshot(path=O+'/11_knight_flags.png')
 @shot
 def knight_plant(pg):
     start(pg,role='k',bot=False)
@@ -62,6 +70,7 @@ def tasks(pg):
     start(pg,role='s',bot=False)
     pg.wait_for_timeout(1500);hide(pg);pg.screenshot(path=O+'/15_king_task.png')
 names=sys.argv[1:] or list(SHOTS)
+bake()
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--autoplay-policy=no-user-gesture-required'])
     for n in names:
