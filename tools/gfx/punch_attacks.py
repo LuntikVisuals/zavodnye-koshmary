@@ -291,13 +291,21 @@ def punch_surv(cid):
     return 1
 
 def main():
-    want = sys.argv[1].split(',') if len(sys.argv) > 1 else None
+    args = [a for a in sys.argv[1:] if a != '--skins']
+    only_skins = '--skins' in sys.argv[1:]
+    want = args[0].split(',') if args else None
     n = 0
     for cid, m in META.items():
-        if '__' in cid:
-            continue  # skins later
-        if want and cid not in want:
-            continue
+        is_skin = '__' in cid
+        if want:
+            if cid not in want:
+                continue
+        elif only_skins:
+            if not is_skin:
+                continue
+        else:
+            if is_skin:
+                continue  # default: bases only
         folder = os.path.join(RAW, cid)
         if not os.path.isdir(folder):
             continue
