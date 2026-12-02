@@ -21,7 +21,7 @@ MAP = os.environ.get('MAP', 'pizza')
 PORT0 = int(os.environ.get('PORT', '7860'))
 DISP = os.environ.get('VDISPLAY', ':97')
 FFMPEG = os.path.expanduser('~/tools/bin/ffmpeg')
-CELL = 300
+CELL = 340
 # swing values that map to attack_0,2,3,5 via (1-swing/0.25)*6
 SWINGS = [('wind-up', 0.25), ('swing', 0.25 * (1 - 2 / 6)), ('contact', 0.25 * (1 - 3 / 6)), ('recoil', 0.06)]
 
@@ -105,13 +105,13 @@ def place(w, swing, wipe=0, phase='swing'):
     else:
         w.ev('ZK.G.surv&&ZK.G.surv[0]&&(ZK.G.surv[0].x=468,ZK.G.surv[0].y=300,ZK.G.surv[0].st=1,ZK.G.surv[0].hp=0,ZK.G.surv[0].burst=0,ZK.G.surv[0].inv=999,ZK.G.surv[0].bot=false,ZK.G.surv[0].vx=0,ZK.G.surv[0].vy=0,true)')
 
-def crop_zoom(path, dest, box=300):
+def crop_zoom(path, dest, box=340):
     im = Image.open(path).convert('RGB')
     W, H = im.size
     # character is left-of-center a bit (killer at 420, surv at 470). Use centre-weighted crop.
     cx, cy = W // 2, H // 2
     # slightly left of centre because killer is west of survivor
-    cx = int(W * 0.54)
+    cx = int(W * 0.56)
     x0, y0 = max(0, cx - box // 2), max(0, cy - box // 2)
     x1, y1 = min(W, x0 + box), min(H, y0 + box)
     crop = im.crop((x0, y0, x1, y1)).resize((CELL, CELL), Image.Resampling.LANCZOS)

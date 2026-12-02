@@ -120,7 +120,7 @@ namespace WW.Gfx
             {
                 float u = phase / Wind;
                 dx = -50f * u;
-                sweep = Mathf.Lerp(-58f, -42f, u);
+                sweep = Mathf.Lerp(-30f, -22f, u);
             }
             else if (phase <= Hit)
             {
@@ -129,7 +129,7 @@ namespace WW.Gfx
                 dx = Mathf.Lerp(-50f, 80f, u2);
                 slashK = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.02f) / 0.32f));
                 if (u > 0.70f) flashK = Mathf.Clamp01((u - 0.70f) / 0.22f);
-                sweep = Mathf.Lerp(-42f, 10f, u2);
+                sweep = Mathf.Lerp(-22f, 4f, u2);
             }
             else
             {
@@ -137,7 +137,7 @@ namespace WW.Gfx
                 dx = Mathf.Lerp(80f, 16f, u);
                 slashK = Mathf.Max(0.55f, Mathf.Clamp01(1f - u * 0.85f));
                 flashK = Mathf.Clamp01(1f - u / 0.32f);
-                sweep = Mathf.Lerp(10f, 58f, u);
+                sweep = Mathf.Lerp(4f, 30f, u);
             }
             ox = Mathf.Cos(face) * dx;
             oy = Mathf.Sin(face) * dx;

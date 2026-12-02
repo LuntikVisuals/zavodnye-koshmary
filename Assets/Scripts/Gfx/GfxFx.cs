@@ -353,7 +353,7 @@ namespace WW.Gfx
             slashUsed = 0;
             // Square quad sized so the baked arc (at r=0.78 of half-quad) has world radius ~0.70× killer size,
             // i.e. a ~1.2×-killer-wide 120° crescent sitting in front of the body, not over it.
-            const float KILLER = 80f, ARC_R = 0.70f * KILLER, ARC_FRAC = 0.78f;
+            const float KILLER = 80f, ARC_R = 0.58f * KILLER, ARC_FRAC = 0.78f;
             float kScale = overlay != null && overlay.scaleFactor > 0 ? 1f / overlay.scaleFactor : 1f;
             float ppu = cam.pixelRect.height / (cam.orthographicSize * 2f) * kScale;
             float quad = (ARC_R / ARC_FRAC) * 2f * ppu;
@@ -391,7 +391,7 @@ namespace WW.Gfx
             it.rt.anchoredPosition = new Vector2(sp.x, sp.y) * ks;
             it.rt.sizeDelta = new Vector2(Mathf.Max(8f, w), Mathf.Max(8f, h));
             // trail copies keep the sweep they were born with; fading ones drift a little further
-            float rot = flash ? 0f : -tr.face * Mathf.Rad2Deg + tr.sweep + (1f - a) * 16f;
+            float rot = flash ? 0f : -tr.face * Mathf.Rad2Deg - tr.sweep - (1f - a) * 10f;
             it.rt.localEulerAngles = new Vector3(0, 0, rot);
             var img = it.img;
             img.texture = flash ? flashTex : (tr.claw ? clawTex : slashTex);
