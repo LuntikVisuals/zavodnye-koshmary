@@ -16,3 +16,6 @@ build/
 .utmp/
 art/src/
 Assets/Resources/PerformanceTestRun*
+
+# punch_attacks.py originals (local, not source of truth)
+art/chars/raw/**/_unpunched/

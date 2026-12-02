@@ -6,7 +6,7 @@ The native runtime supports Unicode property escapes, so the original \\p{L}\\p{
 import os
 HERE=os.path.dirname(os.path.abspath(__file__))
 P51_EARLY=['zz_p51_cfg.js','zz_p51_kdata.js']  # loaded right after zg_v40a_chars.js (before b2_meta: mastery skins/badges get generated)
-P51=['zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js','zz_p51_genart.js','zz_p51_castle.js','zz_p51_castleart.js','zz_p51_knight.js','zz_p51_knightart.js','zz_p51_rec.js','zz_p51_test.js']
+P51=['zz_p51_ai.js','zz_p51_loop.js','zz_p51_hud.js','zz_p51_steps.js','zz_p51_gen.js','zz_p51_genart.js','zz_p51_castle.js','zz_p51_castleart.js','zz_p51_knight.js','zz_p51_knightart.js','zz_p51_rec.js','zz_p51_festshop.js','zz_p51_season.js','zz_p51_test.js']
 GFX_DPR='3'        # was 2
 GFX_PX='4.2e6'     # was 2.6e6 (game canvas pixel budget)
 def rep(js,part,old,new,log,count=1):

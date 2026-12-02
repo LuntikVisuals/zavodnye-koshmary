@@ -62,3 +62,5 @@ const WW51={
   roses:{task:25,escape:50,gift:100,knight:1500,badge:300,acc:[200,400,600]}, // (M) roses economy (accessory prices inside the approved 200–600)
  },
 };
+
+/* Next battle pass: set WW51.S5={start,name,days,free,gold} when Максим defines it. Do not invent a season. */

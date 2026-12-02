@@ -116,3 +116,12 @@ with sync_playwright() as pw:
     b.close()
 json.dump(meta,open(OUT+'/frames.json','w'),indent=1)
 print('done',len(meta),'sheets')
+# readable attack/kill/hurt pass (idempotent via _unpunched unless --resnap)
+import subprocess
+punch=os.path.join(os.path.dirname(os.path.abspath(__file__)),'punch_attacks.py')
+ids=[k for k in meta if '__' not in k]
+# also punch just-baked skins when --skins
+if DO_SKINS:
+    ids=list(meta)
+if ids:
+    subprocess.check_call([sys.executable, punch, '--resnap', ','.join(ids)])
