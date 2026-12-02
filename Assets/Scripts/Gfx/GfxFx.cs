@@ -241,8 +241,18 @@ namespace WW.Gfx
             if (sh == null) sh = Resources.Load<Shader>("gfx/WWSlashUI");
             slashUIMat = MakeUI("ww-slash-ui", sh);
             flashUIMat = MakeUI("ww-flash-ui", sh);
+            Texture2D LoadT(string name, Texture2D fb)
+            {
+                var t2 = Resources.Load<Texture2D>("gfx/" + name);
+                if (t2 == null) { Debug.LogWarning("WW_GFX no baked " + name + ", using procedural"); return fb; }
+                return t2;
+            }
+            slashTex = LoadT("slash_blade", slashTex);
+            clawTex = LoadT("slash_claw", clawTex);
+            flashTex = LoadT("slash_flash", flashTex);
             Sprite Spr(Texture2D tex) => Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);
             bladeSp = Spr(slashTex); clawSp = Spr(clawTex); flashSp = Spr(flashTex);
+            Debug.Log("WW_GFX slash tex blade=" + slashTex.width + "x" + slashTex.height + " claw=" + clawTex.width + " baked=" + (Resources.Load<Texture2D>("gfx/slash_claw") != null));
         }
         static bool IsClaw(string id)
         {
@@ -294,11 +304,11 @@ namespace WW.Gfx
             var rt = g.GetComponent<RectTransform>();
             rt.anchorMin = rt.anchorMax = new Vector2(0, 0);
             rt.pivot = new Vector2(0.5f, 0.5f);
-            var solid = g.AddComponent<Image>();
-            solid.raycastTarget = false;
-            solid.type = Image.Type.Simple;
-            solid.preserveAspect = false;
-            var it = new UISlot { go = g, img = null, solid = solid, rt = rt };
+            var raw = g.AddComponent<RawImage>();
+            raw.raycastTarget = false;
+            raw.material = null;
+            raw.color = Color.white;
+            var it = new UISlot { go = g, img = raw, solid = null, rt = rt };
             uiSlots.Add(it);
             return it;
         }
@@ -373,13 +383,22 @@ namespace WW.Gfx
             it.rt.anchoredPosition = new Vector2(sp.x, sp.y) * ks;
             it.rt.sizeDelta = new Vector2(Mathf.Max(12f, w), Mathf.Max(12f, h));
             it.rt.localEulerAngles = new Vector3(0, 0, flash ? 0f : -tr.face * Mathf.Rad2Deg + 14f);
-            var img = it.solid;
-            img.sprite = flash ? flashSp : (tr.claw ? clawSp : bladeSp);
-            img.material = null; // default UI shader (custom WW/SlashUI is skipped by the canvas batcher)
-            var col = flash ? new Color(1.15f, 1.05f, 0.85f, a) : tr.tint;
-            if (!flash) col.a = Mathf.Clamp01(a);
+            var img = it.img;
+            img.texture = flash ? flashTex : (tr.claw ? clawTex : slashTex);
+            img.material = null;
+            // baked PNG already has a white core + gold edge; killer tint is a light multiply
+            var col = flash ? new Color(1f, 1f, 1f, Mathf.Clamp01(a)) : Color.Lerp(Color.white, tr.tint, 0.4f);
+            col.a = Mathf.Clamp01(Mathf.Max(a, 0.75f)); // stay readable over the 180 ms trail
             img.color = col;
             it.go.SetActive(true);
+            if (!loggedSlash)
+            {
+                loggedSlash = true;
+                Debug.Log("WW_GFX slash PLACE sp=" + sp + " size=" + it.rt.sizeDelta + " a=" + a
+                    + " tex=" + (img.texture ? img.texture.width + "x" + img.texture.height : "null")
+                    + " parent=" + (it.go.transform.parent ? it.go.transform.parent.name : "null")
+                    + " active=" + it.go.activeInHierarchy);
+            }
         }
 
         public void Frame(float t, float dt)

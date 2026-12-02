@@ -133,7 +133,7 @@ namespace WW.Gfx
             {
                 float u = (phase - Hit) / (1f - Hit);
                 dx = Mathf.Lerp(80f, 16f, u);
-                slashK = Mathf.Clamp01(1f - u * 0.85f);
+                slashK = Mathf.Max(0.55f, Mathf.Clamp01(1f - u * 0.85f));
                 flashK = Mathf.Clamp01(1f - u / 0.32f);
             }
             ox = Mathf.Cos(face) * dx;

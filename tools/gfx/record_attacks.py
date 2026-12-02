@@ -23,7 +23,7 @@ DISP = os.environ.get('VDISPLAY', ':97')
 FFMPEG = os.path.expanduser('~/tools/bin/ffmpeg')
 CELL = 300
 # swing values that map to attack_0,2,3,5 via (1-swing/0.25)*6
-SWINGS = [('wind-up', 0.25), ('swing', 0.25 * (1 - 2 / 6)), ('contact', 0.25 * (1 - 3 / 6)), ('recoil', 0.02)]
+SWINGS = [('wind-up', 0.25), ('swing', 0.25 * (1 - 2 / 6)), ('contact', 0.25 * (1 - 3 / 6)), ('recoil', 0.06)]
 
 def boot(port):
     ww.xvfb(DISP, '1280x720x24')
@@ -61,7 +61,10 @@ def start_night(w, killer):
         w.ev(st)
     w.wait(8)
     freeze(w)
-    park_you(w)
+    # let any leftover intro slash trail die so wind-up stills are clean
+    for _ in range(8):
+        park_you(w, 0, 0)
+        w.wait(1)
     print("you", w.ev("ZK.G.you&&ZK.G.you.ch&&ZK.G.you.ch.id"))
 
 def hold_pose(w, swing, wipe, phase, frames=3):
