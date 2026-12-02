@@ -10,7 +10,7 @@ namespace WW.Gfx
 {
     public class GfxWorld : MonoBehaviour
     {
-        public static GfxWorld I; public static bool Enabled = true; public static string Art = ""; public static string Maps = "pizza";
+        public static GfxWorld I; public static bool Enabled = true; public static string Art = ""; public static string Maps = "pizza,castle,park";
         public bool Active { get; private set; }
         public int WorldCid { get; private set; }
         Camera cam; UniversalAdditionalCameraData camData; Volume vol; Vignette vig; FilmGrain grain; Bloom bloom; ColorAdjustments cadj; ChromaticAberration chrom;
@@ -20,7 +20,7 @@ namespace WW.Gfx
         const int EX = 4; float[] expF, expT;
         public GfxLight L; Texture2D expTex; byte[] expBuf, expPrev; Color32[] expPix; Vector2 mainL; float mainR, mainK;
         MeshRenderer worldQuad; Mesh worldMesh; Material worldMat;
-        public GfxProps props; public GfxChars chars; public GfxFx fx;
+        public GfxProps props; public GfxChars chars; public GfxFx fx; GfxWeather weather;
 
         public static void Create(Camera cam)
         {
@@ -28,7 +28,7 @@ namespace WW.Gfx
             I.camData = cam.GetUniversalAdditionalCameraData(); I.camData.renderPostProcessing = false;
             I.root = new GameObject("world").transform; I.root.SetParent(go.transform, false); I.root.gameObject.SetActive(false);
             I.BuildVolume(); I.L = new GfxLight();
-            I.props = new GfxProps(I.root); I.chars = new GfxChars(I.root); I.fx = new GfxFx(I.root); I.fx.Attach(cam);
+            I.props = new GfxProps(I.root); I.chars = new GfxChars(I.root); I.fx = new GfxFx(I.root); I.fx.Attach(cam); I.weather = new GfxWeather();
             if (!string.IsNullOrEmpty(Art)) I.chars.Preload(Art);
             Debug.Log("WW_GFX create pipeline=" + (GraphicsSettings.currentRenderPipeline != null ? GraphicsSettings.currentRenderPipeline.name : "none") + " art=" + Art + " maps=" + Maps);
         }
@@ -96,6 +96,7 @@ namespace WW.Gfx
             TryWarm();
             if (!Active || !pendingLight) return; pendingLight = false;
             L.Render(cam, mainL, mainR, mainK);
+            if (weather != null) weather.Tick(T);
             if (Dbg.Contains("dumplight")) { dumpedL = true; var prev = RenderTexture.active; RenderTexture.active = L.rt; var t2 = new Texture2D(L.rt.width, L.rt.height, TextureFormat.RGBAFloat, false); t2.ReadPixels(new Rect(0, 0, L.rt.width, L.rt.height), 0, 0); t2.Apply(); Debug.Log("WW_GFX px dbg=" + Shader.GetGlobalFloat("_WWLightDbg") + " c=" + t2.GetPixel(L.rt.width / 2, L.rt.height / 2) + " c2=" + t2.GetPixel(L.rt.width / 2 + 20, L.rt.height / 2 + 20) + " c3=" + t2.GetPixel(L.rt.width / 2 - 40, L.rt.height / 2 - 40)); RenderTexture.active = prev;  Debug.Log("WW_GFX dumped light " + L.Dbg() + " " + L.count + " amb=" + L.ambient); }
         }
         void SetActive(bool on)
@@ -108,7 +109,7 @@ namespace WW.Gfx
             if (map != null && map.root != null) Destroy(map.root.gameObject);
             map = GfxMap.Load(GfxJs.Call("__gfxMap")); mapId = map.id;
             if (map.full) { map.Build(root); props.Build(map); }
-            fx.Reset(map);
+            fx.Reset(map); weather.Reset(map, root);
             expTex = new Texture2D(map.MW * EX, map.MH * EX, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             expPix = new Color32[map.MW * map.MH * EX * EX]; expF = new float[expPix.Length]; expT = new float[expPix.Length]; expPrev = null;
             L.SetMap(map); L.expTex = expTex;

@@ -9,6 +9,7 @@ const GFX={cvId:0,wcv:null,wctx:null,sink:null,pk:new Float64Array(8192),n:0,str
 function gfxArt(){if(GFX.art===null){const s=String(window.__gfxArt||'');GFX.art={};s.split(',').forEach(x=>{if(x)GFX.art[x]=1})}return GFX.art}
 function gfxMaps(){if(GFX.maps===null){const s=String(window.__gfxMaps||'pizza');GFX.maps={};s.split(',').forEach(x=>{if(x)GFX.maps[x]=1})}return GFX.maps}
 function gfxFullMap(){return !!G&&!!gfxMaps()[CUR_MAP]&&!(typeof MAPDEF!=='undefined'&&MAPDEF&&MAPDEF.anime)&&!CUR_HALLO}
+function gfxRoomOut(r){if(!r)return 0;if(r.outdoor)return 1;if(typeof MAPDEF!=='undefined'&&MAPDEF&&MAPDEF.outdoor){const f=r.floor||'';return (f==='grass'||f==='path'||f==='cobble')?1:0}return 0}
 function gfxArtKey(ch){return ch&&ch.skinId?ch.id+'__'+ch.skinId:ch?ch.id:''}
 function gfxActive(){return !!window.__gfxWant&&!!G}
 function gfxOwns(e){const k=gfxArtKey(e&&e.ch);return !!k&&!!gfxArt()[k]}
@@ -65,7 +66,7 @@ function gfxPack(V,vis,ents,kA,t){
  return GFX.n-n0;
 }
 /* static map description for the engine (sent once per map load; mapVer changes when the map changes) */
-function gfxMap(){return {id:CUR_MAP,full:gfxFullMap()?1:0,MW,MH,TS,tiles,objAt,roomOf,rooms:ROOMS.map(r=>[r.id,r.x,r.y,r.w,r.h,r.floor,r.wall].join('|')).join(';'),
+function gfxMap(){return {id:CUR_MAP,full:gfxFullMap()?1:0,MW,MH,TS,tiles,objAt,roomOf,rooms:ROOMS.map(r=>[r.id,r.x,r.y,r.w,r.h,r.floor,r.wall,gfxRoomOut(r),r.hedge?1:0].join('|')).join(';'),
  stage:[STAGE_Z.x0,STAGE_Z.y0,STAGE_Z.x1,STAGE_Z.y1],slots:STAGE_SLOTS.flat(),curtain:[MAPDEF.curtain.x0,MAPDEF.curtain.x1,MAPDEF.curtain.y],
  grates:GRATE_T.flat(),speakers:SPEAKER_T.flat(),gatesDef:GATE_DEF.map(g=>[g.tiles[0][0],g.tiles[0][1],g.side]).flat(),vents:(MAPDEF.VENT_PAIRS||[]).flat(2)}}
 window.__gfx=GFX;window.__gfxMap=gfxMap;

@@ -36,7 +36,13 @@ namespace WW.Gfx
         public void Preload(string art)
         {
             if (string.IsNullOrEmpty(art)) return;
-            foreach (var id in art.Split(',')) if (!string.IsNullOrEmpty(id)) Get(id.Trim());
+            // load base sheets at boot; skin sheets (id__skinId) stay lazy so 286 extras do not hitch start-up
+            foreach (var raw in art.Split(','))
+            {
+                var id = raw.Trim();
+                if (id.Length == 0 || id.IndexOf("__") >= 0) continue;
+                Get(id);
+            }
         }
         public void Begin() { used = 0; }
         Inst Take()

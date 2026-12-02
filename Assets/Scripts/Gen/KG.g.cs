@@ -4859,6 +4859,7 @@ public static readonly Cell c_GFX = Realm.Global.CellFor(PK.Of("GFX"));
 public static readonly Cell c_gfxArt = Realm.Global.CellFor(PK.Of("gfxArt"));
 public static readonly Cell c_gfxMaps = Realm.Global.CellFor(PK.Of("gfxMaps"));
 public static readonly Cell c_gfxFullMap = Realm.Global.CellFor(PK.Of("gfxFullMap"));
+public static readonly Cell c_gfxRoomOut = Realm.Global.CellFor(PK.Of("gfxRoomOut"));
 public static readonly Cell c_gfxArtKey = Realm.Global.CellFor(PK.Of("gfxArtKey"));
 public static readonly Cell c_gfxActive = Realm.Global.CellFor(PK.Of("gfxActive"));
 public static readonly Cell c_gfxOwns = Realm.Global.CellFor(PK.Of("gfxOwns"));
