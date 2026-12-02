@@ -4753,6 +4753,7 @@ public static readonly Cell c_lanOwnK = Realm.Global.CellFor(PK.Of("lanOwnK"));
 public static readonly Cell c_lanMyChoice = Realm.Global.CellFor(PK.Of("lanMyChoice"));
 public static readonly Cell c_lanEffPref = Realm.Global.CellFor(PK.Of("lanEffPref"));
 public static readonly Cell c_lanTicket = Realm.Global.CellFor(PK.Of("lanTicket"));
+public static readonly Cell c_lanStablePick = Realm.Global.CellFor(PK.Of("lanStablePick"));
 public static readonly Cell c_lanResolve = Realm.Global.CellFor(PK.Of("lanResolve"));
 public static readonly Cell c_lanPool = Realm.Global.CellFor(PK.Of("lanPool"));
 public static readonly Cell c_lanHostOpen = Realm.Global.CellFor(PK.Of("lanHostOpen"));
