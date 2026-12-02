@@ -65,8 +65,12 @@ function k51DrawFlag(c,f,t,mineK){const def=K51_FLAGS.find(x=>x.id===f.type)||K5
  c.save();c.strokeStyle=def.col;c.globalAlpha=mineK?0.35:0.14;c.lineWidth=2;c.setLineDash([8,8]);c.beginPath();c.arc(f.x,f.y,R,0,TAU);c.stroke();c.setLineDash([]);c.globalAlpha=mineK?0.06:0.03;c.fillStyle=def.col;c.fill();c.restore();
  const up=Math.min(1,f.t*3);c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(f.x+3,f.y+3,6,3,0,0,TAU);c.fill();
  c.strokeStyle='#c8ccd2';c.lineWidth=2.4;c.beginPath();c.moveTo(f.x,f.y);c.lineTo(f.x,f.y-34*up);c.stroke();c.fillStyle='#e8c050';c.beginPath();c.arc(f.x,f.y-34*up,2.4,0,TAU);c.fill();
- const w=Math.sin(t*4+f.x)*3;c.fillStyle=f.type==='speed'?'#c8142a':'#1a3a8a';c.beginPath();c.moveTo(f.x+1,f.y-33*up);c.quadraticCurveTo(f.x+10,f.y-35*up+w,f.x+20,f.y-31*up);c.lineTo(f.x+16,f.y-26*up+w*0.5);c.lineTo(f.x+20,f.y-21*up);c.quadraticCurveTo(f.x+10,f.y-23*up+w,f.x+1,f.y-21*up);c.closePath();c.fill();
- c.fillStyle=def.col;if(f.type==='speed'){c.beginPath();c.moveTo(f.x+7,f.y-30*up);c.lineTo(f.x+13,f.y-27*up);c.lineTo(f.x+7,f.y-24*up);c.closePath();c.fill()}else{c.beginPath();c.arc(f.x+10,f.y-27*up,2.6,0,TAU);c.fill()}
+ const w=Math.sin(t*4+f.x)*3;c.fillStyle=def.cloth||'#c8142a';c.beginPath();c.moveTo(f.x+1,f.y-33*up);c.quadraticCurveTo(f.x+10,f.y-35*up+w,f.x+20,f.y-31*up);c.lineTo(f.x+16,f.y-26*up+w*0.5);c.lineTo(f.x+20,f.y-21*up);c.quadraticCurveTo(f.x+10,f.y-23*up+w,f.x+1,f.y-21*up);c.closePath();c.fill();
+ c.fillStyle=def.col;c.save();c.translate(f.x+10,f.y-27*up);
+ if(f.type==='speed'){c.beginPath();c.moveTo(-3,-3);c.lineTo(3,0);c.lineTo(-3,3);c.closePath();c.fill()}
+ else if(f.type==='hit'){c.rotate(-0.6);c.fillRect(-1.2,-5,2.4,8);c.beginPath();c.moveTo(-3.2,3);c.lineTo(0,6.2);c.lineTo(3.2,3);c.closePath();c.fill()}
+ else{c.strokeStyle=def.col;c.lineWidth=1.8;c.beginPath();c.arc(0,0,3.2,-0.4,4.2);c.stroke();c.beginPath();c.moveTo(2.2,-2.6);c.lineTo(3.8,-0.2);c.lineTo(1.0,-0.6);c.closePath();c.fill()}
+ c.restore()
  if(f.brk>0){c.strokeStyle='#7fe0ff';c.lineWidth=3;c.beginPath();c.arc(f.x,f.y-14,12,-Math.PI/2,-Math.PI/2+TAU*f.brk);c.stroke()}}
 function k51DrawBlood(c,b){c.save();c.translate(b.x,b.y);c.rotate(b.a);const s=b.big?1:0.55;const g=Math.min(1,b.t*2.5);
  c.fillStyle='rgba(90,0,6,.75)';c.beginPath();c.ellipse(0,0,16*s*g,10*s*g,0,0,TAU);c.fill();c.fillStyle='rgba(130,6,14,.7)';c.beginPath();c.ellipse(-3*s,-2*s,10*s*g,6*s*g,0.3,0,TAU);c.fill();

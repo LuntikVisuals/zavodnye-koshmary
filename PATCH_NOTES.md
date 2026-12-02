@@ -68,9 +68,10 @@ notes chip, roster cards (colour disc, status ring with the same timers, hp pips
 ## 4. Knight «Рыцарь» — DONE (zz_p51_kdata.js data, zz_p51_knight.js logic, zz_p51_knightart.js art; tests tools/p51/knight_test.js 19 OK)
 - «Голову с плеч!» (b3): a short dash forward plus an overhead sword slash, using the existing lunge (a hit is a normal hit). Cooldown 20 s.
 - «Взгляд силы» (b5): rage for 20 s with +15 % speed; recovery after a hit is 6 % faster. Cooldown 30 s.
-- «Моё!» (b6): 3 s to plant a flag, during which he can't move or attack. Radius 8 m. Cooldown 15 s.
-  - Speed flag: the Knight is +5 % faster inside it.
-  - Stamina flag: survivors inside it spend stamina 25 % faster while sprinting.
+- «Моё!» (b6): 3 s to plant a flag, during which he can't move or attack. Radius 8 m. Cooldown 15 s. All 3 types (Максим, 18.11; I had only 2 — fixed):
+  - First, speed: the Knight is +5 % faster inside it; stamina of survivors in the radius gradually transfers to him (rate: a sta=1 bar in 12 s — NEW, needs his OK); +3 % speed more for each of those survivors.
+  - Second, hits: his hits recover 2 % faster inside it, 7 % once all generators are done.
+  - Third, recharge: his abilities recharge 5 % faster inside it.
   - A survivor breaks a flag in 6 s, and that type is then locked for 30 s.
 - Bots: the bot Knight dashes from 70–150 px, rages in chase and plants flags near generators. Survivor bots break flags.
 - King tasks: on Castle only, one random task per human survivor, 90 s. Bots get none, so balance is unchanged.
@@ -82,7 +83,7 @@ notes chip, roster cards (colour disc, status ring with the same timers, hp pips
   - plume / cape / gilded armour 200/400/600 (placeholder designs)
 - Kill: blood pool plus a slash fx. Mastery skins and badges come from the existing generator (P51_EARLY order).
 - OPEN for Максим:
-  - (a) Only 2 flag types are defined (speed and stamina). What is the 3rd? Until then he plants at most 2.
+  - (a) All 3 flag types are now implemented as he wrote on 18.11.
   - (b) What is the "bouquet gift 100 🌹"? Not implemented.
   - (c) The accessory designs.
   - (d) In LAN, flags and King tasks are not synced to clients (host-only visuals).

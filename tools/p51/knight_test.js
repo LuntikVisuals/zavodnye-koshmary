@@ -13,24 +13,38 @@ ok(d2.r&&Math.abs(d2.ratio-1.15)<1e-9&&d2.cd===30&&d2.t===20,'«Взгляд с�
 // 3 rage: recovery after a hit 6 % shorter
 const d3=ev(`(function(){const G=ZK.G,k=G.you,s=G.surv[1];k.atkCd=0;k.wipe=0;k.lunge=0;k.k51pa=0;k.k51pw=0;s.state='normal';s.hp=2;s.inv=0;s.x=k.x+30;s.y=k.y;k.face=0;const r=killerAttack(k);${U(1)}return {r,hp:s.hp,cd:k.atkCd,w:k.wipe}})()`);
 ok(d3.r&&d3.hp===1&&Math.abs(d3.cd-(1.5-1/30)*0.94)<0.04,'rage hit recovery atkCd '+d3.cd.toFixed(3)+' (normal ≈1.47, ×0.94)');
-// 4 flags
-const d4=ev(`(function(){const G=ZK.G,k=G.you;k.carry=null;k.k51rage=0;k.stun=0;G.k51.flags.length=0;G.k51.lock={};k.powCd3=0;const r=killerPower3(k);${U(60)}const n1=G.k51.flags.length,t1=G.k51.flags[0]&&G.k51.flags[0].type;${U(40)}const v=killerSpeed(k);k.x+=2000;const v2=killerSpeed(k);k.x-=2000;
- k.powCd3=0;killerPower3(k);${U(95)}const n2=G.k51.flags.length;k.powCd3=0;const r3=killerPower3(k);return {r,n1,t1,ratio:v/v2,cd:k.powCd3,n2,r3,types:G.k51.flags.map(f=>f.type).join()}})()`);
+// 4 flags (all 3 types, Максим 18.11)
+const d4=ev(`(function(){const G=ZK.G,k=G.you;k.carry=null;k.k51rage=0;k.stun=0;G.k51.flags.length=0;G.k51.lock={};k.powCd3=0;for(const s of G.surv){s.x=60*32;s.y=37*32}
+ const r=killerPower3(k);${U(60)}const n1=G.k51.flags.length,t1=G.k51.flags[0]&&G.k51.flags[0].type;${U(40)}
+ const v=killerSpeed(k);k.x+=2000;const v0=killerSpeed(k);k.x-=2000;
+ const f=G.k51.flags[0],s0=G.surv[0],s1=G.surv[1];s0.state=s1.state='normal';s0.x=f.x+20;s0.y=f.y;const v1=killerSpeed(k);s1.x=f.x-20;s1.y=f.y;const v2=killerSpeed(k);
+ s0.x=s1.x=60*32;s0.y=s1.y=37*32;
+ k.powCd3=0;killerPower3(k);${U(95)};k.powCd3=0;killerPower3(k);${U(95)};const n3=G.k51.flags.length;k.powCd3=0;const r4=killerPower3(k);
+ return {r,n1,t1,ratio:v/v0,r1:v1/v0,r2:v2/v0,n3,r4,types:G.k51.flags.map(f=>f.type).join()}})()`);
 ok(d4.r&&d4.n1===0&&d4.t1===undefined,'flag not planted before 3 s');
-ok(d4.n2===2&&d4.types==='speed,drain'&&Math.abs(d4.ratio-1.05)<1e-9,'flags planted: '+d4.types+'; Knight ×'+d4.ratio.toFixed(3)+' inside his speed flag');
-ok(d4.r3===false,'no third flag: each type once (only 2 types exist)');
-// 5 stamina drain
-const d5=ev(`(function(){const G=ZK.G,s=G.surv[2],f=G.k51.flags.find(f=>f.type==='drain');const run=(x,y)=>{s.x=x;s.y=y;s.state='normal';s.stamina=1;s.exhausted=false;s.boost=0;s.sprint=true;s.moving=true;const st=s.stamina;updateSurv(s,0.1);return st-s.stamina};
- const a=run(f.x+10,f.y),b=run(f.x+2000>63*32?f.x-2000:f.x+2000,f.y);return {a,b,ratio:a/b,inF:!!k51InFlag(f.x+10,f.y,'drain')}})()`);
-ok(Math.abs(d5.ratio-1.25)<0.02,'stamina flag: survivors spend stamina ×'+d5.ratio.toFixed(3)+' while running');
+ok(d4.n3===3&&d4.types==='speed,hit,cd','all 3 flags planted: '+d4.types);
+ok(Math.abs(d4.ratio-1.05)<1e-9&&Math.abs(d4.r1-1.08)<1e-9&&Math.abs(d4.r2-1.11)<1e-9,'first flag: Knight ×'+d4.ratio.toFixed(3)+' empty, ×'+d4.r1.toFixed(3)+' with 1 survivor, ×'+d4.r2.toFixed(3)+' with 2');
+ok(d4.r4===false,'no fourth flag: each type once');
+// 5 stamina transfers to the Knight (first flag)
+const d5=ev(`(function(){const G=ZK.G,s=G.surv[2],f=G.k51.flags.find(f=>f.type==='speed');s.state='normal';s.stamina=1;s.exhausted=false;s.sprint=false;s.moving=false;s.wantX=s.wantY=0;s.x=f.x+8;s.y=f.y;s.act=null;
+ ${U(30)}const inF=s.stamina,ex=1-1/(WW51.KNIGHT.flagSteal*Math.max(0.2,s.ch.sta));s.x=55*32;s.y=17*32;s.stamina=1;s.exhausted=false;${U(30)}return {inF,out:s.stamina,ex,sta:s.ch.sta}})()`);
+ok(Math.abs(d5.inF-d5.ex)<0.03&&Math.abs(d5.out-1)<0.03,'first flag steals stamina in 12 s (1 s in-flag → '+d5.inF.toFixed(3)+', expect '+d5.ex.toFixed(3)+'; outside stays '+d5.out.toFixed(3)+')');
+// 5b hit flag: recovery 2 %, then 7 % when the generators are done
+const d5b=ev(`(function(){const G=ZK.G,k=G.you,s=G.surv[1],f=G.k51.flags.find(f=>f.type==='hit');
+ const hit=(open)=>{k.k51rage=0;k.atkCd=0;k.wipe=0;k.k51pa=0;k.k51pw=0;k.lunge=0;k.stun=0;G.power=open;G.gensDone=open?G.gensNeed:0;s.state='normal';s.hp=2;s.inv=0;s.x=k.x+28;s.y=k.y;k.face=0;const r=killerAttack(k);${U(1)}return {r,hp:s.hp,cd:k.atkCd}};
+ k.x=f.x;k.y=f.y;const a=hit(false);const b=hit(true);k.x=55*32;k.y=17*32;const c=hit(false);return {a,b,c}})()`);
+ok(d5b.a.hp===1&&Math.abs(d5b.a.cd/d5b.c.cd-0.98)<0.03&&Math.abs(d5b.b.cd/d5b.c.cd-0.93)<0.03,'second flag: hits ×'+(d5b.a.cd/d5b.c.cd).toFixed(3)+' (2 %), ×'+(d5b.b.cd/d5b.c.cd).toFixed(3)+' after the generators (7 %)');
+// 5c recharge flag
+const d5c=ev(`(function(){const G=ZK.G,k=G.you,f=G.k51.flags.find(f=>f.type==='cd');k.powCd=10;k.powCd2=10;k.powCd3=10;k.x=f.x;k.y=f.y;${U(30)}const a={a:k.powCd,b:k.powCd2,c:k.powCd3};k.powCd=10;k.powCd2=10;k.powCd3=10;k.x=55*32;k.y=17*32;${U(30)}return {a,b:{a:k.powCd,b:k.powCd2,c:k.powCd3}}})()`);
+ok(Math.abs((10-d5c.a.a)/(10-d5c.b.a)-1.05)<0.04,'third flag: abilities recharge ×'+((10-d5c.a.a)/(10-d5c.b.a)).toFixed(3)+' (5 % faster)');
 // 6 break
 const d6=ev(`(function(){const G=ZK.G,s=G.surv[3],f=G.k51.flags.find(f=>f.type==='speed');s.state='normal';s.x=f.x+20;s.y=f.y;const c=findInteractS(s);doInteractS(s,c);let t=0;while(s.act&&t<10){updateAct(s,1/30);t+=1/30}
  const k=G.you;k.powCd3=0;const nf=k51NextFlag();return {c:c&&c.type,t:+t.toFixed(2),n:G.k51.flags.length,lock:G.k51.lock.speed,nf:nf&&nf.id}})()`);
-ok(d6.c==='k51flag'&&Math.abs(d6.t-6)<0.05&&d6.n===1&&d6.lock===30&&!d6.nf,'survivor breaks a flag in '+d6.t+' s; speed type locked 30 s');
+ok(d6.c==='k51flag'&&Math.abs(d6.t-6)<0.05&&d6.n===2&&d6.lock===30&&!d6.nf,'survivor breaks a flag in '+d6.t+' s; speed type locked 30 s');
 const d6b=ev(`(function(){${U(905)}const nf=k51NextFlag();return nf&&nf.id})()`);
 ok(d6b==='speed','after 30 s the speed flag can be planted again');
 // 6c nyan tribute trail during rage (visual only)
-const d6c=ev(`(function(){const G=ZK.G,k=G.you;k.k51rage=5;k.k51trail=[];IN.mx=1;IN.my=0;${U(30)}IN.mx=0;const n=k.k51trail.length;k.k51rage=0;${U(30)}return {n,m:k.k51trail.length,f:typeof k51RageJingle}})()`);
+const d6c=ev(`(function(){const G=ZK.G,k=G.you;k.x=20*32+16;k.y=30.5*32;k.k51rage=5;k.k51trail=[];IN.mx=1;IN.my=0;${U(30)}IN.mx=0;const n=k.k51trail.length;k.k51rage=0;${U(30)}return {n,m:k.k51trail.length,f:typeof k51RageJingle}})()`);
 ok(d6c.n>=8&&d6c.m===0&&d6c.f==='function','rage rainbow trail '+d6c.n+' segments, fades after rage; jingle present');
 // 7 kill with blood
 const d7=ev(`(function(){const G=ZK.G,s=G.surv[0];s.state='stage';const b0=G.k51.blood.length;elimSurv(s,'stage');return {b:G.k51.blood.length-b0,fx:G.fx.some(f=>f.type==='k51kill')}})()`);

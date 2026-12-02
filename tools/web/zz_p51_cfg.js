@@ -49,8 +49,12 @@ const WW51={
   rageCd:30, rageT:20, rageSpd:0.15, rageAtk:0.06, // (M) «Взгляд силы»: 20 s, +15 % speed, recovery after a hit 6 % shorter
   flagCd:15, flagMax:3, flagPlant:3, flagR:8, // (M) «Моё!»: cd 15 s, up to 3, 3 s to plant, radius 8 m (1 m = 32 px)
   flagBreak:6, flagLock:30, // (M) a survivor breaks a flag in 6 s; that flag type is locked 30 s
-  flagSpd:0.05,     // the Knight is 5 % faster inside his speed flag
-  flagDrain:0.25,   // survivors inside a stamina flag spend stamina 25 % faster while running
+  flagSpd:0.05,     // (M) first flag: the Knight is 5 % faster inside it
+  flagSpdEach:0.03, // (M) first flag: +3 % speed more for each survivor in the same flag
+  flagSteal:12,     // s to drain a sta=1 survivor's stamina bar while they stay in the first flag (NEW, needs Максим's OK — he said "gradually" but gave no rate)
+  flagHit:0.02,     // (M) second flag: the Knight's hits recover 2 % faster inside it
+  flagHitOpen:0.07, // (M) second flag: 7 % once all generators are done
+  flagCdBoost:0.05, // (M) third flag: his abilities recharge 5 % faster inside it
   botDashMin:70, botDashMax:150, // px: bot uses the dash on a visible target this far away
   kingT:90,         // (M) a King task lasts 90 s
   torchHold:1.0, bowHold:3, winchHold:8, gobletPick:1.0, // s to hold: torch (NEW), bow (M), drawbridge winch (NEW), take the goblet (NEW)

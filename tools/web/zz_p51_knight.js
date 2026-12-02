@@ -1,7 +1,9 @@
 /* ===== Patch 5.1 «Рыцарь» (item 4): abilities, flags, bot play, King tasks on «Замок», roses (a new limited currency: the game had none;
    it is stored like Жемчуг in its own save field S.v51), shop for roses in the Knight's card. Every number is in WW51.KNIGHT. ===== */
 const isKnight=k=>!!(k&&k.kind==='k'&&k.ch&&k.ch.id==='knight');
-const K51_FLAGS=[{id:'speed',name:'Флаг скорости',col:'#ffd24a'},{id:'drain',name:'Флаг усталости',col:'#6ab0ff'}];
+const K51_FLAGS=[{id:'speed',name:'Флаг скорости',col:'#ffd24a',cloth:'#c8142a'},{id:'hit',name:'Флаг ударов',col:'#ff9a3a',cloth:'#c86814'},{id:'cd',name:'Флаг перезарядки',col:'#b89aff',cloth:'#5a2aa0'}];
+const K51_FLAG_SHORT={speed:'скорость',hit:'удары',cd:'перезарядка'};
+function k51SurvsIn(f){let n=0;if(!G)return 0;for(const s of G.surv)if(s.state==='normal'&&dxy(s.x,s.y,f.x,f.y)<k51FlagR())n++;return n}
 function k51(){if(!G.k51)G.k51={flags:[],lock:{},blood:[],tasks:[],init:false,lit:[],princess:null};return G.k51}
 function k51FlagR(){return WW51.KNIGHT.flagR*32}
 function k51InFlag(x,y,type){if(!G||!G.k51)return null;for(const f of G.k51.flags)if(f.type===type&&dxy(x,y,f.x,f.y)<k51FlagR())return f;return null}
@@ -32,7 +34,7 @@ function k51BreakFlag(fl,s){const E=k51();const i=E.flags.indexOf(fl);if(i<0)ret
  G.fx.push({type:'puff',x:fl.x,y:fl.y,t:0});try{AU.click()}catch(e){}msg(s.ch.name+' '+gw(s,'сломал','сломала')+' '+K51_FLAGS.find(f=>f.id===fl.type).name.toLowerCase()+'!','#7fe0ff')}
 // knight movement / attacks while planting, in rage, in his speed flag
 {const _ks=killerSpeed;killerSpeed=function(k){const v=_ks(k);if(!isKnight(k)||v<=0)return v;if(k.k51plant)return 0;if(k.lunge>0||k.charge>0)return v;
- let m=1;if(k.k51rage>0)m*=1+WW51.KNIGHT.rageSpd;if(k51InFlag(k.x,k.y,'speed'))m*=1+WW51.KNIGHT.flagSpd;return v*m}}
+ let m=1;if(k.k51rage>0)m*=1+WW51.KNIGHT.rageSpd;const f=k51InFlag(k.x,k.y,'speed');if(f)m*=1+WW51.KNIGHT.flagSpd+WW51.KNIGHT.flagSpdEach*k51SurvsIn(f);return v*m}}
 {const _ka=killerAttack;killerAttack=function(k){if(isKnight(k)&&k.k51plant)return false;return _ka.apply(this,arguments)}}
 {const _kl=killerLunge;killerLunge=function(k){if(isKnight(k)&&k.k51plant)return false;return _kl.apply(this,arguments)}}
 {const _uk=updateKiller;updateKiller=function(k,dt){if(!isKnight(k))return _uk.apply(this,arguments);
@@ -41,12 +43,14 @@ function k51BreakFlag(fl,s){const E=k51();const i=E.flags.indexOf(fl);if(i<0)ret
  if(k.k51rage>0)k.k51rage=Math.max(0,k.k51rage-dt);if(k.k51slash>0)k.k51slash=Math.max(0,k.k51slash-dt);
  _uk.apply(this,arguments);
  if(k.k51dash>0){k.k51dash-=dt;if(k.lunge<=0){k.k51dash=0;k.k51slash=0.35;try{AU.tone(160,0.12,'square',0.1*Math.max(0.3,vAt(k.x,k.y,600)),{slide:40})}catch(e){}}}
- // rage: a fresh attack recovery (atkCd / post-hit slow) set this frame is 6 % shorter
- if(k.k51rage>0){if(pa!==undefined&&k.atkCd>pa-dt+0.02)k.atkCd*=1-WW51.KNIGHT.rageAtk;if(pw!==undefined&&k.wipe>pw-dt+0.02)k.wipe*=1-WW51.KNIGHT.rageAtk}
+ // a fresh attack recovery this frame is shortened by rage and/or the hit flag
+ let cut=1;if(k.k51rage>0)cut*=1-WW51.KNIGHT.rageAtk;if(k51InFlag(k.x,k.y,'hit'))cut*=1-(G.power||G.gensDone>=G.gensNeed?WW51.KNIGHT.flagHitOpen:WW51.KNIGHT.flagHit);
+ if(cut<1){if(pa!==undefined&&k.atkCd>pa-dt+0.02)k.atkCd*=cut;if(pw!==undefined&&k.wipe>pw-dt+0.02)k.wipe*=cut}
+ if(k51InFlag(k.x,k.y,'cd')){const b=WW51.KNIGHT.flagCdBoost;if(k.powCd>0)k.powCd=Math.max(0,k.powCd-dt*b);if((k.powCd2||0)>0)k.powCd2=Math.max(0,k.powCd2-dt*b);if((k.powCd3||0)>0)k.powCd3=Math.max(0,k.powCd3-dt*b)}
  k.k51pa=k.atkCd;k.k51pw=k.wipe}}
-// survivors: stamina flag
+// first flag: stamina is taken, so it does not regenerate inside the radius
 {const _us=updateSurv;updateSurv=function(s,dt){const st0=s.stamina;_us.apply(this,arguments);
- if(G&&G.k51&&G.k51.flags.length&&s.state==='normal'&&s.stamina<st0&&s.sprint&&k51InFlag(s.x,s.y,'drain')){s.stamina=Math.max(0,s.stamina-dt/(4*s.ch.sta)*WW51.KNIGHT.flagDrain);if(s.stamina<=0)s.exhausted=true}}}
+ if(G&&G.k51&&s.state==='normal'&&k51InFlag(s.x,s.y,'speed')&&s.stamina>st0)s.stamina=st0}}
 // survivors break a flag (hold 6 s)
 {const _fi=findInteractS;findInteractS=function(s){const r=_fi(s);if(r&&(r.type==='revive'||r.type==='rescue'||r.type==='unweb'||r.type==='gate'))return r;
  if(s.state==='normal'&&G.k51&&G.k51.flags.length){const f=nearestBy(G.k51.flags,s,46);if(f)return {type:'k51flag',o:f,label:'Сломать флаг',hold:true}}
@@ -110,9 +114,14 @@ function k51UpdateTasks(dt){const E=G.k51;if(!E)return;
    if(d>WW51.KNIGHT.escortR*4)P.follow=null;
    const T=E.tasks.find(t=>t.id==='escort'&&t.s===f&&!t.done&&!t.fail);if(T&&k51ThroneRoom(P.x,P.y)){k51TaskDone(T);P.follow=null}}}}
 /* ---------- per-frame + round hooks ---------- */
-{const _ug=updateGame;updateGame=function(dt){_ug.apply(this,arguments);if(!G||G.over)return;try{const E=k51();if(!E.init)k51InitTasks();
+{const _ug=updateGame;updateGame=function(dt){_ug.apply(this,arguments);if(!G||G.over)return;try{const E=k51();
+ if(G.lan&&LAN.role==='client')return; // host is the authority; flags/tasks arrive in the snapshot
+ if(!E.init)k51InitTasks();
  for(const id in E.lock)if(E.lock[id]>0)E.lock[id]=Math.max(0,E.lock[id]-dt);for(const f of E.flags){f.t+=dt;if(!G.surv.some(s=>s.act&&s.act.o===f))f.brk=0}
- E.flags=E.flags.filter(f=>f.by&&!f.by.gone);k51UpdateTasks(dt);for(const b of E.blood)b.t+=dt}catch(e){console.error('k51',e)}}}
+ E.flags=E.flags.filter(f=>f.by&&!f.by.gone);
+ const steal=WW51.KNIGHT.flagSteal;
+ for(const s of G.surv){if(s.state!=='normal')continue;const f=k51InFlag(s.x,s.y,'speed');if(!f)continue;s.stamina=Math.max(0,s.stamina-dt/(steal*Math.max(0.2,s.ch.sta)));if(s.stamina<=0)s.exhausted=true}
+ k51UpdateTasks(dt);for(const b of E.blood)b.t+=dt}catch(e){console.error('k51',e)}}}
 {const _el=elimSurv;elimSurv=function(s,why){const was=s.state;const kn=G&&G.killers.find(isKnight);_el.apply(this,arguments);
  if(kn&&s.state==='dead'&&was!=='dead'&&(why==='stage'||why==='bleed')){const E=k51();E.blood.push({x:s.x,y:s.y,t:0,big:true,a:Math.random()*TAU});G.fx.push({type:'k51kill',x:s.x,y:s.y,t:0,kx:kn.x,ky:kn.y})}}}
 {const _ds=downSurv;downSurv=function(s,k){_ds.apply(this,arguments);if(isKnight(k)&&s.state==='downed'){const E=k51();E.blood.push({x:s.x,y:s.y,t:0,big:false,a:Math.random()*TAU})}}}
@@ -128,9 +137,9 @@ SVG.k51flag='<svg viewBox="0 0 24 24"><path d="M6 22V3" stroke="#c8ccd2" stroke-
  const set=(id,label,cd,off,hot)=>{const el=$(id);const sp=el.querySelector('span');if(sp.textContent!==label)sp.textContent=label;el.querySelector('.cd').style.setProperty('--cd',clamp(cd,0,1).toFixed(3));el.classList.toggle('off',!!off);el.classList.toggle('hot',!!hot)};
  set('b3',Y.ch.pow.name,Y.powCd/KN.dashCd,Y.powCd>0||!!Y.carry,Y.powCd<=0&&!Y.carry);
  set('b5',Y.k51rage>0?'Ярость '+Math.ceil(Y.k51rage):Y.ch.pow2.name,(Y.powCd2||0)/KN.rageCd,(Y.powCd2||0)>0,!((Y.powCd2||0)>0));
- const nf=G.k51?k51NextFlag():K51_FLAGS[0];set('b6',Y.k51plant?'Втыкаю…':nf?'Моё! · '+(nf.id==='speed'?'скорость':'усталость'):'Моё! · нет',(Y.powCd3||0)/KN.flagCd,(Y.powCd3||0)>0||!nf||!!Y.carry,!((Y.powCd3||0)>0)&&!!nf&&!Y.carry)}}
+ const nf=G.k51?k51NextFlag():K51_FLAGS[0];set('b6',Y.k51plant?'Втыкаю…':nf?'Моё! · '+(K51_FLAG_SHORT[nf.id]||nf.name):'Моё! · нет',(Y.powCd3||0)/KN.flagCd,(Y.powCd3||0)>0||!nf||!!Y.carry,!((Y.powCd3||0)>0)&&!!nf&&!Y.carry)}}
 {const _ks=v31KillerStatus;v31KillerStatus=function(Y){if(isKnight(Y)){const E=G.k51||{flags:[],lock:{}};const p=[];if(Y.k51plant)p.push('Втыкаю флаг '+Math.ceil(WW51.KNIGHT.flagPlant-Y.k51plant.t)+' с');if(Y.k51rage>0)p.push('Ярость '+Math.ceil(Y.k51rage)+' с');
-  p.push('Флаги '+E.flags.length+'/'+Math.min(WW51.KNIGHT.flagMax,K51_FLAGS.length));for(const id in E.lock)if(E.lock[id]>0)p.push((id==='speed'?'скорость':'усталость')+' сломан: '+Math.ceil(E.lock[id])+' с');return p.join(' · ')}return _ks(Y)}}
+  p.push('Флаги '+E.flags.length+'/'+Math.min(WW51.KNIGHT.flagMax,K51_FLAGS.length));for(const id in E.lock)if(E.lock[id]>0)p.push((K51_FLAG_SHORT[id]||id)+' сломан: '+Math.ceil(E.lock[id])+' с');return p.join(' · ')}return _ks(Y)}}
 /* ---------- HUD: the King task line ---------- */
 {const _dh=drawHUD;drawHUD=function(V){_dh.apply(this,arguments);try{if(!G||!G.k51||G.role!=='s')return;const T=G.k51.tasks.find(t=>t.s===G.you);if(!T)return;const c=ctx;
  const txt=(T.done?'✓ ':T.fail?'✗ ':'')+'Задание Короля: '+T.name+(T.id==='torches'&&!T.done?' ('+T.lit.length+'/3)':'')+(T.id==='goblet'&&T.goblet&&!T.done?' · кубок у тебя':'');
