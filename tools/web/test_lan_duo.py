@@ -17,17 +17,22 @@ def e(w,x):
     try: return w.ev(x)
     except Exception as z: return '!!'+str(z)[:200]
 def pick(w,kid):
-    e(w,'(()=>{if(!ZK.S.unl.k.includes("%s"))ZK.S.unl.k.push("%s");ZK.S.sel.k="%s"})()'% (kid,kid,kid))
+    # native ev() is an expression (no function/arrow). Unlock then select.
+    e(w,'ZK.S.unl.k.indexOf("%s")<0 && ZK.S.unl.k.push("%s")'%(kid,kid))
+    return e(w,'ZK.S.sel.k="%s"'%kid)
+
 pa,A=boot(7821,'HostA'); pb,B=boot(7822,'ClientB')
 res={}
 for w in (A,B): e(w,'lanOpen()'); e(w,'LAN.cfg.pref="k"')
-pick(A,'knight'); pick(B,'chorist')
+res['pickA']=pick(A,'knight'); res['pickB']=pick(B,'chorist')
 e(A,'LAN.cfg.team="2v6"'); e(A,'LAN.cfg.map="%s"'%MAP); e(A,'lanHostOpen()'); A.wait(30)
 e(B,'lanJoin("127.0.0.1")')
 for i in range(30):
     A.wait(10); B.wait(10)
     if e(A,'lanPeerList().length')==2: break
-e(A,'lanChoiceChanged()'); e(B,'lanChoiceChanged()'); A.wait(20); B.wait(20)
+# re-apply after the lobby dropdown is filled, then notify
+res['pickA2']=pick(A,'knight'); res['pickB2']=pick(B,'chorist')
+e(A,'lanChoiceChanged()'); e(B,'lanChoiceChanged()'); A.wait(30); B.wait(30)
 res['lobby']=e(A,'JSON.stringify(LAN.lobby.players.map(p51LanP))')
 os.makedirs(R+'/shots/p51',exist_ok=True)
 A.skshot(R+'/shots/p51/lan_duo_lobby_host.png'); B.skshot(R+'/shots/p51/lan_duo_lobby_client.png')
@@ -40,11 +45,16 @@ res['clientInMatch']=e(B,'LAN.inMatch'); res['clientRole']=e(B,'LAN.myRole'); re
 res['hostKillers']=e(A,'ZK.G&&JSON.stringify(ZK.G.killers.map(p51LanK))')
 A.wait(150); B.wait(150)
 res['clientT']=e(B,'ZK.G&&ZK.G.t'); res['clientYouKind']=e(B,'ZK.G&&ZK.G.you&&ZK.G.you.kind')
-PLANT='(()=>{const k=ZK.G.killers.find(x=>x.ch&&x.ch.id==="knight")||ZK.G.you;const E=k51();E.flags.length=0;E.flags.push({type:"speed",x:k.x-80,y:k.y,t:0,brk:0,by:k});E.flags.push({type:"hit",x:k.x+80,y:k.y,t:0,brk:0,by:k});E.flags.push({type:"cd",x:k.x,y:k.y+80,t:0,brk:0,by:k});return E.flags.length})()'
-res['plant']=e(A,PLANT)
+# native ev has no assignment / function / arrow — only push()
+res['hostKid']=e(A,'ZK.G.you&&ZK.G.you.ch&&ZK.G.you.ch.id')
+res['plant']=[]
+for typ,dx,dy in (('speed',-80,0),('hit',80,0),('cd',0,80)):
+    res['plant'].append(e(A,'k51().flags.push({type:"%s",x:ZK.G.you.x+(%d),y:ZK.G.you.y+(%d),t:0,brk:0,by:ZK.G.you})'%(typ,dx,dy)))
 A.wait(40); B.wait(40)
 res['clientFlags']=e(B,'ZK.G&&ZK.G.k51?ZK.G.k51.flags.length:-1')
-res['clientFlagTypes']=e(B,'ZK.G&&ZK.G.k51?ZK.G.k51.flags.map(f=>f.type).sort().join(","):""')
+res['clientFlag0']=e(B,'ZK.G&&ZK.G.k51&&ZK.G.k51.flags[0]&&ZK.G.k51.flags[0].type')
+res['clientFlag1']=e(B,'ZK.G&&ZK.G.k51&&ZK.G.k51.flags[1]&&ZK.G.k51.flags[1].type')
+res['clientFlag2']=e(B,'ZK.G&&ZK.G.k51&&ZK.G.k51.flags[2]&&ZK.G.k51.flags[2].type')
 res['errA']=A.stats().get('errors'); res['errB']=B.stats().get('errors')
 A.skshot(R+'/shots/p51/lan_duo_host.png'); B.skshot(R+'/shots/p51/lan_duo_client.png')
 A.quit(); B.quit(); pa.wait(20); pb.wait(20)
