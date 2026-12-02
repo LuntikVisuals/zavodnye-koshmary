@@ -10,7 +10,7 @@ namespace WW.Gfx
 {
     public class GfxWorld : MonoBehaviour
     {
-        public static GfxWorld I; public static bool Enabled = true; public static string Art = "";
+        public static GfxWorld I; public static bool Enabled = true; public static string Art = ""; public static string Maps = "pizza";
         public bool Active { get; private set; }
         public int WorldCid { get; private set; }
         Camera cam; UniversalAdditionalCameraData camData; Volume vol; Vignette vig; FilmGrain grain; Bloom bloom; ColorAdjustments cadj; ChromaticAberration chrom;
@@ -29,7 +29,8 @@ namespace WW.Gfx
             I.root = new GameObject("world").transform; I.root.SetParent(go.transform, false); I.root.gameObject.SetActive(false);
             I.BuildVolume(); I.L = new GfxLight();
             I.props = new GfxProps(I.root); I.chars = new GfxChars(I.root); I.fx = new GfxFx(I.root);
-            Debug.Log("WW_GFX create pipeline=" + (GraphicsSettings.currentRenderPipeline != null ? GraphicsSettings.currentRenderPipeline.name : "none"));
+            if (!string.IsNullOrEmpty(Art)) I.chars.Preload(Art);
+            Debug.Log("WW_GFX create pipeline=" + (GraphicsSettings.currentRenderPipeline != null ? GraphicsSettings.currentRenderPipeline.name : "none") + " art=" + Art + " maps=" + Maps);
         }
 
         void BuildVolume()
@@ -66,8 +67,33 @@ namespace WW.Gfx
         }
         bool pendingLight;
         // the light buffer is drawn outside the Skia GPU section (Skia shares the GL context; Unity's state cache is valid again here)
+        public static string DiscoverArt()
+        {
+            var ta = Resources.LoadAll<TextAsset>("gfx/chars");
+            var ids = new List<string>(ta.Length);
+            foreach (var t in ta) ids.Add(t.name);
+            ids.Sort();
+            return string.Join(",", ids);
+        }
+        // build the map during the killer intro (loadMap sets window.__gfxWarm) so the first gameplay frame is not a hitch
+        public void TryWarm()
+        {
+            if (!Enabled) return;
+            var w = GfxJs.Global("__gfxWarm");
+            if (w.IsUndef || !(w.IsObj || w.IsStr)) return;
+            try
+            {
+                string id = w.IsStr ? R.ToStr(w) : GfxJs.Str(w, "id");
+                int ver = w.IsStr ? mapVer : (int)GfxJs.Num(w, "ver");
+                if (string.IsNullOrEmpty(id)) return;
+                if (map != null && mapId == id && mapVer == ver) return;
+                RebuildMap(); mapVer = ver;
+            }
+            catch (Exception e) { Debug.LogWarning("WW_GFX warm " + e.Message); }
+        }
         void LateUpdate()
         {
+            TryWarm();
             if (!Active || !pendingLight) return; pendingLight = false;
             L.Render(cam, mainL, mainR, mainK);
             if (Dbg.Contains("dumplight")) { dumpedL = true; var prev = RenderTexture.active; RenderTexture.active = L.rt; var t2 = new Texture2D(L.rt.width, L.rt.height, TextureFormat.RGBAFloat, false); t2.ReadPixels(new Rect(0, 0, L.rt.width, L.rt.height), 0, 0); t2.Apply(); Debug.Log("WW_GFX px dbg=" + Shader.GetGlobalFloat("_WWLightDbg") + " c=" + t2.GetPixel(L.rt.width / 2, L.rt.height / 2) + " c2=" + t2.GetPixel(L.rt.width / 2 + 20, L.rt.height / 2 + 20) + " c3=" + t2.GetPixel(L.rt.width / 2 - 40, L.rt.height / 2 - 40)); RenderTexture.active = prev;  Debug.Log("WW_GFX dumped light " + L.Dbg() + " " + L.count + " amb=" + L.ambient); }
@@ -80,12 +106,13 @@ namespace WW.Gfx
         void RebuildMap()
         {
             if (map != null && map.root != null) Destroy(map.root.gameObject);
-            map = GfxMap.Load(GfxJs.Call("__gfxMap")); mapId = map.id; map.Build(root);
-            props.Build(map); fx.Reset(map);
+            map = GfxMap.Load(GfxJs.Call("__gfxMap")); mapId = map.id;
+            if (map.full) { map.Build(root); props.Build(map); }
+            fx.Reset(map);
             expTex = new Texture2D(map.MW * EX, map.MH * EX, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp };
             expPix = new Color32[map.MW * map.MH * EX * EX]; expF = new float[expPix.Length]; expT = new float[expPix.Length]; expPrev = null;
             L.SetMap(map); L.expTex = expTex;
-            Debug.Log("WW_GFX map " + mapId + " " + map.MW + "x" + map.MH);
+            Debug.Log("WW_GFX map " + mapId + " " + map.MW + "x" + map.MH + (map.full ? " full" : " fallback"));
         }
         double N() => pk[pi++];
         float F() => (float)pk[pi++];

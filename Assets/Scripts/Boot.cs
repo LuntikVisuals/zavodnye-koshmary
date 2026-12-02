@@ -51,7 +51,7 @@ namespace WW
             var sh = Resources.Load<Shader>("WWComposite"); mat = new Material(sh);
             var cam = Camera.main; if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(8, 4, 10, 255); }
             BuildOverlay();
-            WW.Gfx.GfxWorld.Enabled = !Has("-nogfx"); WW.Gfx.GfxWorld.Art = Arg("-gfxart") ?? "marina,artem,lida,gleb,ksenia,pavel,rosa,cassidy,chorist,huntsman"; WW.Gfx.GfxQuality.Parse(Arg("-gfxq"));
+            WW.Gfx.GfxWorld.Enabled = !Has("-nogfx"); WW.Gfx.GfxWorld.Art = Arg("-gfxart") ?? WW.Gfx.GfxWorld.DiscoverArt(); WW.Gfx.GfxWorld.Maps = Arg("-gfxmaps") ?? "pizza"; WW.Gfx.GfxQuality.Parse(Arg("-gfxq"));
             WW.Gfx.GfxWorld.Create(cam);
             WWAudio.Rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
             var al = FindObjectOfType<AudioListener>(); if (al == null) (cam != null ? cam.gameObject : gameObject).AddComponent<AudioListener>();
@@ -123,7 +123,7 @@ namespace WW
             {
                 Realm.Init();
                 Realm.G("__WWHost", HostJs.Create());
-                Realm.G("__gfxWant", WW.Gfx.GfxWorld.Enabled ? V.True : V.False); Realm.G("__gfxArt", WW.Gfx.GfxWorld.Art);
+                Realm.G("__gfxWant", WW.Gfx.GfxWorld.Enabled ? V.True : V.False); Realm.G("__gfxArt", WW.Gfx.GfxWorld.Art); Realm.G("__gfxMaps", WW.Gfx.GfxWorld.Maps);
                 Realm.EvalHook = NativeEval.Eval;
                 Realm.UnhandledRejection = m => Host.Log(2, "Uncaught (in promise) " + m);
                 var html = Host.ReadFile("index.html");

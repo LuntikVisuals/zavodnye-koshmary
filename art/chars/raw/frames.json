@@ -5,6 +5,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -15,7 +16,8 @@
    "skin": "#e8bf9c",
    "hair": "#4a2616",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "artem": {
   "kind": "s",
@@ -23,6 +25,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -33,7 +36,8 @@
    "skin": "#c98d62",
    "hair": "#1b1310",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "lida": {
   "kind": "s",
@@ -41,6 +45,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -51,7 +56,8 @@
    "skin": "#f0cdb0",
    "hair": "#8a6a40",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "gleb": {
   "kind": "s",
@@ -59,6 +65,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -69,7 +76,8 @@
    "skin": "#d9b08f",
    "hair": "#2a1e14",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "ksenia": {
   "kind": "s",
@@ -77,6 +85,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -87,7 +96,8 @@
    "skin": "#efc8a8",
    "hair": "#1a1212",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "pavel": {
   "kind": "s",
@@ -95,6 +105,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -105,7 +116,8 @@
    "skin": "#d8a888",
    "hair": "#9a9a9a",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "rosa": {
   "kind": "s",
@@ -113,6 +125,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -123,7 +136,8 @@
    "skin": "#c58e64",
    "hair": "#2a1810",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "cassidy": {
   "kind": "s",
@@ -131,6 +145,7 @@
   "scale": 6,
   "anims": [
    "downed",
+   "hurt",
    "idle",
    "run",
    "walk"
@@ -141,15 +156,18 @@
    "skin": "#f1c9a6",
    "hair": "#c0602a",
    "eye": null
-  }
+  },
+  "skin": null
  },
  "chorist": {
   "kind": "k",
   "frame": 448,
   "scale": 6,
   "anims": [
+   "ability",
    "attack",
    "idle",
+   "kill",
    "stun",
    "walk"
   ],
@@ -159,15 +177,18 @@
    "skin": null,
    "hair": null,
    "eye": "#fff2a0"
-  }
+  },
+  "skin": null
  },
  "huntsman": {
   "kind": "k",
   "frame": 448,
   "scale": 6,
   "anims": [
+   "ability",
    "attack",
    "idle",
+   "kill",
    "stun",
    "walk"
   ],
@@ -177,6 +198,6580 @@
    "skin": null,
    "hair": null,
    "eye": "#ffb020"
-  }
+  },
+  "skin": null
+ },
+ "priest": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#15151a",
+   "col2": "#f2f0e8",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#6f93b8"
+  },
+  "skin": null
+ },
+ "musashi": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2a2a3a",
+   "col2": "#8a6a44",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#2a1a12"
+  },
+  "skin": null
+ },
+ "pierre": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#ecebe4",
+   "col2": "#c8323a",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": null
+  },
+  "skin": null
+ },
+ "arthur": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a4a5c",
+   "col2": "#c8a052",
+   "skin": "#e6c2a2",
+   "hair": "#e8d088",
+   "eye": "#9fd0ff"
+  },
+  "skin": null
+ },
+ "jason": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3d4230",
+   "col2": "#5a4a36",
+   "skin": "#c9b49a",
+   "hair": "#2a2018",
+   "eye": "#dfe8ff"
+  },
+  "skin": null
+ },
+ "announcer": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2c3036",
+   "col2": "#a8905a",
+   "skin": null,
+   "hair": null,
+   "eye": "#c8ff4a"
+  },
+  "skin": null
+ },
+ "midnight": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#d8cfb8",
+   "col2": "#1c1824",
+   "skin": null,
+   "hair": null,
+   "eye": "#7fd8ff"
+  },
+  "skin": null
+ },
+ "moloch": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#464a42",
+   "col2": "#d4a52a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff3a2a"
+  },
+  "skin": null
+ },
+ "springtrap": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7f7a3a",
+   "col2": "#4e4a22",
+   "skin": null,
+   "hair": null,
+   "eye": "#e8e6d0"
+  },
+  "skin": null
+ },
+ "freddy": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6e4424",
+   "col2": "#c49a6c",
+   "skin": null,
+   "hair": null,
+   "eye": "#a8d8ff"
+  },
+  "skin": null
+ },
+ "hippo86": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6b7f9c",
+   "col2": "#e9b3bd",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": null
+ },
+ "catdog": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8a5e36",
+   "col2": "#4d4b58",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffcf4a"
+  },
+  "skin": null
+ },
+ "spinner": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3b3444",
+   "col2": "#cdc4dc",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff4ad0"
+  },
+  "skin": null
+ },
+ "grimy": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#e0761c",
+   "col2": "#4b3520",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe6a0"
+  },
+  "skin": null
+ },
+ "dolly": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#ecdfd2",
+   "col2": "#6c2638",
+   "skin": null,
+   "hair": null,
+   "eye": "#bfe8ff"
+  },
+  "skin": null
+ },
+ "ryuk": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1c1c26",
+   "col2": "#3a2c48",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#ffd23a"
+  },
+  "skin": null
+ },
+ "michael": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2a3038",
+   "col2": "#e9e6dc",
+   "skin": null,
+   "hair": null,
+   "eye": "#d8dce4"
+  },
+  "skin": null
+ },
+ "ennard": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a3e48",
+   "col2": "#e8e4e0",
+   "skin": null,
+   "hair": null,
+   "eye": "#8ad8ff"
+  },
+  "skin": null
+ },
+ "mikami": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#23262e",
+   "col2": "#e8e8ea",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#d8e4ff"
+  },
+  "skin": null
+ },
+ "krik": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#121216",
+   "col2": "#ecebe6",
+   "skin": null,
+   "hair": null,
+   "eye": "#e8e8e8"
+  },
+  "skin": null
+ },
+ "suzuya": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2a2a30",
+   "col2": "#e8e0e8",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#c8282a"
+  },
+  "skin": null
+ },
+ "e001": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7a7e84",
+   "col2": "#3a3e44",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd890"
+  },
+  "skin": null
+ },
+ "jester": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6a3a8a",
+   "col2": "#e0b040",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#ffd890"
+  },
+  "skin": null
+ },
+ "echo": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c8ccd8",
+   "col2": "#2a2a3a",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": null
+ },
+ "drowned": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a5a5e",
+   "col2": "#b8743a",
+   "skin": "#6a8a7a",
+   "hair": null,
+   "eye": "#7fffe0"
+  },
+  "skin": null
+ },
+ "jasonk": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3d4230",
+   "col2": "#e8e4d8",
+   "skin": null,
+   "hair": null,
+   "eye": "#dfe8ff"
+  },
+  "skin": null
+ },
+ "marina__ms_marina": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#324963",
+   "col2": "#b4b684",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": null
+  },
+  "skin": "ms_marina"
+ },
+ "marina__s_marina_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a69a0",
+   "col2": "#ffd84a",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_marina_carn"
+ },
+ "marina__s_marina_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#212c39",
+   "col2": "#886830",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_marina_shadow"
+ },
+ "artem__ms_artem": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#562224",
+   "col2": "#91ead4",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": null
+  },
+  "skin": "ms_artem"
+ },
+ "artem__s_artem_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a5315a",
+   "col2": "#3ad8c8",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_artem_carn"
+ },
+ "artem__s_artem_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a1919",
+   "col2": "#848488",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_artem_shadow"
+ },
+ "lida__ms_lida": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#354c62",
+   "col2": "#ea767e",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": null
+  },
+  "skin": "ms_lida"
+ },
+ "lida__s_lida_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#336ea4",
+   "col2": "#ffd84a",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_lida_carn"
+ },
+ "lida__s_lida_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1a303c",
+   "col2": "#843b3d",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_lida_shadow"
+ },
+ "gleb__ms_gleb": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2d2420",
+   "col2": "#956536",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": null
+  },
+  "skin": "ms_gleb"
+ },
+ "gleb__s_gleb_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7f335e",
+   "col2": "#3ad8c8",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_gleb_carn"
+ },
+ "gleb__s_gleb_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#191a1c",
+   "col2": "#373b40",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_gleb_shadow"
+ },
+ "ksenia__ms_ksenia": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3c384f",
+   "col2": "#c8d6dc",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": null
+  },
+  "skin": "ms_ksenia"
+ },
+ "ksenia__s_ksenia_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#415d93",
+   "col2": "#ffd84a",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_ksenia_carn"
+ },
+ "ksenia__s_ksenia_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#27212d",
+   "col2": "#807c80",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_ksenia_shadow"
+ },
+ "pavel__ms_pavel": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1e2641",
+   "col2": "#e1b837",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": null
+  },
+  "skin": "ms_pavel"
+ },
+ "pavel__s_pavel_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7e356b",
+   "col2": "#3ad8c8",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_pavel_carn"
+ },
+ "pavel__s_pavel_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#181c28",
+   "col2": "#7d6934",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_pavel_shadow"
+ },
+ "rosa__ms_rosa": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#334b4c",
+   "col2": "#f78c50",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": null
+  },
+  "skin": "ms_rosa"
+ },
+ "rosa__s_rosa_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#35739d",
+   "col2": "#ffd84a",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_rosa_carn"
+ },
+ "rosa__s_rosa_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1c3436",
+   "col2": "#90793d",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_rosa_shadow"
+ },
+ "cassidy__ms_cassidy": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#472748",
+   "col2": "#efb953",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": null
+  },
+  "skin": "ms_cassidy"
+ },
+ "cassidy__s_cassidy_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#91337a",
+   "col2": "#3ad8c8",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_cassidy_carn"
+ },
+ "cassidy__s_cassidy_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#291a35",
+   "col2": "#897851",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_cassidy_shadow"
+ },
+ "priest__ms_priest": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1c1a19",
+   "col2": "#f8ecc8",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#6f93b8"
+  },
+  "skin": "ms_priest"
+ },
+ "priest__s_priest_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#772958",
+   "col2": "#3ad8c8",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_priest_carn"
+ },
+ "priest__s_priest_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#121216",
+   "col2": "#919094",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_priest_shadow"
+ },
+ "musashi__ms_musashi": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#242734",
+   "col2": "#b0a398",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#2a1a12"
+  },
+  "skin": "ms_musashi"
+ },
+ "musashi__s_musashi_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#813366",
+   "col2": "#3ad8c8",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_musashi_carn"
+ },
+ "musashi__s_musashi_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1a1a23",
+   "col2": "#5d4d42",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_musashi_shadow"
+ },
+ "pierre__ms_pierre": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a59ea2",
+   "col2": "#e15a81",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": null
+  },
+  "skin": "ms_pierre"
+ },
+ "pierre__s_pierre_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8aadd5",
+   "col2": "#ffd84a",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_pierre_carn"
+ },
+ "pierre__s_pierre_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#686867",
+   "col2": "#7c313d",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_pierre_shadow"
+ },
+ "arthur__ms_arthur": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2d3e56",
+   "col2": "#a7aba0",
+   "skin": "#e6c2a2",
+   "hair": "#e8d088",
+   "eye": "#9fd0ff"
+  },
+  "skin": "ms_arthur"
+ },
+ "arthur__s_arthur_carn": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#884175",
+   "col2": "#3ad8c8",
+   "skin": "#e6c2a2",
+   "hair": "#e8d088",
+   "eye": "#ffe14a"
+  },
+  "skin": "s_arthur_carn"
+ },
+ "arthur__s_arthur_shadow": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#212731",
+   "col2": "#7c6849",
+   "skin": "#e6c2a2",
+   "hair": "#e8d088",
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_arthur_shadow"
+ },
+ "jason__ms_jason": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2d3127",
+   "col2": "#706090",
+   "skin": "#c9b49a",
+   "hair": "#2a2018",
+   "eye": "#dfe8ff"
+  },
+  "skin": "ms_jason"
+ },
+ "chorist__ms_chorist": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3c2b4d",
+   "col2": "#d0b3dd",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff2a0"
+  },
+  "skin": "ms_chorist"
+ },
+ "chorist__s_chorist_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#913a75",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_chorist_carn"
+ },
+ "chorist__s_chorist_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#292131",
+   "col2": "#878281",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_chorist_shadow"
+ },
+ "huntsman__ms_huntsman": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#423e2a",
+   "col2": "#859652",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffb020"
+  },
+  "skin": "ms_huntsman"
+ },
+ "huntsman__s_huntsman_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#486385",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_huntsman_carn"
+ },
+ "huntsman__s_huntsman_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2e2620",
+   "col2": "#5d4539",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_huntsman_shadow"
+ },
+ "announcer__ms_announcer": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#222a28",
+   "col2": "#8cc261",
+   "skin": null,
+   "hair": null,
+   "eye": "#c8ff4a"
+  },
+  "skin": "ms_announcer"
+ },
+ "announcer__s_announcer_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#823664",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_announcer_carn"
+ },
+ "announcer__s_announcer_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1b1d22",
+   "col2": "#6c604d",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_announcer_shadow"
+ },
+ "midnight__ms_midnight": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8f897d",
+   "col2": "#383d87",
+   "skin": null,
+   "hair": null,
+   "eye": "#7fd8ff"
+  },
+  "skin": "ms_midnight"
+ },
+ "midnight__s_midnight_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#81a0c1",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_midnight_carn"
+ },
+ "midnight__s_midnight_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#605c56",
+   "col2": "#262432",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_midnight_shadow"
+ },
+ "moloch__ms_moloch": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3c342d",
+   "col2": "#e77c23",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff3a2a"
+  },
+  "skin": "ms_moloch"
+ },
+ "moloch__s_moloch_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8e416a",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_moloch_carn"
+ },
+ "moloch__s_moloch_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#262726",
+   "col2": "#826b35",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_moloch_shadow"
+ },
+ "springtrap__ms_springtrap": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5c5b2d",
+   "col2": "#778e3b",
+   "skin": null,
+   "hair": null,
+   "eye": "#e8e6d0"
+  },
+  "skin": "ms_springtrap"
+ },
+ "springtrap__s_springtrap_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#597a88",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_springtrap_carn"
+ },
+ "springtrap__s_springtrap_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3c3a23",
+   "col2": "#3f3d31",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_springtrap_shadow"
+ },
+ "freddy__ms_freddy": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#56351a",
+   "col2": "#dfab58",
+   "skin": null,
+   "hair": null,
+   "eye": "#a8d8ff"
+  },
+  "skin": "ms_freddy"
+ },
+ "freddy__s_freddy_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a03f5c",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_freddy_carn"
+ },
+ "freddy__s_freddy_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#36251a",
+   "col2": "#7a6556",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_freddy_shadow"
+ },
+ "hippo86__ms_hippo86": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4d6170",
+   "col2": "#a9c0b0",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "ms_hippo86"
+ },
+ "hippo86__s_hippo86_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#507cb4",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_hippo86_carn"
+ },
+ "hippo86__s_hippo86_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#343c4a",
+   "col2": "#8d727f",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_hippo86_shadow"
+ },
+ "catdog__ms_catdog": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#664333",
+   "col2": "#8859a3",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffcf4a"
+  },
+  "skin": "ms_catdog"
+ },
+ "catdog__s_catdog_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#ac4a64",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_catdog_carn"
+ },
+ "catdog__s_catdog_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#412f22",
+   "col2": "#3f3e4c",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_catdog_shadow"
+ },
+ "spinner__ms_spinner": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#322d3a",
+   "col2": "#d9d4ec",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff4ad0"
+  },
+  "skin": "ms_spinner"
+ },
+ "spinner__s_spinner_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a5b8d",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_spinner_carn"
+ },
+ "spinner__s_spinner_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#211e27",
+   "col2": "#7f7a8e",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_spinner_shadow"
+ },
+ "grimy__ms_grimy": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#995b18",
+   "col2": "#6f9033",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe6a0"
+  },
+  "skin": "ms_grimy"
+ },
+ "grimy__s_grimy_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#d35559",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_grimy_carn"
+ },
+ "grimy__s_grimy_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#633917",
+   "col2": "#3e3330",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_grimy_shadow"
+ },
+ "dolly__ms_dolly": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#aea09b",
+   "col2": "#ae6f84",
+   "skin": null,
+   "hair": null,
+   "eye": "#bfe8ff"
+  },
+  "skin": "ms_dolly"
+ },
+ "dolly__s_dolly_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8aa7cd",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_dolly_carn"
+ },
+ "dolly__s_dolly_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#686360",
+   "col2": "#4e2b3c",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_dolly_shadow"
+ },
+ "ryuk__ms_ryuk": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#19161e",
+   "col2": "#933249",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#ffd23a"
+  },
+  "skin": "ms_ryuk"
+ },
+ "ryuk__s_ryuk_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7b2d5d",
+   "col2": "#3ad8c8",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_ryuk_carn"
+ },
+ "ryuk__s_ryuk_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#15151b",
+   "col2": "#352e44",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_ryuk_shadow"
+ },
+ "michael__ms_michael": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#23282e",
+   "col2": "#dadada",
+   "skin": null,
+   "hair": null,
+   "eye": "#d8dce4"
+  },
+  "skin": "ms_michael"
+ },
+ "michael__s_michael_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#335987",
+   "col2": "#ffd84a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_michael_carn"
+ },
+ "michael__s_michael_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1a1d22",
+   "col2": "#8d8b8e",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_michael_shadow"
+ },
+ "ennard__ms_ennard": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2e2f3a",
+   "col2": "#f2adc3",
+   "skin": null,
+   "hair": null,
+   "eye": "#8ad8ff"
+  },
+  "skin": "ms_ennard"
+ },
+ "ennard__s_ennard_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#883c6c",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_ennard_carn"
+ },
+ "ennard__s_ennard_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#212229",
+   "col2": "#8c8a90",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_ennard_shadow"
+ },
+ "mikami__ms_mikami": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1c1e24",
+   "col2": "#e8e8ea",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#d8e4ff"
+  },
+  "skin": "ms_mikami"
+ },
+ "mikami__s_mikami_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#305483",
+   "col2": "#ffd84a",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_mikami_carn"
+ },
+ "mikami__s_mikami_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#18191e",
+   "col2": "#8c8c95",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_mikami_shadow"
+ },
+ "krik__ms_krik": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#15151a",
+   "col2": "#f5aaa7",
+   "skin": null,
+   "hair": null,
+   "eye": "#e8e8e8"
+  },
+  "skin": "ms_krik"
+ },
+ "krik__s_krik_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#762856",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_krik_carn"
+ },
+ "krik__s_krik_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#111115",
+   "col2": "#8e8e93",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_krik_shadow"
+ },
+ "suzuya__ms_suzuya": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#2a222a",
+   "col2": "#f2b2cf",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#c8282a"
+  },
+  "skin": "ms_suzuya"
+ },
+ "suzuya__s_suzuya_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#335684",
+   "col2": "#ffd84a",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_suzuya_carn"
+ },
+ "suzuya__s_suzuya_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#1a1a1f",
+   "col2": "#8c8894",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_suzuya_shadow"
+ },
+ "e001__ms_e001": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5b5559",
+   "col2": "#933c40",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd890"
+  },
+  "skin": "ms_e001"
+ },
+ "e001__s_e001_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a55987",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_e001_carn"
+ },
+ "e001__s_e001_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a3c41",
+   "col2": "#353742",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_e001_shadow"
+ },
+ "jester__ms_jester": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#522c6a",
+   "col2": "#eebe40",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#ffd890"
+  },
+  "skin": "ms_jester"
+ },
+ "jester__s_jester_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#505dac",
+   "col2": "#ffd84a",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_jester_carn"
+ },
+ "jester__s_jester_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#342143",
+   "col2": "#887040",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_jester_shadow"
+ },
+ "echo__ms_echo": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8d919d",
+   "col2": "#5f8093",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "ms_echo"
+ },
+ "echo__s_echo_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c87cad",
+   "col2": "#3ad8c8",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_echo_carn"
+ },
+ "echo__s_echo_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5a5b62",
+   "col2": "#2d2d3d",
+   "skin": null,
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_echo_shadow"
+ },
+ "drowned__ms_drowned": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#29444a",
+   "col2": "#7fb381",
+   "skin": "#6a8a7a",
+   "hair": null,
+   "eye": "#7fffe0"
+  },
+  "skin": "ms_drowned"
+ },
+ "drowned__s_drowned_carn": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3a6c98",
+   "col2": "#ffd84a",
+   "skin": "#6a8a7a",
+   "hair": null,
+   "eye": "#ffe14a"
+  },
+  "skin": "s_drowned_carn"
+ },
+ "drowned__s_drowned_shadow": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#212e32",
+   "col2": "#74523d",
+   "skin": "#6a8a7a",
+   "hair": null,
+   "eye": "#b0b0ff"
+  },
+  "skin": "s_drowned_shadow"
+ },
+ "artem__p_artem_gear": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7a4326",
+   "col2": "#d8b060",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#ffd27a"
+  },
+  "skin": "p_artem_gear"
+ },
+ "chorist__p_chorist_gear": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#664c41",
+   "col2": "#d8b060",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd27a"
+  },
+  "skin": "p_chorist_gear"
+ },
+ "lida__p_lida_gear": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#565c4d",
+   "col2": "#d8b060",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#ffd27a"
+  },
+  "skin": "p_lida_gear"
+ },
+ "moloch__p_moloch_gear": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#635335",
+   "col2": "#d8b060",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd27a"
+  },
+  "skin": "p_moloch_gear"
+ },
+ "springtrap__p_springtrap_gear": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7c6831",
+   "col2": "#d8b060",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd27a"
+  },
+  "skin": "p_springtrap_gear"
+ },
+ "freddy__p_freddy_gear": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#755027",
+   "col2": "#d8b060",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd27a"
+  },
+  "skin": "p_freddy_gear"
+ },
+ "midnight__p_midnight_gear": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a48f6a",
+   "col2": "#d8b060",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd27a"
+  },
+  "skin": "p_midnight_gear"
+ },
+ "ksenia__p_ksenia_gear": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#644c3c",
+   "col2": "#d8b060",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#ffd27a"
+  },
+  "skin": "p_ksenia_gear"
+ },
+ "huntsman__p_huntsman_gear": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6c512e",
+   "col2": "#d8b060",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd27a"
+  },
+  "skin": "p_huntsman_gear"
+ },
+ "marina__p_marina_gear": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5d584a",
+   "col2": "#d8b060",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#ffd27a"
+  },
+  "skin": "p_marina_gear"
+ },
+ "freddy__e_freddy_pumpkin": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c8641a",
+   "col2": "#3a2a10",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffb020"
+  },
+  "skin": "e_freddy_pumpkin"
+ },
+ "springtrap__e_springtrap_pumpkin": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c8641a",
+   "col2": "#3a2a10",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffb020"
+  },
+  "skin": "e_springtrap_pumpkin"
+ },
+ "musashi__p2_musashi_ronin": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#202439",
+   "col2": "#b8242a",
+   "skin": "#d2a47e",
+   "hair": "#0e0c12",
+   "eye": "#ff5a4a"
+  },
+  "skin": "p2_musashi_ronin"
+ },
+ "musashi__p2_musashi_sumi": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1e1e22",
+   "col2": "#f0ece0",
+   "skin": "#dfcab6",
+   "hair": "#0c0c0c",
+   "eye": "#f0ece0"
+  },
+  "skin": "p2_musashi_sumi"
+ },
+ "marina__p2_marina_sakura": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9f8ba0",
+   "col2": "#fff0f4",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#ff7aa8"
+  },
+  "skin": "p2_marina_sakura"
+ },
+ "artem__p2_artem_ronin": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#382331",
+   "col2": "#b8242a",
+   "skin": "#c98d62",
+   "hair": "#110e10",
+   "eye": "#ff5a4a"
+  },
+  "skin": "p2_artem_ronin"
+ },
+ "lida__p2_lida_sakura": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9890a4",
+   "col2": "#fff0f4",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#ff7aa8"
+  },
+  "skin": "p2_lida_sakura"
+ },
+ "ksenia__p2_ksenia_sumi": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#262228",
+   "col2": "#f0ece0",
+   "skin": "#ebd9c7",
+   "hair": "#0c0c0c",
+   "eye": "#f0ece0"
+  },
+  "skin": "p2_ksenia_sumi"
+ },
+ "springtrap__p2_springtrap_oni": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#863824",
+   "col2": "#1a0a0a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd23a"
+  },
+  "skin": "p2_springtrap_oni"
+ },
+ "freddy__p2_freddy_oni": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#80251c",
+   "col2": "#1a0a0a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd23a"
+  },
+  "skin": "p2_freddy_oni"
+ },
+ "huntsman__p2_huntsman_ronin": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2f2d36",
+   "col2": "#b8242a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff5a4a"
+  },
+  "skin": "p2_huntsman_ronin"
+ },
+ "springtrap__x_springtrap_arima": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#cfcdc6",
+   "col2": "#3a3a40",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff3a3a"
+  },
+  "skin": "x_springtrap_arima"
+ },
+ "echo__x_echo_puppet": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#f0ece4",
+   "col2": "#141218",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffffff"
+  },
+  "skin": "x_echo_puppet"
+ },
+ "jason__x_jason_water": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2a4a44",
+   "col2": "#3a6a5a",
+   "skin": "#8aa898",
+   "hair": "#2a2018",
+   "eye": "#7fffe0"
+  },
+  "skin": "x_jason_water"
+ },
+ "ryuk__x_ryuk_illidan": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1a1428",
+   "col2": "#4aff6a",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#7aff5a"
+  },
+  "skin": "x_ryuk_illidan"
+ },
+ "e001__x_e001_ultron": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9aa4b4",
+   "col2": "#ff2a2a",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff3030"
+  },
+  "skin": "x_e001_ultron"
+ },
+ "marina__m_marina_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#544643",
+   "col2": "#c0791f",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_marina_1"
+ },
+ "marina__m_marina_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1d2637",
+   "col2": "#ff2bd6",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#ff2bd6"
+  },
+  "skin": "m_marina_2"
+ },
+ "marina__m_marina_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8fa4b8",
+   "col2": "#e8d4a6",
+   "skin": "#e8bf9c",
+   "hair": "#958783",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_marina_3"
+ },
+ "marina__m_marina_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#82713b",
+   "col2": "#ffe08a",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_marina_4"
+ },
+ "marina__m_marina_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#171e28",
+   "col2": "#8a0a18",
+   "skin": "#e8bf9c",
+   "hair": "#4a2616",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_marina_5"
+ },
+ "artem__m_artem_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#71311f",
+   "col2": "#bc9577",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_artem_1"
+ },
+ "artem__m_artem_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#34151b",
+   "col2": "#2bf0ff",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#2bf0ff"
+  },
+  "skin": "m_artem_2"
+ },
+ "artem__m_artem_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a99198",
+   "col2": "#e5eaec",
+   "skin": "#c98d62",
+   "hair": "#7d7e80",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_artem_3"
+ },
+ "artem__m_artem_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#98611f",
+   "col2": "#ffe08a",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_artem_4"
+ },
+ "artem__m_artem_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#291012",
+   "col2": "#8a0a18",
+   "skin": "#c98d62",
+   "hair": "#1b1310",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_artem_5"
+ },
+ "lida__m_lida_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4d4b47",
+   "col2": "#bc4c2c",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_lida_1"
+ },
+ "lida__m_lida_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#18293a",
+   "col2": "#9dff2b",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#9dff2b"
+  },
+  "skin": "m_lida_2"
+ },
+ "lida__m_lida_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#89a8bb",
+   "col2": "#e5b0b0",
+   "skin": "#f0cdb0",
+   "hair": "#b5a998",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_lida_3"
+ },
+ "lida__m_lida_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7c743e",
+   "col2": "#ffe08a",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_lida_4"
+ },
+ "lida__m_lida_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#13202a",
+   "col2": "#8a0a18",
+   "skin": "#f0cdb0",
+   "hair": "#8a6a40",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_lida_5"
+ },
+ "gleb__m_gleb_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4b3323",
+   "col2": "#6f4c2f",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_gleb_1"
+ },
+ "gleb__m_gleb_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#16171e",
+   "col2": "#ffd22b",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": "#ffd22b"
+  },
+  "skin": "m_gleb_2"
+ },
+ "gleb__m_gleb_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#87929b",
+   "col2": "#a8b0b3",
+   "skin": "#d9b08f",
+   "hair": "#858382",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_gleb_3"
+ },
+ "gleb__m_gleb_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7b6222",
+   "col2": "#ffe08a",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_gleb_4"
+ },
+ "gleb__m_gleb_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#121214",
+   "col2": "#8a0a18",
+   "skin": "#d9b08f",
+   "hair": "#2a1e14",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_gleb_5"
+ },
+ "ksenia__m_ksenia_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5c3a35",
+   "col2": "#b88d6f",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_ksenia_1"
+ },
+ "ksenia__m_ksenia_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#231c2c",
+   "col2": "#ff6a2b",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#ff6a2b"
+  },
+  "skin": "m_ksenia_2"
+ },
+ "ksenia__m_ksenia_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9699ac",
+   "col2": "#e2e4e6",
+   "skin": "#efc8a8",
+   "hair": "#7d7d81",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_ksenia_3"
+ },
+ "ksenia__m_ksenia_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#876830",
+   "col2": "#ffe08a",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_ksenia_4"
+ },
+ "ksenia__m_ksenia_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1c1620",
+   "col2": "#8a0a18",
+   "skin": "#efc8a8",
+   "hair": "#1a1212",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_ksenia_5"
+ },
+ "pavel__m_pavel_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4a3530",
+   "col2": "#b57a23",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_pavel_1"
+ },
+ "pavel__m_pavel_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#151828",
+   "col2": "#b07bff",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": "#b07bff"
+  },
+  "skin": "m_pavel_2"
+ },
+ "pavel__m_pavel_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8694a7",
+   "col2": "#dfd4a9",
+   "skin": "#d8a888",
+   "hair": "#bdc1c5",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_pavel_3"
+ },
+ "pavel__m_pavel_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#79632c",
+   "col2": "#ffe08a",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_pavel_4"
+ },
+ "pavel__m_pavel_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#11131c",
+   "col2": "#8a0a18",
+   "skin": "#d8a888",
+   "hair": "#9a9a9a",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_pavel_5"
+ },
+ "rosa__m_rosa_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4f503f",
+   "col2": "#c88a2c",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_rosa_1"
+ },
+ "rosa__m_rosa_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1a2d34",
+   "col2": "#2bff9a",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": "#2bff9a"
+  },
+  "skin": "m_rosa_2"
+ },
+ "rosa__m_rosa_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8bacb5",
+   "col2": "#efe1b0",
+   "skin": "#c58e64",
+   "hair": "#858080",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_rosa_3"
+ },
+ "rosa__m_rosa_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7e7838",
+   "col2": "#ffe08a",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_rosa_4"
+ },
+ "rosa__m_rosa_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#142326",
+   "col2": "#8a0a18",
+   "skin": "#c58e64",
+   "hair": "#2a1810",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_rosa_5"
+ },
+ "cassidy__m_cassidy_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5d333e",
+   "col2": "#c18940",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_cassidy_1"
+ },
+ "cassidy__m_cassidy_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#241733",
+   "col2": "#ff2bd6",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": "#ff2bd6"
+  },
+  "skin": "m_cassidy_2"
+ },
+ "cassidy__m_cassidy_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9792b4",
+   "col2": "#e9e0c0",
+   "skin": "#f1c9a6",
+   "hair": "#d0a48d",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_cassidy_3"
+ },
+ "cassidy__m_cassidy_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#896237",
+   "col2": "#ffe08a",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_cassidy_4"
+ },
+ "cassidy__m_cassidy_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1d1225",
+   "col2": "#8a0a18",
+   "skin": "#f1c9a6",
+   "hair": "#c0602a",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_cassidy_5"
+ },
+ "priest__m_priest_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#44291c",
+   "col2": "#c9a183",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_priest_1"
+ },
+ "priest__m_priest_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#100f19",
+   "col2": "#ffd22b",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#ffd22b"
+  },
+  "skin": "m_priest_2"
+ },
+ "priest__m_priest_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#808a96",
+   "col2": "#f0f4f6",
+   "skin": "#e9c6a6",
+   "hair": "#e1d6b4",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_priest_3"
+ },
+ "priest__m_priest_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#755b1d",
+   "col2": "#ffe08a",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_priest_4"
+ },
+ "priest__m_priest_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#0d0c10",
+   "col2": "#8a0a18",
+   "skin": "#e9c6a6",
+   "hair": "#e2c477",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_priest_5"
+ },
+ "musashi__m_musashi_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4d332b",
+   "col2": "#955e31",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_musashi_1"
+ },
+ "musashi__m_musashi_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#181724",
+   "col2": "#b07bff",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#b07bff"
+  },
+  "skin": "m_musashi_2"
+ },
+ "musashi__m_musashi_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8992a2",
+   "col2": "#c6beb4",
+   "skin": "#d2a47e",
+   "hair": "#7a7c82",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_musashi_3"
+ },
+ "musashi__m_musashi_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7c6228",
+   "col2": "#ffe08a",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_musashi_4"
+ },
+ "musashi__m_musashi_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#131219",
+   "col2": "#8a0a18",
+   "skin": "#d2a47e",
+   "hair": "#141014",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_musashi_5"
+ },
+ "pierre__m_pierre_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a58a77",
+   "col2": "#b4422c",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_pierre_1"
+ },
+ "pierre__m_pierre_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5c5a5f",
+   "col2": "#2bf0ff",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": "#2bf0ff"
+  },
+  "skin": "m_pierre_2"
+ },
+ "pierre__m_pierre_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#d6e0e6",
+   "col2": "#dfa8b0",
+   "skin": "#e8b894",
+   "hair": "#8d8988",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_pierre_3"
+ },
+ "pierre__m_pierre_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c0a563",
+   "col2": "#ffe08a",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_pierre_4"
+ },
+ "pierre__m_pierre_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#494848",
+   "col2": "#8a0a18",
+   "skin": "#e8b894",
+   "hair": "#3a2a20",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_pierre_5"
+ },
+ "jason__m_jason_1": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#563e26",
+   "col2": "#7d4e2a",
+   "skin": "#c9b49a",
+   "hair": "#2a2018",
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_jason_1"
+ },
+ "jason__m_jason_2": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1e1f20",
+   "col2": "#ffd22b",
+   "skin": "#c9b49a",
+   "hair": "#2a2018",
+   "eye": "#ffd22b"
+  },
+  "skin": "m_jason_2"
+ },
+ "jason__m_jason_3": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#909c9e",
+   "col2": "#b3b1af",
+   "skin": "#c9b49a",
+   "hair": "#858484",
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_jason_3"
+ },
+ "jason__m_jason_4": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#836a24",
+   "col2": "#ffe08a",
+   "skin": "#c9b49a",
+   "hair": "#2a2018",
+   "eye": "#fff6c0"
+  },
+  "skin": "m_jason_4"
+ },
+ "jason__m_jason_5": {
+  "kind": "s",
+  "frame": 256,
+  "scale": 6,
+  "anims": [
+   "downed",
+   "hurt",
+   "idle",
+   "run",
+   "walk"
+  ],
+  "colors": {
+   "col": "#181816",
+   "col2": "#8a0a18",
+   "skin": "#c9b49a",
+   "hair": "#2a2018",
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_jason_5"
+ },
+ "chorist__m_chorist_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5d3a3a",
+   "col2": "#bf9370",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_chorist_1"
+ },
+ "chorist__m_chorist_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#241c30",
+   "col2": "#ff6a2b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff6a2b"
+  },
+  "skin": "m_chorist_2"
+ },
+ "chorist__m_chorist_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9799b0",
+   "col2": "#e7e8e7",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_chorist_3"
+ },
+ "chorist__m_chorist_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#896834",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_chorist_4"
+ },
+ "chorist__m_chorist_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1d1622",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_chorist_5"
+ },
+ "huntsman__m_huntsman_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#633f27",
+   "col2": "#955628",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_huntsman_1"
+ },
+ "huntsman__m_huntsman_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#292021",
+   "col2": "#b07bff",
+   "skin": null,
+   "hair": null,
+   "eye": "#b07bff"
+  },
+  "skin": "m_huntsman_2"
+ },
+ "huntsman__m_huntsman_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9c9e9f",
+   "col2": "#c6b8ad",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_huntsman_3"
+ },
+ "huntsman__m_huntsman_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8d6c25",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_huntsman_4"
+ },
+ "huntsman__m_huntsman_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#201917",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_huntsman_5"
+ },
+ "announcer__m_announcer_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4e3629",
+   "col2": "#a4713c",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_announcer_1"
+ },
+ "announcer__m_announcer_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#191923",
+   "col2": "#2bff9a",
+   "skin": null,
+   "hair": null,
+   "eye": "#2bff9a"
+  },
+  "skin": "m_announcer_2"
+ },
+ "announcer__m_announcer_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8a95a1",
+   "col2": "#d2cdbd",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_announcer_3"
+ },
+ "announcer__m_announcer_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7d6426",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_announcer_4"
+ },
+ "announcer__m_announcer_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#141318",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_announcer_5"
+ },
+ "midnight__m_midnight_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9c7d63",
+   "col2": "#5e3521",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_midnight_1"
+ },
+ "midnight__m_midnight_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#555050",
+   "col2": "#ff2bd6",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff2bd6"
+  },
+  "skin": "m_midnight_2"
+ },
+ "midnight__m_midnight_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#ced4d5",
+   "col2": "#9a9da7",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_midnight_3"
+ },
+ "midnight__m_midnight_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#b99c54",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_midnight_4"
+ },
+ "midnight__m_midnight_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#44403c",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_midnight_5"
+ },
+ "moloch__m_moloch_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5a412e",
+   "col2": "#ba7c24",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_moloch_1"
+ },
+ "moloch__m_moloch_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#222227",
+   "col2": "#2bf0ff",
+   "skin": null,
+   "hair": null,
+   "eye": "#2bf0ff"
+  },
+  "skin": "m_moloch_2"
+ },
+ "moloch__m_moloch_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#949fa6",
+   "col2": "#e4d6aa",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_moloch_3"
+ },
+ "moloch__m_moloch_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#866d2b",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_moloch_4"
+ },
+ "moloch__m_moloch_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1b1a1b",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_moloch_5"
+ },
+ "springtrap__m_springtrap_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#73572b",
+   "col2": "#774e20",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_springtrap_1"
+ },
+ "springtrap__m_springtrap_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#363324",
+   "col2": "#9dff2b",
+   "skin": null,
+   "hair": null,
+   "eye": "#9dff2b"
+  },
+  "skin": "m_springtrap_2"
+ },
+ "springtrap__m_springtrap_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#abb2a2",
+   "col2": "#aeb1a7",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_springtrap_3"
+ },
+ "springtrap__m_springtrap_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9a7e28",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_springtrap_4"
+ },
+ "springtrap__m_springtrap_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2b2819",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_springtrap_5"
+ },
+ "freddy__m_freddy_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6c3f21",
+   "col2": "#b27645",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_freddy_1"
+ },
+ "freddy__m_freddy_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#30201c",
+   "col2": "#ffd22b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd22b"
+  },
+  "skin": "m_freddy_2"
+ },
+ "freddy__m_freddy_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a49d9a",
+   "col2": "#ddd1c4",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_freddy_3"
+ },
+ "freddy__m_freddy_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#946b20",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_freddy_4"
+ },
+ "freddy__m_freddy_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#261913",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_freddy_5"
+ },
+ "hippo86__m_hippo86_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6a5957",
+   "col2": "#c5836e",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_hippo86_1"
+ },
+ "hippo86__m_hippo86_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2f3446",
+   "col2": "#ff6a2b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff6a2b"
+  },
+  "skin": "m_hippo86_2"
+ },
+ "hippo86__m_hippo86_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a3b4ca",
+   "col2": "#ecdbe5",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_hippo86_3"
+ },
+ "hippo86__m_hippo86_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#93804a",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_hippo86_4"
+ },
+ "hippo86__m_hippo86_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#252934",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_hippo86_5"
+ },
+ "catdog__m_catdog_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#784a29",
+   "col2": "#774f3b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_catdog_1"
+ },
+ "catdog__m_catdog_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#392923",
+   "col2": "#b07bff",
+   "skin": null,
+   "hair": null,
+   "eye": "#b07bff"
+  },
+  "skin": "m_catdog_2"
+ },
+ "catdog__m_catdog_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#afa7a1",
+   "col2": "#aeb2bc",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_catdog_3"
+ },
+ "catdog__m_catdog_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9e7426",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_catdog_4"
+ },
+ "catdog__m_catdog_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2e2018",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_catdog_5"
+ },
+ "spinner__m_spinner_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#55372f",
+   "col2": "#b78b7d",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_spinner_1"
+ },
+ "spinner__m_spinner_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1e1a27",
+   "col2": "#2bff9a",
+   "skin": null,
+   "hair": null,
+   "eye": "#2bff9a"
+  },
+  "skin": "m_spinner_2"
+ },
+ "spinner__m_spinner_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9096a6",
+   "col2": "#e1e2f1",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_spinner_3"
+ },
+ "spinner__m_spinner_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#82652b",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_spinner_4"
+ },
+ "spinner__m_spinner_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#18141c",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_spinner_5"
+ },
+ "grimy__m_grimy_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#9f551d",
+   "col2": "#76441f",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_grimy_1"
+ },
+ "grimy__m_grimy_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#583119",
+   "col2": "#ff2bd6",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff2bd6"
+  },
+  "skin": "m_grimy_2"
+ },
+ "grimy__m_grimy_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#d2b196",
+   "col2": "#ada9a6",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_grimy_3"
+ },
+ "grimy__m_grimy_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#bc7d1d",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_grimy_4"
+ },
+ "grimy__m_grimy_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#462710",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_grimy_5"
+ },
+ "dolly__m_dolly_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a5846f",
+   "col2": "#863c2b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_dolly_1"
+ },
+ "dolly__m_dolly_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#5c5659",
+   "col2": "#2bf0ff",
+   "skin": null,
+   "hair": null,
+   "eye": "#2bf0ff"
+  },
+  "skin": "m_dolly_2"
+ },
+ "dolly__m_dolly_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#d6dbdf",
+   "col2": "#baa3af",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_dolly_3"
+ },
+ "dolly__m_dolly_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c0a15d",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_dolly_4"
+ },
+ "dolly__m_dolly_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#494443",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_dolly_5"
+ },
+ "ryuk__m_ryuk_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#472d22",
+   "col2": "#6d3f33",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_ryuk_1"
+ },
+ "ryuk__m_ryuk_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#13121d",
+   "col2": "#9dff2b",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#9dff2b"
+  },
+  "skin": "m_ryuk_2"
+ },
+ "ryuk__m_ryuk_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#838d9a",
+   "col2": "#a6a5b6",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_ryuk_3"
+ },
+ "ryuk__m_ryuk_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#775d21",
+   "col2": "#ffe08a",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_ryuk_4"
+ },
+ "ryuk__m_ryuk_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#0f0e13",
+   "col2": "#8a0a18",
+   "skin": "#5a6478",
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_ryuk_5"
+ },
+ "michael__m_michael_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4d362a",
+   "col2": "#c59c7d",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_michael_1"
+ },
+ "michael__m_michael_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#181923",
+   "col2": "#ffd22b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd22b"
+  },
+  "skin": "m_michael_2"
+ },
+ "michael__m_michael_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8995a2",
+   "col2": "#ecf0f1",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_michael_3"
+ },
+ "michael__m_michael_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7c6427",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_michael_4"
+ },
+ "michael__m_michael_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#131318",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_michael_5"
+ },
+ "ennard__m_ennard_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#543c31",
+   "col2": "#c49b7f",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_ennard_1"
+ },
+ "ennard__m_ennard_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#1d1e29",
+   "col2": "#ff6a2b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff6a2b"
+  },
+  "skin": "m_ennard_2"
+ },
+ "ennard__m_ennard_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#8f9aa8",
+   "col2": "#eceff3",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_ennard_3"
+ },
+ "ennard__m_ennard_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#82692d",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_ennard_4"
+ },
+ "ennard__m_ennard_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#17171d",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_ennard_5"
+ },
+ "mikami__m_mikami_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4a3125",
+   "col2": "#c49d84",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_mikami_1"
+ },
+ "mikami__m_mikami_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#151520",
+   "col2": "#b07bff",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#b07bff"
+  },
+  "skin": "m_mikami_2"
+ },
+ "mikami__m_mikami_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#86919e",
+   "col2": "#ecf0f7",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_mikami_3"
+ },
+ "mikami__m_mikami_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#796124",
+   "col2": "#ffe08a",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_mikami_4"
+ },
+ "mikami__m_mikami_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#111016",
+   "col2": "#8a0a18",
+   "skin": "#d8b49a",
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_mikami_5"
+ },
+ "krik__m_krik_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#42281a",
+   "col2": "#c69f82",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_krik_1"
+ },
+ "krik__m_krik_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#0f0e17",
+   "col2": "#2bff9a",
+   "skin": null,
+   "hair": null,
+   "eye": "#2bff9a"
+  },
+  "skin": "m_krik_2"
+ },
+ "krik__m_krik_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7f8994",
+   "col2": "#edf2f5",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_krik_3"
+ },
+ "krik__m_krik_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#745a1b",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_krik_4"
+ },
+ "krik__m_krik_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#0c0b0f",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_krik_5"
+ },
+ "suzuya__m_suzuya_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#4d3326",
+   "col2": "#c49983",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_suzuya_1"
+ },
+ "suzuya__m_suzuya_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#181720",
+   "col2": "#ff2bd6",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#ff2bd6"
+  },
+  "skin": "m_suzuya_2"
+ },
+ "suzuya__m_suzuya_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#89929e",
+   "col2": "#ecedf6",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_suzuya_3"
+ },
+ "suzuya__m_suzuya_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#7c6224",
+   "col2": "#ffe08a",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_suzuya_4"
+ },
+ "suzuya__m_suzuya_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [],
+  "colors": {
+   "col": "#131216",
+   "col2": "#8a0a18",
+   "skin": "#efe2da",
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_suzuya_5"
+ },
+ "e001__m_e001_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#71594c",
+   "col2": "#6d4831",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_e001_1"
+ },
+ "e001__m_e001_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#34343e",
+   "col2": "#2bf0ff",
+   "skin": null,
+   "hair": null,
+   "eye": "#2bf0ff"
+  },
+  "skin": "m_e001_2"
+ },
+ "e001__m_e001_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a9b4c0",
+   "col2": "#a6acb4",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_e001_3"
+ },
+ "e001__m_e001_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#987f42",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_e001_4"
+ },
+ "e001__m_e001_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#29292e",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_e001_5"
+ },
+ "jester__m_jester_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#6a3a4f",
+   "col2": "#c0812f",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_jester_1"
+ },
+ "jester__m_jester_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#2e1c40",
+   "col2": "#9dff2b",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#9dff2b"
+  },
+  "skin": "m_jester_2"
+ },
+ "jester__m_jester_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#a299c2",
+   "col2": "#e8dab3",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_jester_3"
+ },
+ "jester__m_jester_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#926844",
+   "col2": "#ffe08a",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_jester_4"
+ },
+ "jester__m_jester_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#25162f",
+   "col2": "#8a0a18",
+   "skin": "#8a6a40",
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_jester_5"
+ },
+ "echo__m_echo_1": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#947c72",
+   "col2": "#653e2c",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff8a3a"
+  },
+  "skin": "m_echo_1"
+ },
+ "echo__m_echo_2": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#4f4f5b",
+   "col2": "#ffd22b",
+   "skin": null,
+   "hair": null,
+   "eye": "#ffd22b"
+  },
+  "skin": "m_echo_2"
+ },
+ "echo__m_echo_3": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#c8d3e2",
+   "col2": "#a0a4b0",
+   "skin": null,
+   "hair": null,
+   "eye": "#9fe8ff"
+  },
+  "skin": "m_echo_3"
+ },
+ "echo__m_echo_4": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#b39b5f",
+   "col2": "#ffe08a",
+   "skin": null,
+   "hair": null,
+   "eye": "#fff6c0"
+  },
+  "skin": "m_echo_4"
+ },
+ "echo__m_echo_5": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#3f3f45",
+   "col2": "#8a0a18",
+   "skin": null,
+   "hair": null,
+   "eye": "#ff1a2a"
+  },
+  "skin": "m_echo_5"
+ },
+ "knight": {
+  "kind": "k",
+  "frame": 448,
+  "scale": 6,
+  "anims": [
+   "ability",
+   "ability_slash",
+   "attack",
+   "idle",
+   "kill",
+   "stun",
+   "walk"
+  ],
+  "colors": {
+   "col": "#7a828c",
+   "col2": "#8a1420",
+   "skin": "#c8ccd2",
+   "hair": null,
+   "eye": "#ff5a3a"
+  },
+  "skin": null
  }
 }

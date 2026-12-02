@@ -9,7 +9,7 @@ namespace WW.Gfx
     public class Room { public string id, floor, wall; public int x, y, w, h; }
     public class GfxMap
     {
-        public string id; public int MW, MH, TS; public byte[] tiles, objAt; public int[] roomOf; public Room[] rooms;
+        public string id; public bool full; public int MW, MH, TS; public byte[] tiles, objAt; public int[] roomOf; public Room[] rooms;
         public int[] stage, slots, curtain, grates, speakers, gates, vents;
         public Transform root;
         public const int O_LOCKER = 1, O_GEN = 2, O_TABLE = 3, O_ARCADE = 4, O_COUNTER = 5, O_CRATE = 6, O_VENT = 7, O_DESK = 8, O_BOILER = 9, O_RACK = 10, O_PRIZE = 11;
@@ -19,7 +19,7 @@ namespace WW.Gfx
         public static GfxMap Load(V m)
         {
             var g = new GfxMap();
-            g.id = GfxJs.Str(m, "id"); g.MW = (int)GfxJs.Num(m, "MW"); g.MH = (int)GfxJs.Num(m, "MH"); g.TS = (int)GfxJs.Num(m, "TS");
+            g.id = GfxJs.Str(m, "id"); g.full = GfxJs.Num(m, "full") > 0; g.MW = (int)GfxJs.Num(m, "MW"); g.MH = (int)GfxJs.Num(m, "MH"); g.TS = (int)GfxJs.Num(m, "TS");
             byte[] b = null; g.tiles = (byte[])GfxJs.Bytes(GfxJs.Get(m, "tiles"), ref b).Clone(); b = null; g.objAt = (byte[])GfxJs.Bytes(GfxJs.Get(m, "objAt"), ref b).Clone();
             g.roomOf = GfxJs.Ints(GfxJs.Get(m, "roomOf"));
             var rs = GfxJs.Str(m, "rooms").Split(';'); g.rooms = new Room[rs.Length];

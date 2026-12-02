@@ -33,6 +33,11 @@ namespace WW.Gfx
             int y = i / s.cols, x = i % s.cols; float w = 1f / s.cols, h = 1f / s.rows;
             return new Vector4(x * w, 1 - (y + 1) * h, w, h);   // texture v grows upwards; row 0 is the top row of the sheet
         }
+        public void Preload(string art)
+        {
+            if (string.IsNullOrEmpty(art)) return;
+            foreach (var id in art.Split(',')) if (!string.IsNullOrEmpty(id)) Get(id.Trim());
+        }
         public void Begin() { used = 0; }
         Inst Take()
         {
@@ -53,9 +58,9 @@ namespace WW.Gfx
             var px = new Color32[n * n]; for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) { float dx = (x + 0.5f) / n * 2 - 1, dy = (y + 0.5f) / n * 2 - 1; float d = Mathf.Sqrt(dx * dx + dy * dy); byte a = (byte)(255 * Mathf.Clamp01(1 - d) * Mathf.Clamp01(1 - d) * 1.4f > 255 ? 255 : 255 * Mathf.Clamp01(1 - d) * Mathf.Clamp01(1 - d) * 1.4f); px[y * n + x] = new Color32(255, 255, 255, a); }
             t.SetPixels32(px); t.Apply(); return t;
         }
-        void Place(Inst it, Sheet s, string frame, float x, float y, float face, float alpha, float scale, int order, float shW, float shH)
+        void Place(Inst it, Sheet s, string frame, float x, float y, float face, float alpha, float scale, int order, float shW, float shH, Color? tint = null)
         {
-            it.mr.sharedMaterial = s.mat; it.mpb.SetVector(ID_UV, UV(s, frame)); it.mpb.SetColor(ID_Col, new Color(1, 1, 1, alpha)); it.mr.SetPropertyBlock(it.mpb);
+            it.mr.sharedMaterial = s.mat; it.mpb.SetVector(ID_UV, UV(s, frame)); it.mpb.SetColor(ID_Col, tint ?? new Color(1, 1, 1, alpha)); it.mr.SetPropertyBlock(it.mpb);
             it.mr.sortingOrder = order; it.sr.sortingOrder = order - 1;
             it.go.transform.localPosition = GfxRes.P(x, y); it.go.transform.localRotation = Quaternion.Euler(0, 0, -face * Mathf.Rad2Deg);
             it.go.transform.localScale = new Vector3(s.size * scale, s.size * scale, 1);
@@ -68,9 +73,11 @@ namespace WW.Gfx
             var s = Get(id); if (s == null) return; var it = Take();
             string fr; float sc = 1;
             if (st == 1 || st == 2) fr = "downed_0";
+            else if (burst > 0 && s.frames.ContainsKey("hurt_0")) fr = "hurt_0";
             else if (moving) fr = (sprint ? "run_" : "walk_") + (Mathf.FloorToInt(t * (sprint ? 18 : 12) / (Mathf.PI * 2) * 8) & 7);
             else { fr = "idle_0"; sc = 1 + 0.012f * Mathf.Sin(t * 2.2f); }
-            Place(it, s, fr, x, y, face, alpha, sc, 40 + Mathf.Clamp((int)(y / 4), 0, 20000), 26, 18);
+            Color tint = burst > 0 ? new Color(1f, 0.65f, 0.65f, alpha) : new Color(1, 1, 1, alpha);
+            Place(it, s, fr, x, y, face, alpha, sc, 40 + Mathf.Clamp((int)(y / 4), 0, 20000), 26, 18, tint);
         }
         public void Killer(string id, float x, float y, float face, bool moving, float alpha, float swing, float lunge, float wipe, float stun, bool you, string carry, float t)
         {
@@ -78,6 +85,7 @@ namespace WW.Gfx
             string fr; float sc = 1;
             if (swing > 0) fr = "attack_" + Mathf.Clamp((int)((1 - swing / 0.25f) * 6), 0, 5);
             else if (stun > 0) fr = "stun_0";
+            else if (wipe > 0 && s.frames.ContainsKey("kill_0")) fr = "kill_" + Mathf.Clamp((int)((1f - Mathf.Clamp01(wipe)) * 6), 0, 5);
             else if (wipe > 0.65f && !moving) fr = "attack_5";   // follow-through held right after a landed hit
             else if (moving) fr = "walk_" + (Mathf.FloorToInt(t * 9 / (Mathf.PI * 2) * 8) & 7);
             else { fr = "idle_0"; sc = 1 + 0.01f * Mathf.Sin(t * 1.7f); }

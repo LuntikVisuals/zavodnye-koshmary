@@ -32,7 +32,7 @@ def apply_patches(html, js):
     R='i_render.js'
     rep(js,R,"ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height);\n const sc=VS*DPR;",
              "ctx.setTransform(1,0,0,1,0,0);const sc=VS*DPR;const GX=gfxBegin(cx,cy,sc);if(!GX){ctx.fillStyle='#000';ctx.fillRect(0,0,cv.width,cv.height)}\n",log)
-    rep(js,R,"if(sx1>sx0&&sy1>sy0)ctx.drawImage(mapCv,","if(!GX&&sx1>sx0&&sy1>sy0)ctx.drawImage(mapCv,",log)
+    rep(js,R,"if(sx1>sx0&&sy1>sy0)ctx.drawImage(mapCv,","if((!GX||!gfxFullMap())&&sx1>sx0&&sy1>sy0)ctx.drawImage(mapCv,",log)
     rep(js,R,"if(!inView(px,py,40))continue;drawDoor(ctx,d,px,py)}","if(!inView(px,py,40))continue;if(GX)gfxDoorInfo(ctx,d,px,py);else drawDoor(ctx,d,px,py)}",log)
     rep(js,R,"if(!inView(g.x,g.y,40))continue;drawGen(ctx,g,t,dist(V,g)<140)}","if(!inView(g.x,g.y,40))continue;if(GX)gfxGenInfo(ctx,g,t,dist(V,g)<140);else drawGen(ctx,g,t,dist(V,g)<140)}",log)
     rep(js,R,"if(h.shake>0&&inView(h.x,h.y,30)){if(h.type==='locker'){","if(h.shake>0&&inView(h.x,h.y,30)){if(GX&&h.type==='locker'){}else if(h.type==='locker'){",log)
