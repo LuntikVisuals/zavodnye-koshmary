@@ -6,3 +6,5 @@ function p51Release(){IN.btn.act=false;return true}
 function p51MgSoon(i){const g=G.gens[i];g.wwNextMg=g.prog+0.002;return g.prog}
 function p51KillerAt(i,dx,dy){const k=G.killers[0];k.gone=false;const g=G.gens[i];k.x=g.x+dx;k.y=g.y+dy;k.atkCd=0;return true}
 function p51Kick(i){const k=G.killers[0];k.atkCd=0;return wwBreakGen(k,G.gens[i])}
+function p51LanP(p){return {nick:p.nick,pref:p.pref,as:p.as,ch:p.ch,why:p.why}}
+function p51LanK(k){return {id:k.ch.id,human:!k.bot||k===G.you,net:k.netHuman||0,you:k===G.you}}

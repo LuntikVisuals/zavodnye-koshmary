@@ -66,6 +66,9 @@ def apply_patches(html, js):
     rep(js,'g_ai.js',"if(Math.random()<dt*0.022*(2-D.sSmart)){makeNoise(g.x,g.y,560,'fail',s);g.prog=Math.max(Math.floor(g.prog/0.5)*0.5,g.prog-0.04);AU.spark();G.fx.push({type:'spark',x:g.x,y:g.y,t:0})}","wwBotGenTick(s,g);",log)
     rep(js,'ze_lan.js',"for(const id of ['pizza','park','winslow','anime','aqua'])","for(const id of ['pizza','park','winslow','anime','aqua','castle'])",log)
     rep(js,'ze_lan.js',"if(y.kind==='s'&&IN.pressed.act&&y.ctx&&y.ctx.type==='gen'&&!MG&&!y.ch.noRepair){try{openMinigame(y.ctx.o.mgNext,y.ctx.o)}catch(e){console.error(e)}}","wwClientMgCheck();",log)
+    # 5.1 LAN fix (Максим t744): the start re-rolled the host's lottery ticket, so the lobby result (who keeps which killer) changed at the
+    # start — e.g. in 2 на 6 the host was shown with his own killer and then got a random one. The start now uses the lobby pool as-is.
+    rep(js,'ze_lan.js'," const pool=humans.map(h=>h.host?Object.assign({},h,{sc:me.sc,kc:me.kc,sks:me.sks,skk:me.skk}):Object.assign({},h,LAN.peers[h.id]?{sc:LAN.peers[h.id].sc,kc:LAN.peers[h.id].kc,sks:LAN.peers[h.id].sks,skk:LAN.peers[h.id].skk}:{}));"," const pool=lanPool();void me;",log)
     H0='<span>Вибрация / тряска экрана</span><div class="row"><div class="tog" id="sVib">Вибрация</div><div class="tog" id="sShake">Тряска</div></div>\n'
     if html.count(H0)!=1: raise SystemExit('patch failed in index.html: settings row')
     html=html.replace(H0,H0+'      <span>Запись матчей (обучение ботов) <small id="sRec51N" style="opacity:.6"></small></span><div class="row"><div class="tog" id="sRec51">Записывать</div><div class="tog" id="sRec51Exp">Экспорт</div><div class="tog" id="sRec51Clr">Очистить</div></div>\n');log.append('index.html: settings rec51 row')
