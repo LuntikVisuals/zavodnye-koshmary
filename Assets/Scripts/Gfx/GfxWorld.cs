@@ -164,15 +164,15 @@ namespace WW.Gfx
             int ngt = (int)N(); for (int i = 0; i < ngt; i++) { int tx = (int)N(), ty = (int)N(); float side = F(), anim = F(); bool open = N() > 0; float lx = F(), ly = F(), prog = F(); props.Gate(i, tx, ty, side, anim, open, lx, ly, prog, power, T);
                 if (power) L.Add(lx, ly, 130, open ? new Color(0.5f, 1f, 0.6f) : new Color(1f, 0.35f, 0.3f), open ? 0.8f : 0.45f * (0.6f + 0.4f * Mathf.Sin(T * 6)), 0, -1, 2, 1.6f); }
             // characters
-            chars.Begin();
+            chars.Begin(); fx.BeginSlash();
             int ne = (int)N();
             for (int i = 0; i < ne; i++)
             {
                 int kind = (int)N(); string id = S((int)N()); float x = F(), y = F(), face = F();
                 if (kind == 0) { int st = (int)N(); bool mv = N() > 0, sp = N() > 0; int hp = (int)N(); float a = F(); bool busy = N() > 0; float burst = F(); pi += 3; bool you = N() > 0; chars.Surv(id, x, y, face, st, mv, sp, hp, a, busy, burst, you, T); }
-                else { pi++; bool mv = N() > 0; pi += 2; float a = F(), swing = F(), lunge = F(), wipe = F(), stun = F(); bool you = N() > 0; int cs = (int)N(); int cstr = (int)N(); bool cown = N() > 0; chars.Killer(id, x, y, face, mv, a, swing, lunge, wipe, stun, you, cs >= 0 && cown ? S(cstr) : null, T); if (a > 0.05f) fx.WeaponDrip(x, y, face, wipe, Time.deltaTime); }
+                else { pi++; bool mv = N() > 0; pi += 2; float a = F(), swing = F(), lunge = F(), wipe = F(), stun = F(); bool you = N() > 0; int cs = (int)N(); int cstr = (int)N(); bool cown = N() > 0; chars.Killer(id, x, y, face, mv, a, swing, lunge, wipe, stun, you, cs >= 0 && cown ? S(cstr) : null, T); if (a > 0.05f) { GfxAttack.Motion(swing, wipe, face, out float ox, out float oy, out float slashK, out float flashK); float ix = x + ox + Mathf.Cos(face) * 38f, iy = y + oy + Mathf.Sin(face) * 38f; fx.Slash(ix, iy, face, slashK, flashK); if (flashK > 0.05f) L.Add(ix, iy, 110, new Color(1f, 0.93f, 0.8f), flashK * 1.7f, 0, -1, 1, 1.15f); fx.WeaponDrip(x + ox, y + oy, face, wipe, Time.deltaTime); } }
             }
-            chars.End();
+            chars.End(); fx.EndSlash();
             // other survivors' flashlights
             int no = (int)N();
             for (int i = 0; i < no; i++) { float x = F(), y = F(), f = F(), ln = F(), hf = F(); L.Add(x, y, ln, new Color(1f, 0.93f, 0.8f), 0.8f, f, hf, 1, 1.25f, 0.05f, 12f); L.Add(x, y, 40, new Color(1f, 0.95f, 0.85f), 0.5f, 0, -1, 1, 1.4f); }

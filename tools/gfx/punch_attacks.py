@@ -107,33 +107,48 @@ def accent(im):
     return (min(255, acc[0] // n + 50), min(255, acc[1] // n + 50), min(255, acc[2] // n + 50), 150)
 
 def swing_arc(size, t, rot, color, scale, kill=False):
-    """Soft blurred slash along the swing, no striped fan."""
+    """Bright, thick claw / blade slash that still reads after lighting."""
     W, H = size
     cx, cy = W / 2, H / 2
     im = Image.new('RGBA', size, (0, 0, 0, 0))
-    if t < 0.20 or t > 0.88:
+    if t < 0.18 or t > 0.90:
         return im
     d = ImageDraw.Draw(im)
-    r = 20 * scale
-    a0, a1 = -40.0, float(rot)
-    pts = []
-    for i in range(10):
-        a = math.radians(a0 + (a1 - a0) * i / 9.0)
-        pts.append((cx + r * math.cos(a), cy + r * math.sin(a)))
     fade = 1.0
-    if t < 0.35:
-        fade = (t - 0.20) / 0.15
-    elif t > 0.72:
-        fade = (0.88 - t) / 0.16
-    alpha = int((55 if not kill else 80) * max(0, min(1, fade)))
-    col = (color[0], color[1], color[2], alpha)
-    w = max(6, int(7 * scale / 6))
-    if len(pts) >= 2:
-        d.line(pts, fill=col, width=w, joint='curve')
+    if t < 0.32:
+        fade = (t - 0.18) / 0.14
+    elif t > 0.74:
+        fade = (0.90 - t) / 0.16
+    fade = max(0.0, min(1.0, fade))
+    # two-pass: wide warm edge + hot white core, plus two thinner claws
+    r = 26 * scale
+    a0, a1 = -48.0, float(rot) + 8.0
+    def stroke(radius, width, col):
+        pts = []
+        for i in range(14):
+            a = math.radians(a0 + (a1 - a0) * i / 13.0)
+            pts.append((cx + radius * math.cos(a), cy + radius * math.sin(a)))
+        if len(pts) >= 2:
+            d.line(pts, fill=col, width=width, joint='curve')
+        return pts
+    a_edge = int((200 if not kill else 230) * fade)
+    a_core = int((230 if not kill else 250) * fade)
+    w_edge = max(14, int(18 * scale / 6))
+    w_core = max(6, int(8 * scale / 6))
+    edge = (min(255, color[0] + 40), min(255, color[1] + 30), min(255, color[2] + 10), a_edge)
+    core = (255, 245, 210, a_core)
+    pts = stroke(r, w_edge, edge)
+    stroke(r, w_core, core)
+    # secondary claws
+    stroke(r * 0.82, max(5, w_edge // 2), (min(255, color[0] + 20), min(255, color[1] + 15), min(255, color[2]), int(a_edge * 0.75)))
+    stroke(r * 1.10, max(5, w_edge // 2), (255, 230, 180, int(a_core * 0.7)))
     tip = pts[-1] if pts else (cx, cy)
-    tr = 6 if not kill else 7
-    d.ellipse([tip[0]-tr, tip[1]-tr, tip[0]+tr, tip[1]+tr], fill=(min(255,color[0]+40), min(255,color[1]+40), min(255,color[2]+40), min(255, alpha+30)))
-    return im.filter(ImageFilter.GaussianBlur(radius=3.2))
+    tr = 10 if not kill else 12
+    if t >= 0.48:
+        fl = int(240 * fade)
+        d.ellipse([tip[0]-tr*2, tip[1]-tr*2, tip[0]+tr*2, tip[1]+tr*2], fill=(255, 240, 200, fl))
+        d.ellipse([tip[0]-tr, tip[1]-tr, tip[0]+tr, tip[1]+tr], fill=(255, 255, 240, min(255, fl+20)))
+    return im.filter(ImageFilter.GaussianBlur(radius=1.4))
 
 def blood(size, t, scale, rng):
     W, H = size
@@ -240,9 +255,12 @@ def punch_killer(cid):
             if sh:
                 arc = affine(arc, 0, sh, 0)
             layers = Image.alpha_composite(layers, arc)
-            if kill:
+            if kill or t >= 0.48:
                 rng = seed_rng(f'{cid}-{kind}-{i}')
-                layers = Image.alpha_composite(layers, blood((W, H), t, scale, rng) if sh == 0 else affine(blood((W, H), t, scale, rng), 0, sh, 0))
+                b = blood((W, H), t if kill else min(1.0, 0.55 + 0.5 * (t - 0.48)), scale, rng)
+                if sh:
+                    b = affine(b, 0, sh, 0)
+                layers = Image.alpha_composite(layers, b)
             dest = os.path.join(RAW, cid, f'{kind}_{i}.png')
             layers.save(dest)
             n += 1

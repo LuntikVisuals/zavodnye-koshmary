@@ -14,11 +14,14 @@ namespace WW.Gfx
         readonly Dictionary<long, float> seen = new Dictionary<long, float>(); readonly List<long> tmpKeys = new List<long>();
         int[] lastSt = new int[0]; Vector2[] lastPos = new Vector2[0]; float[] dripT = new float[0]; D[] pool = new D[0];
         float now;
+        class SInst { public GameObject slash, flash; public MeshRenderer sr, fr; public MaterialPropertyBlock smpb = new MaterialPropertyBlock(); public MaterialPropertyBlock fmpb = new MaterialPropertyBlock(); }
+        readonly List<SInst> slashes = new List<SInst>(); int slashUsed; D slashDecal, flashDecal;
+        static Texture2D slashTex, flashTex; static Material slashMat, flashMat;
         public GfxFx(Transform p) { parent = p; }
         public void Reset(GfxMap m)
         {
             map = m; if (root != null) Object.Destroy(root.gameObject); root = new GameObject("fx").transform; root.SetParent(parent, false);
-            parts.Clear(); decals.Clear(); motes.Clear(); decalNext = 0; seen.Clear(); lastSt = new int[0];
+            parts.Clear(); decals.Clear(); motes.Clear(); slashes.Clear(); decalNext = 0; slashUsed = 0; slashDecal = flashDecal = null; seen.Clear(); lastSt = new int[0];
             if (splatTex == null) BuildTextures();
         }
         // 4x2 atlas: 0..5 splats, 6 = droplet, 7 = smear
@@ -144,6 +147,156 @@ namespace WW.Gfx
             }
             lastPos[i] = new Vector2(x, y);
         }
+
+        static float DistBez(float x, float y, float x0, float y0, float x1, float y1, float x2, float y2)
+        {
+            float best = 99f, px = x0, py = y0;
+            for (int i = 1; i <= 24; i++)
+            {
+                float tt = i / 24f, it = 1f - tt;
+                float qx = it * it * x0 + 2f * it * tt * x1 + tt * tt * x2;
+                float qy = it * it * y0 + 2f * it * tt * y1 + tt * tt * y2;
+                float dx = qx - px, dy = qy - py, len2 = dx * dx + dy * dy + 1e-8f;
+                float u = Mathf.Clamp01(((x - px) * dx + (y - py) * dy) / len2);
+                float sx = px + dx * u, sy = py + dy * u;
+                float d = Mathf.Sqrt((x - sx) * (x - sx) + (y - sy) * (y - sy));
+                if (d < best) best = d;
+                px = qx; py = qy;
+            }
+            return best;
+        }
+        static void BuildSlashTextures()
+        {
+            if (slashTex != null) return;
+            int N = 256;
+            slashTex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var px = new Color32[N * N];
+            for (int y = 0; y < N; y++)
+            for (int x = 0; x < N; x++)
+            {
+                float u = (x + 0.5f) / N, v = (y + 0.5f) / N, a = 0f;
+                // three claw / blade strokes, left (body) to right (target)
+                // bold curved ribbon, opaque core (the solid gold bar test was readable; keep that density)
+                float cy = 0.50f + 0.14f * (u - 0.12f) * (u + 0.05f);
+                float d0 = Mathf.Abs(v - cy);
+                float core = 0.12f, edge = 0.22f;
+                if (d0 <= core) a = 1f;
+                else if (d0 < edge) a = 1f - (d0 - core) / (edge - core);
+                a = Mathf.Max(a, Mathf.Clamp01(1f - Mathf.Abs(v - (cy + 0.20f)) / 0.06f) * 0.85f);
+                a = Mathf.Max(a, Mathf.Clamp01(1f - Mathf.Abs(v - (cy - 0.18f)) / 0.06f) * 0.85f);
+                float fade = Mathf.SmoothStep(0f, 0.04f, u) * Mathf.SmoothStep(1f, 0.88f, u);
+                a = Mathf.Clamp01(a * fade);
+                byte A = (byte)(Mathf.Clamp01(a) * 255f);
+                px[y * N + x] = new Color32(255, 220, 80, A);
+            }
+            slashTex.SetPixels32(px); slashTex.Apply(true, false);
+
+            int F = 128;
+            flashTex = new Texture2D(F, F, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Bilinear };
+            var fp = new Color32[F * F];
+            float c = (F - 1) * 0.5f;
+            for (int y = 0; y < F; y++)
+            for (int x = 0; x < F; x++)
+            {
+                float dx = (x - c) / c, dy = (y - c) / c;
+                float d = Mathf.Sqrt(dx * dx + dy * dy);
+                float a = Mathf.Clamp01(1f - d);
+                a = a * a * (0.45f + 0.55f * Mathf.Clamp01(1.4f - d * 1.4f));
+                fp[y * F + x] = new Color32(255, 250, 220, (byte)(a * 255f));
+            }
+            flashTex.SetPixels32(fp); flashTex.Apply(false, false);
+
+            // Lit2D + emission (added after the light buffer) so the slash still reads on a dark map.
+            // Additive blend: SrcAlpha One.
+            slashMat = GfxRes.Plain("ww-slash", slashTex, false);
+            slashMat.SetTexture("_EmisTex", slashTex);
+            slashMat.SetColor("_EmisColor", new Color(3.2f, 2.8f, 1.5f, 1f));
+            slashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+            slashMat.SetColor(ID_Col, Color.white);
+            slashMat.SetFloat("_Relief", 0);
+            flashMat = GfxRes.Plain("ww-flash", flashTex, false);
+            flashMat.SetTexture("_EmisTex", flashTex);
+            flashMat.SetColor("_EmisColor", new Color(3.4f, 3.0f, 2.0f, 1f));
+            flashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+            flashMat.SetColor(ID_Col, Color.white);
+            flashMat.SetFloat("_Relief", 0);
+        }
+        SInst MakeSlash()
+        {
+            BuildSlashTextures();
+            var it = new SInst();
+            it.slash = GfxRes.MeshObj("slash", root, GfxRes.Quad, slashMat, 60);
+            it.sr = it.slash.GetComponent<MeshRenderer>();
+            it.flash = GfxRes.MeshObj("flash", root, GfxRes.Quad, flashMat, 61);
+            it.fr = it.flash.GetComponent<MeshRenderer>();
+            it.slash.SetActive(false); it.flash.SetActive(false);
+            slashes.Add(it); return it;
+        }
+        public void BeginSlash() { slashUsed = 0; }
+        public void Slash(float x, float y, float face, float slashK, float flashK)
+        {
+            if (root == null) return;
+            if (slashK <= 0.02f && flashK <= 0.02f) return;
+            BuildSlashTextures();
+            // copy the working blood material so the 2D pass treats the slash like a decal
+            if (splatMat != null && slashMat != null && slashMat.name != "ww-slash-copy")
+            {
+                slashMat = new Material(splatMat);
+                slashMat.name = "ww-slash-copy";
+                slashMat.SetTexture("_MainTex", slashTex);
+                slashMat.SetTexture("_EmisTex", slashTex);
+                slashMat.SetColor("_EmisColor", new Color(3.2f, 2.8f, 1.5f, 1f));
+                slashMat.SetFloat("_Relief", 0);
+                slashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+                if (flashMat == null || flashMat.shader != splatMat.shader)
+                {
+                    flashMat = new Material(splatMat);
+                    flashMat.name = "ww-flash-copy";
+                    flashMat.SetTexture("_MainTex", flashTex);
+                    flashMat.SetTexture("_EmisTex", flashTex);
+                    flashMat.SetColor("_EmisColor", new Color(3.4f, 3.0f, 2.0f, 1f));
+                    flashMat.SetFloat("_Relief", 0);
+                    flashMat.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+                }
+                slashes.Clear(); slashUsed = 0; // rebuild insts with the copied mats
+            }
+            SInst it = slashUsed < slashes.Count ? slashes[slashUsed] : MakeSlash();
+            slashUsed++;
+            // Per-frame decal retarget: this is the path that made the solid gold bar visible.
+            if (slashK > 0.02f)
+            {
+                var d = Decal(x, y, 150f, 0, -face * Mathf.Rad2Deg + 16f, 0.95f);
+                d.life = 0.12f;
+                d.r.sharedMaterial = slashMat;
+                d.r.transform.localScale = new Vector3(150f * (0.85f + 0.15f * slashK), 80f, 1);
+                d.mpb.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+                d.mpb.SetColor(ID_Col, new Color(1.25f, 1.1f, 0.65f, Mathf.Clamp01(0.85f + 0.15f * slashK)));
+                d.r.SetPropertyBlock(d.mpb);
+                it.slash.SetActive(false);
+            }
+            if (flashK > 0.02f)
+            {
+                var f = Decal(x, y, 80f, 0, 0, 0.9f);
+                f.life = 0.10f;
+                f.r.sharedMaterial = flashMat;
+                float s = 80f * (0.55f + 0.7f * flashK);
+                f.r.transform.localScale = new Vector3(s, s, 1);
+                f.mpb.SetVector(ID_UV, new Vector4(0, 0, 1, 1));
+                f.mpb.SetColor(ID_Col, new Color(1.3f, 1.2f, 0.9f, Mathf.Clamp01(flashK)));
+                f.r.SetPropertyBlock(f.mpb);
+                it.flash.SetActive(false);
+            }
+            if (flashK > 0.25f) Event(3, x, y, now);
+        }
+        public void EndSlash()
+        {
+            for (int i = slashUsed; i < slashes.Count; i++)
+            {
+                if (slashes[i].slash.activeSelf) slashes[i].slash.SetActive(false);
+                if (slashes[i].flash.activeSelf) slashes[i].flash.SetActive(false);
+            }
+        }
+
         public void Frame(float t, float dt)
         {
             now = t;

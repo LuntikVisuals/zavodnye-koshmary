@@ -1,0 +1,5 @@
+file '/workspace/ww-gfx/shots/sample/full/atk_ingame/catdog.mp4'
+file '/workspace/ww-gfx/shots/sample/full/atk_ingame/dolly.mp4'
+file '/workspace/ww-gfx/shots/sample/full/atk_ingame/hippo86.mp4'
+file '/workspace/ww-gfx/shots/sample/full/atk_ingame/suzuya.mp4'
+file '/workspace/ww-gfx/shots/sample/full/atk_ingame/knight.mp4'

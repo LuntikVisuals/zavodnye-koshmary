@@ -90,7 +90,9 @@ namespace WW.Gfx
             else if (moving) fr = "walk_" + (Mathf.FloorToInt(t * 9 / (Mathf.PI * 2) * 8) & 7);
             else { fr = "idle_0"; sc = 1 + 0.01f * Mathf.Sin(t * 1.7f); }
             float jit = moving ? Mathf.Sin(t * 20) * 0.04f : 0;
-            if (lunge > 0) sc *= 1.04f;
+            GfxAttack.Motion(swing, wipe, face, out float ox, out float oy, out _, out float flashK);
+            x += ox; y += oy;
+            if (lunge > 0 || swing > 0 || (wipe > 0 && wipe < 1f)) sc *= 1.05f + 0.04f * flashK;
             Place(it, s, fr, x, y, face + jit, alpha, sc, 40 + Mathf.Clamp((int)(y / 4), 0, 20000), 40, 28);
             if (carry != null)
             {
@@ -101,5 +103,41 @@ namespace WW.Gfx
             }
         }
         public void End() { for (int i = used; i < pool.Count; i++) { if (pool[i].go.activeSelf) { pool[i].go.SetActive(false); pool[i].shadow.SetActive(false); } } }
+    }
+
+    public static class GfxAttack
+    {
+        public const float Wind = 0.18f, Hit = 0.58f;
+        public static void Motion(float swing, float wipe, float face, out float ox, out float oy, out float slashK, out float flashK)
+        {
+            ox = oy = slashK = flashK = 0f;
+            float phase = -1f;
+            if (swing > 0f) phase = Mathf.Clamp01(1f - swing / 0.25f);
+            else if (wipe > 0f) phase = Mathf.Clamp01(1f - Mathf.Clamp01(wipe));
+            if (phase < 0f) return;
+            float dx;
+            if (phase <= Wind)
+            {
+                float u = phase / Wind;
+                dx = -36f * u;
+            }
+            else if (phase <= Hit)
+            {
+                float u = (phase - Wind) / (Hit - Wind);
+                float u2 = Mathf.Pow(u, 1.2f);
+                dx = Mathf.Lerp(-36f, 52f, u2);
+                slashK = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((u - 0.02f) / 0.32f));
+                if (u > 0.70f) flashK = Mathf.Clamp01((u - 0.70f) / 0.22f);
+            }
+            else
+            {
+                float u = (phase - Hit) / (1f - Hit);
+                dx = Mathf.Lerp(52f, 10f, u);
+                slashK = Mathf.Clamp01(1f - u * 1.55f);
+                flashK = Mathf.Clamp01(1f - u / 0.32f);
+            }
+            ox = Mathf.Cos(face) * dx;
+            oy = Mathf.Sin(face) * dx;
+        }
     }
 }
