@@ -391,7 +391,7 @@ namespace WW.Gfx
             it.rt.anchoredPosition = new Vector2(sp.x, sp.y) * ks;
             it.rt.sizeDelta = new Vector2(Mathf.Max(8f, w), Mathf.Max(8f, h));
             // trail copies keep the sweep they were born with; fading ones drift a little further
-            float rot = flash ? 0f : -tr.face * Mathf.Rad2Deg - tr.sweep - (1f - a) * 10f;
+            float rot = flash ? 0f : -tr.face * Mathf.Rad2Deg + tr.sweep + (1f - a) * 8f;
             it.rt.localEulerAngles = new Vector3(0, 0, rot);
             var img = it.img;
             img.texture = flash ? flashTex : (tr.claw ? clawTex : slashTex);
