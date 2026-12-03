@@ -102,7 +102,7 @@ namespace WW.Gfx
         void SetActive(bool on)
         {
             Active = on; root.gameObject.SetActive(on); vol.enabled = on; camData.renderPostProcessing = on; if (fx != null) fx.SetOverlay(on);
-            if (!on) { cam.orthographicSize = 5; cam.transform.position = new Vector3(0, 0, -10); cam.rect = new Rect(0, 0, 1, 1); }
+            if (!on) { cam.orthographicSize = 5; cam.transform.position = new Vector3(0, 0, -10); cam.rect = new Rect(0, 0, 1, 1); if (chars != null) chars.ReleaseSkins(); }
         }
         void RebuildMap()
         {

@@ -109,6 +109,20 @@ namespace WW.Gfx
             }
         }
         public void End() { for (int i = used; i < pool.Count; i++) { if (pool[i].go.activeSelf) { pool[i].go.SetActive(false); pool[i].shadow.SetActive(false); } } }
+        // drop unused id__skinId sheets when a match ends (bases stay). Owned but unequipped skins never load.
+        public void ReleaseSkins()
+        {
+            var drop = new List<string>();
+            foreach (var kv in sheets) if (kv.Key != null && kv.Key.IndexOf("__") >= 0) drop.Add(kv.Key);
+            for (int i = 0; i < drop.Count; i++)
+            {
+                var id = drop[i];
+                var s = sheets[id];
+                sheets.Remove(id);
+                if (s != null && s.mat != null) GfxRes.Evict("chars/" + id);
+            }
+            Resources.UnloadUnusedAssets();
+        }
     }
 
     public static class GfxAttack

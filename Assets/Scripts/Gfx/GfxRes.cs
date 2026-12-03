@@ -28,6 +28,24 @@ namespace WW.Gfx
             if (premul) { m.SetFloat("_SrcBlend", 1); m.SetFloat("_DstBlend", 10); }
             mats[key] = m; return m;
         }
+        // drop a cached surface (skin sheets) so only owned/equipped art stays in memory
+        public static void Evict(string basePath)
+        {
+            foreach (var suf in new[] { "", "#p" })
+            {
+                string k = basePath + suf;
+                if (mats.TryGetValue(k, out var m)) { if (m != null) Object.Destroy(m); mats.Remove(k); }
+            }
+            foreach (var suf in new[] { "_c", "_n", "_e" })
+            {
+                string k = basePath + suf;
+                if (texs.TryGetValue(k, out var t))
+                {
+                    texs.Remove(k);
+                    if (t != null) Resources.UnloadAsset(t);
+                }
+            }
+        }
         public static Material Plain(string key, Texture tex, bool premul)
         {
             if (mats.TryGetValue(key, out var m)) { if (tex != null && m.mainTexture != tex) m.mainTexture = tex; return m; }
