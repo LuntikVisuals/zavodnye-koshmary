@@ -68,6 +68,26 @@ namespace WW.EditorTools
             Platform(ti, "Android", bmax, TextureImporterFormat.ASTC_4x4, true);
         }
 
+        public static void ReimportAllGfx()
+        {
+            Debug.Log("WW_TEX fmt ASTC_4x4="+(int)TextureImporterFormat.ASTC_4x4
+                +" ASTC_6x6="+(int)TextureImporterFormat.ASTC_6x6
+                +" ASTC_8x8="+(int)TextureImporterFormat.ASTC_8x8
+                +" DXT5="+(int)TextureImporterFormat.DXT5
+                +" BC7="+(int)TextureImporterFormat.BC7
+                +" RGBA32="+(int)TextureImporterFormat.RGBA32);
+            var guids = AssetDatabase.FindAssets("t:Texture", new[] { "Assets/Gfx" });
+            Debug.Log("WW_TEX reimport " + guids.Length);
+            for (int i = 0; i < guids.Length; i++)
+            {
+                string path = AssetDatabase.GUIDToAssetPath(guids[i]);
+                AssetDatabase.ImportAsset(path, ImportAssetOptions.ForceUpdate);
+                if ((i + 1) % 100 == 0) Debug.Log("WW_TEX reimport " + (i + 1) + "/" + guids.Length);
+            }
+            AssetDatabase.SaveAssets();
+            Debug.Log("WW_TEX reimport done " + guids.Length);
+        }
+
         static void Platform(TextureImporter ti, string name, int max, TextureImporterFormat fmt, bool compressed)
         {
             var s = ti.GetPlatformTextureSettings(name);

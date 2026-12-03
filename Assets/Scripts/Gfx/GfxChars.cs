@@ -121,7 +121,7 @@ namespace WW.Gfx
                 sheets.Remove(id);
                 if (s != null && s.mat != null) GfxRes.Evict("chars/" + id);
             }
-            Resources.UnloadUnusedAssets();
+            // do not call Resources.UnloadUnusedAssets here: it can drop floor/char textures that GfxRes still caches
         }
     }
 
