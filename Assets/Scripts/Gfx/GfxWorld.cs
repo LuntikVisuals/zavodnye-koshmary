@@ -10,7 +10,7 @@ namespace WW.Gfx
 {
     public class GfxWorld : MonoBehaviour
     {
-        public static GfxWorld I; public static bool Enabled = true; public static string Art = ""; public static string Maps = "pizza,castle,park";
+        public static GfxWorld I; public static bool Enabled = true; public static string Art = ""; public static string Maps = "pizza,castle,park,winslow,aqua,anime";
         public bool Active { get; private set; }
         public int WorldCid { get; private set; }
         Camera cam; UniversalAdditionalCameraData camData; Volume vol; Vignette vig; FilmGrain grain; Bloom bloom; ColorAdjustments cadj; ChromaticAberration chrom;

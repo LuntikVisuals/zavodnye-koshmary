@@ -6,7 +6,7 @@ using UnityEngine.Rendering.Universal;
 using WWJS;
 namespace WW.Gfx
 {
-    public class Room { public string id, floor, wall; public int x, y, w, h; public bool outdoor, hedge; }
+    public class Room { public string id, floor, wall, wk; public int x, y, w, h; public bool outdoor, hedge; }
     public class GfxMap
     {
         public string id; public bool full; public int MW, MH, TS; public byte[] tiles, objAt; public int[] roomOf; public Room[] rooms;
@@ -23,7 +23,7 @@ namespace WW.Gfx
             byte[] b = null; g.tiles = (byte[])GfxJs.Bytes(GfxJs.Get(m, "tiles"), ref b).Clone(); b = null; g.objAt = (byte[])GfxJs.Bytes(GfxJs.Get(m, "objAt"), ref b).Clone();
             g.roomOf = GfxJs.Ints(GfxJs.Get(m, "roomOf"));
             var rs = GfxJs.Str(m, "rooms").Split(';'); g.rooms = new Room[rs.Length];
-            for (int i = 0; i < rs.Length; i++) { var p = rs[i].Split('|'); g.rooms[i] = new Room { id = p[0], x = int.Parse(p[1]), y = int.Parse(p[2]), w = int.Parse(p[3]), h = int.Parse(p[4]), floor = p[5], wall = p[6], outdoor = p.Length > 7 && p[7] == "1", hedge = p.Length > 8 && p[8] == "1" }; }
+            for (int i = 0; i < rs.Length; i++) { var p = rs[i].Split('|'); g.rooms[i] = new Room { id = p[0], x = int.Parse(p[1]), y = int.Parse(p[2]), w = int.Parse(p[3]), h = int.Parse(p[4]), floor = p[5], wall = p[6], outdoor = p.Length > 7 && p[7] == "1", hedge = p.Length > 8 && p[8] == "1", wk = p.Length > 9 ? p[9] : "" }; }
             g.stage = GfxJs.Ints(GfxJs.Get(m, "stage")); g.slots = GfxJs.Ints(GfxJs.Get(m, "slots")); g.curtain = GfxJs.Ints(GfxJs.Get(m, "curtain"));
             g.grates = GfxJs.Ints(GfxJs.Get(m, "grates")); g.speakers = GfxJs.Ints(GfxJs.Get(m, "speakers")); g.gates = GfxJs.Ints(GfxJs.Get(m, "gatesDef")); g.vents = GfxJs.Ints(GfxJs.Get(m, "vents"));
             return g;
@@ -57,17 +57,43 @@ namespace WW.Gfx
                 case "haunt": return ("hall", 140, new Color(0.48f, 0.24f, 0.44f));
                 case "rink": return ("tile", 48, new Color(0.48f, 0.58f, 0.68f));
                 case "deck": return ("deck", 160, new Color(0.82f, 0.56f, 0.42f));
+                case "aquatile": return ("aquatile", 48, new Color(1.05f, 1.08f, 1.12f));
+                case "pooldeck": return ("pooldeck", 128, Color.white);
+                case "attic": return ("hall", 140, new Color(0.55f, 0.42f, 0.32f));
+                case "workshop": return ("concrete", 160, new Color(0.42f, 0.38f, 0.32f));
+                case "oldrug": return ("carpet", 96, new Color(0.42f, 0.18f, 0.14f));
+                case "stairs": return ("wood", 96, new Color(0.70f, 0.52f, 0.36f));
+                case "parquet": return ("parquet", 160, new Color(1.02f, 0.95f, 0.85f));
+                case "parquet2": return ("parquet", 160, new Color(0.88f, 0.78f, 0.62f));
+                case "runner": return ("carpet", 96, new Color(0.48f, 0.16f, 0.14f));
+                case "kidrug": return ("carpet", 96, new Color(0.70f, 0.32f, 0.40f));
+                case "bathtile": return ("tile", 40, new Color(0.75f, 0.90f, 0.92f));
+                case "planks2": return ("deck", 160, new Color(0.62f, 0.46f, 0.32f));
+                case "kitchen": return ("tile", 48, new Color(0.85f, 0.78f, 0.62f));
+                case "marble": return ("marble", 96, Color.white);
+                case "dirt": return ("dirt", 96, Color.white);
+                case "stone": return ("flagstone", 128, new Color(0.72f, 0.68f, 0.62f));
+                case "planks": return ("deck", 160, new Color(0.70f, 0.52f, 0.38f));
+                case "alley": return ("path", 96, new Color(0.55f, 0.58f, 0.42f));
+                case "street": return ("cobble", 128, new Color(0.62f, 0.52f, 0.40f));
+                case "gravel": return ("path", 96, new Color(0.80f, 0.82f, 0.70f));
+                case "field": return ("field", 96, Color.white);
+                case "grass2": return ("grass", 96, new Color(1.10f, 1.15f, 0.90f));
+                case "mud": return ("mud", 96, Color.white);
+                case "longwood": return ("parquet", 180, new Color(0.72f, 0.52f, 0.32f));
                 default: return ("hall", 128, new Color(0.58f, 0.46f, 0.51f));
             }
         }
         static bool Papered(string mapId, Room r)
         {
             if (r == null) return false;
-            if (mapId == "castle") return false;
+            if (mapId == "castle" || mapId == "anime") return false;
             if (mapId == "park") return r.id == "pizza" || r.id == "haunt" || r.id == "gallery";
+            if (mapId == "aqua") return r.id == "party";
+            if (mapId == "winslow") return r.id == "wbed" || r.id == "child" || r.id == "guest" || r.id == "living" || r.id == "dining" || r.id == "gallery" || r.id == "library" || r.id == "study" || r.id == "locked";
             return r.id == "dine" || r.id == "party" || r.id == "arc" || r.id == "prize" || r.id == "stage" || r.id == "off";
         }
-        static bool HedgeRoom(Room r) => r != null && (r.hedge || ((r.floor == "cgrass" || r.floor == "grass") && r.outdoor) || r.id == "garden" || r.id == "yard");
+        static bool HedgeRoom(Room r) => r != null && (r.hedge || r.id == "yard" || (r.floor == "cgrass") || (r.floor == "grass" && r.outdoor));
         bool HedgeTile(int x, int y)
         {
             if (T(x, y) != 1) return false;
@@ -88,7 +114,7 @@ namespace WW.Gfx
                 }
             foreach (var kv in fl) GfxRes.MeshObj("floor_" + kv.Key, root, kv.Value.Build("floor_" + kv.Key), GfxRes.Surface(kv.Key), 0);
             // ---- stage platform (wood) with a dark front edge
-            if (stage.Length == 4)
+            if (stage.Length == 4 && (id == "pizza" || id == "castle" || id == "park"))
             {
                 var mb = new MB(); float x0 = stage[0] * TS, y0 = stage[1] * TS, x1 = (stage[2] + 1) * TS, y1 = (stage[3] + 1) * TS;
                 mb.QuadW(x0, y0, x1, y1 - 6, 96, new Color(0.95f, 0.72f, 0.55f));
@@ -110,7 +136,7 @@ namespace WW.Gfx
                 }
             GfxRes.MeshObj("wall_ao", root, sh.Build("wall_ao"), GfxRes.Plain("white", GfxRes.White, false), 4);
             // ---- walls: dark masonry caps + room-coloured faces (wallpaper, brick, or castle stone). Hedge tiles are a full bush.
-            var cap = new MB(); var faceP = new MB(); var faceB = new MB(); var faceS = new MB(); var hedge = new MB(); var trim = new MB();
+            var cap = new MB(); var faceP = new MB(); var faceB = new MB(); var faceS = new MB(); var faceW = new MB(); var faceBam = new MB(); var faceSho = new MB(); var facePl = new MB(); var hedge = new MB(); var trim = new MB();
             for (int y = 0; y < MH; y++) for (int x = 0; x < MW; x++)
                 {
                     if (T(x, y) != 1) continue;
@@ -127,8 +153,16 @@ namespace WW.Gfx
                     {
                         var r = RoomAt(x, y + 1); var col = r != null ? GfxRes.Hex(r.wall) : new Color(0.27f, 0.27f, 0.27f);
                         var lift = Color.Lerp(col, Color.white, 0.18f) * 1.25f; lift.a = 1;
-                        if (Papered(id, r)) faceP.Quad(px, py + TS - 15, px + TS, py + TS, px / 64f, 0.30f, (px + TS) / 64f, 0.0f, lift);
+                        string wk = r != null ? r.wk : null;
+                        if (wk == "bamboo") faceBam.Quad(px, py + TS - 15, px + TS, py + TS, px / 48f, 15 / 96f, (px + TS) / 48f, 0, lift);
+                        else if (wk == "shoji") faceSho.Quad(px, py + TS - 15, px + TS, py + TS, px / 64f, 0.30f, (px + TS) / 64f, 0.0f, lift);
+                        else if (wk == "palisade") faceW.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, lift);
+                        else if (wk == "stone") faceS.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, lift);
+                        else if (wk == "ruinw") faceB.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, Color.Lerp(lift, new Color(0.25f, 0.22f, 0.18f), 0.35f));
+                        else if (Papered(id, r)) faceP.Quad(px, py + TS - 15, px + TS, py + TS, px / 64f, 0.30f, (px + TS) / 64f, 0.0f, lift);
                         else if (id == "castle") faceS.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, lift);
+                        else if (id == "winslow") faceW.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, lift);
+                        else if (id == "aqua") facePl.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, lift);
                         else faceB.Quad(px, py + TS - 15, px + TS, py + TS, px / 96f, 15 / 96f, (px + TS) / 96f, 0, lift);
                         trim.Quad(px, py + TS - 16, px + TS, py + TS - 15, 0, 0, 1, 1, new Color(1, 1, 1, 0.10f));          // top edge highlight
                         trim.QuadGrad(px, py + TS - 4, px + TS, py + TS, new Color(0, 0, 0, 0.35f), new Color(0, 0, 0, 0.7f)); // skirting
@@ -138,6 +172,10 @@ namespace WW.Gfx
             GfxRes.MeshObj("wall_paper", root, faceP.Build("wall_paper"), GfxRes.Surface("wallpaper"), 6);
             GfxRes.MeshObj("wall_brick", root, faceB.Build("wall_brick"), GfxRes.Surface("brick"), 6);
             GfxRes.MeshObj("wall_stone", root, faceS.Build("wall_stone"), GfxRes.Surface("stonebrick"), 6);
+            GfxRes.MeshObj("wall_wood", root, faceW.Build("wall_wood"), GfxRes.Surface("wood"), 6);
+            GfxRes.MeshObj("wall_bamboo", root, faceBam.Build("wall_bamboo"), GfxRes.Surface("bamboo"), 6);
+            GfxRes.MeshObj("wall_shoji", root, faceSho.Build("wall_shoji"), GfxRes.Surface("shoji"), 6);
+            GfxRes.MeshObj("wall_plaster", root, facePl.Build("wall_plaster"), GfxRes.Surface("plaster"), 6);
             GfxRes.MeshObj("wall_hedge", root, hedge.Build("wall_hedge"), GfxRes.Surface("hedge"), 6);
             GfxRes.MeshObj("wall_trim", root, trim.Build("wall_trim"), GfxRes.Plain("white", GfxRes.White, false), 7);
             // ---- stage curtain (pizza only — castle/park reuse the cage stage floor but not the drape)

@@ -81774,14 +81774,15 @@ return V.Undef;
 }));
 #line 11107 "game"
 GL.c_gfxFullMap.v = R.Ctor(R.Fn("gfxFullMap", 0, (V th20324) => {
-V _t20325 = default, _t20326 = default, _t20327 = default;
+V _t20325 = default, _t20326 = default;
 #line 11107 "game"
-return (R.T(_t20325 = (R.T(_t20326 = (R.T(_t20327 = V.Bool(!!R.T(GL.c_G.v))) ? V.Bool(!!R.T(R.GetI(R.Call(GL.c_gfxMaps.v, V.Undef), GL.c_CUR_MAP.v))) : _t20327)) ? V.Bool(!((R.SNe(((V)R.TypeOf(GL.c_MAPDEF.v)), ((V)"undefined")) && R.T(GL.c_MAPDEF.v)) && R.T(R.Get(GL.c_MAPDEF.v, KG.k_anime)))) : _t20326)) ? V.Bool(!R.T(GL.c_CUR_HALLO.v)) : _t20325);
+return (R.T(_t20325 = (R.T(_t20326 = V.Bool(!!R.T(GL.c_G.v))) ? V.Bool(!!R.T(R.GetI(R.Call(GL.c_gfxMaps.v, V.Undef), GL.c_CUR_MAP.v))) : _t20326)) ? V.Bool(!R.T(GL.c_CUR_HALLO.v)) : _t20325);
 return V.Undef;
 }));
 #line 11108 "game"
-GL.c_gfxRoomOut.v = R.Ctor(R.Fn("gfxRoomOut", 1, (V th20328, V r_15641) => {
-V _t20329 = default;
+GL.c_gfxRoomOut.v = R.Ctor(R.Fn("gfxRoomOut", 1, (V th20327, V r_15641) => {
+V _t20328 = default;
+V f_15642 = default;
 #line 11108 "game"
 if (!R.T(r_15641))
 {
@@ -81795,43 +81796,48 @@ if (R.T(R.Get(r_15641, KG.k_outdoor)))
 return ((V)1);
 }
 #line 11108 "game"
+f_15642 = (R.T(_t20328 = R.Get(r_15641, KG.k_floor)) ? _t20328 : ((V)""));
+#line 11108 "game"
 if (((R.SNe(((V)R.TypeOf(GL.c_MAPDEF.v)), ((V)"undefined")) && R.T(GL.c_MAPDEF.v)) && R.T(R.Get(GL.c_MAPDEF.v, KG.k_outdoor))))
 {
-V f_15642 = default;
-#line 11108 "game"
-f_15642 = (R.T(_t20329 = R.Get(r_15641, KG.k_floor)) ? _t20329 : ((V)""));
 #line 11108 "game"
 return (((R.SEq(f_15642, ((V)"grass")) || R.SEq(f_15642, ((V)"path"))) || R.SEq(f_15642, ((V)"cobble"))) ? ((V)1) : ((V)0));
+}
+#line 11108 "game"
+if (((R.SNe(((V)R.TypeOf(GL.c_MAPDEF.v)), ((V)"undefined")) && R.T(GL.c_MAPDEF.v)) && R.T(R.Get(GL.c_MAPDEF.v, KG.k_anime))))
+{
+#line 11108 "game"
+return ((((((R.SEq(f_15642, ((V)"dirt")) || R.SEq(f_15642, ((V)"gravel"))) || R.SEq(f_15642, ((V)"field"))) || R.SEq(f_15642, ((V)"grass2"))) || R.SEq(f_15642, ((V)"mud"))) || R.SEq(f_15642, ((V)"alley"))) ? ((V)1) : ((V)0));
 }
 #line 11108 "game"
 return ((V)0);
 return V.Undef;
 }));
 #line 11109 "game"
-GL.c_gfxArtKey.v = R.Ctor(R.Fn("gfxArtKey", 1, (V th20330, V ch_15643) => {
+GL.c_gfxArtKey.v = R.Ctor(R.Fn("gfxArtKey", 1, (V th20329, V ch_15643) => {
 #line 11109 "game"
 return ((R.T(ch_15643) && R.T(R.Get(ch_15643, KG.k_skinId))) ? R.Add(R.Add(R.Get(ch_15643, KG.k_id), ((V)"__")), R.Get(ch_15643, KG.k_skinId)) : (R.T(ch_15643) ? R.Get(ch_15643, KG.k_id) : ((V)"")));
 return V.Undef;
 }));
 #line 11110 "game"
-GL.c_gfxActive.v = R.Ctor(R.Fn("gfxActive", 0, (V th20331) => {
-V _t20332 = default;
+GL.c_gfxActive.v = R.Ctor(R.Fn("gfxActive", 0, (V th20330) => {
+V _t20331 = default;
 #line 11110 "game"
-return (R.T(_t20332 = V.Bool(!!R.T(R.Get(GL.c_window.Get(), KG.k___gfxWant)))) ? V.Bool(!!R.T(GL.c_G.v)) : _t20332);
+return (R.T(_t20331 = V.Bool(!!R.T(R.Get(GL.c_window.Get(), KG.k___gfxWant)))) ? V.Bool(!!R.T(GL.c_G.v)) : _t20331);
 return V.Undef;
 }));
 #line 11111 "game"
-GL.c_gfxOwns.v = R.Ctor(R.Fn("gfxOwns", 1, (V th20333, V e_15644) => {
-V _t20334 = default, _t20335 = default;
+GL.c_gfxOwns.v = R.Ctor(R.Fn("gfxOwns", 1, (V th20332, V e_15644) => {
+V _t20333 = default, _t20334 = default;
 V k_15645 = default;
 #line 11111 "game"
-k_15645 = R.Call(GL.c_gfxArtKey.v, V.Undef, (R.T(_t20334 = e_15644) ? R.Get(e_15644, KG.k_ch) : _t20334));
+k_15645 = R.Call(GL.c_gfxArtKey.v, V.Undef, (R.T(_t20333 = e_15644) ? R.Get(e_15644, KG.k_ch) : _t20333));
 #line 11111 "game"
-return (R.T(_t20335 = V.Bool(!!R.T(k_15645))) ? V.Bool(!!R.T(R.GetI(R.Call(GL.c_gfxArt.v, V.Undef), k_15645))) : _t20335);
+return (R.T(_t20334 = V.Bool(!!R.T(k_15645))) ? V.Bool(!!R.T(R.GetI(R.Call(GL.c_gfxArt.v, V.Undef), k_15645))) : _t20334);
 return V.Undef;
 }));
 #line 11112 "game"
-GL.c_gfxS.v = R.Ctor(R.Fn("gfxS", 1, (V th20336, V s_15646) => {
+GL.c_gfxS.v = R.Ctor(R.Fn("gfxS", 1, (V th20335, V s_15646) => {
 V i_15647 = default;
 #line 11112 "game"
 s_15646 = R.Call(GL.c_String.Get(), V.Undef, s_15646);
@@ -81852,26 +81858,26 @@ return i_15647;
 return V.Undef;
 }));
 #line 11113 "game"
-GL.c_gfxP.v = R.Ctor(R.Fn("gfxP", 0, (V th20337, V[] args20337) => {
-V _t20338 = default;
+GL.c_gfxP.v = R.Ctor(R.Fn("gfxP", 0, (V th20336, V[] args20336) => {
+V _t20337 = default;
 V p_15648 = default;
-V arguments20337 = R.Arguments(args20337);
+V arguments20336 = R.Arguments(args20336);
 #line 11113 "game"
 p_15648 = R.Get(GL.c_GFX.v, KG.k_pk);
 #line 11113 "game"
 {
 V i_15649 = default;
 i_15649 = ((V)0);
-for (; R.Lt(i_15649, R.Get(arguments20337, KG.k_length)); R.PostInc(ref i_15649, 1))
+for (; R.Lt(i_15649, R.Get(arguments20336, KG.k_length)); R.PostInc(ref i_15649, 1))
 {
 #line 11113 "game"
-R.SetI(p_15648, R.PostIncM(GL.c_GFX.v, KG.k_n, 1), (R.T(_t20338 = R.Pos(R.GetI(arguments20337, i_15649))) ? _t20338 : ((V)0)));
+R.SetI(p_15648, R.PostIncM(GL.c_GFX.v, KG.k_n, 1), (R.T(_t20337 = R.Pos(R.GetI(arguments20336, i_15649))) ? _t20337 : ((V)0)));
 }
 }
 return V.Undef;
 }));
 #line 11114 "game"
-GL.c_gfxBegin.v = R.Ctor(R.Fn("gfxBegin", 3, (V th20339, V cx_15650, V cy_15651, V sc_15652) => {
+GL.c_gfxBegin.v = R.Ctor(R.Fn("gfxBegin", 3, (V th20338, V cx_15650, V cy_15651, V sc_15652) => {
 V w_15653 = default;
 #line 11115 "game"
 if (!R.T(R.Call(GL.c_gfxActive.v, V.Undef)))
@@ -81940,7 +81946,7 @@ return V.True;
 return V.Undef;
 }));
 #line 11126 "game"
-GL.c_gfxEndWorld.v = R.Ctor(R.Fn("gfxEndWorld", 0, (V th20340) => {
+GL.c_gfxEndWorld.v = R.Ctor(R.Fn("gfxEndWorld", 0, (V th20339) => {
 #line 11126 "game"
 if (!R.T(R.Get(GL.c_GFX.v, KG.k_on)))
 {
@@ -81954,8 +81960,8 @@ R.Set(GL.c_ctx.v, KG.k__sentM, V.Null);
 return V.Undef;
 }));
 #line 11128 "game"
-GL.c_gfxDoorInfo.v = R.Ctor(R.Fn("gfxDoorInfo", 4, (V th20341, V c_15654, V d_15655, V px_15656, V py_15657) => {
-V _t20342 = default;
+GL.c_gfxDoorInfo.v = R.Ctor(R.Fn("gfxDoorInfo", 4, (V th20340, V c_15654, V d_15655, V px_15656, V py_15657) => {
+V _t20341 = default;
 #line 11128 "game"
 if (R.T(R.Get(d_15655, KG.k_broken)))
 {
@@ -81968,7 +81974,7 @@ if (R.T(R.Call(GL.c_doorBraced.v, V.Undef, d_15655)))
 V sh_15658 = default;
 V th_15659 = default;
 #line 11128 "game"
-sh_15658 = V.Bool(R.Lt(R.Sub(R.Get(GL.c_G.v, KG.k_t), (R.T(_t20342 = R.Get(d_15655, KG.k_hitT)) ? _t20342 : ((V)(-9)))), ((V)(0.4D))));
+sh_15658 = V.Bool(R.Lt(R.Sub(R.Get(GL.c_G.v, KG.k_t), (R.T(_t20341 = R.Get(d_15655, KG.k_hitT)) ? _t20341 : ((V)(-9)))), ((V)(0.4D))));
 #line 11128 "game"
 R.Set(c_15654, KG.k_strokeStyle, (R.T(sh_15658) ? ((V)"rgba(255,120,60,.85)") : ((V)"rgba(140,220,255,.6)")));
 #line 11128 "game"
@@ -81993,7 +81999,7 @@ R.CallM(c_15654, KG.k_fillRect, R.Add(px_15656, ((V)1)), R.Sub(py_15657, ((V)7))
 return V.Undef;
 }));
 #line 11130 "game"
-GL.c_gfxGenInfo.v = R.Ctor(R.Fn("gfxGenInfo", 4, (V th20343, V c_15660, V g_15661, V t_15662, V near_15663) => {
+GL.c_gfxGenInfo.v = R.Ctor(R.Fn("gfxGenInfo", 4, (V th20342, V c_15660, V g_15661, V t_15662, V near_15663) => {
 V px_15664 = default;
 V py_15665 = default;
 #line 11130 "game"
@@ -82014,10 +82020,10 @@ R.CallM(c_15660, KG.k_fillRect, R.Sub(px_15664, ((V)1)), R.Sub(py_15665, ((V)9))
 return V.Undef;
 }));
 #line 11131 "game"
-GL.c_gfxSurvInfo.v = R.Ctor(R.Fn("gfxSurvInfo", 3, (V th20344, V c_15666, V s_15667, V t_15668) => {
-V _t20345 = default;
+GL.c_gfxSurvInfo.v = R.Ctor(R.Fn("gfxSurvInfo", 3, (V th20343, V c_15666, V s_15667, V t_15668) => {
+V _t20344 = default;
 #line 11131 "game"
-if ((R.Lt(R.Get(s_15667, KG.k_hp), (R.T(_t20345 = R.Get(s_15667, KG.k_maxHp)) ? _t20345 : ((V)2))) && R.SEq(R.Get(s_15667, KG.k_state), ((V)"normal"))))
+if ((R.Lt(R.Get(s_15667, KG.k_hp), (R.T(_t20344 = R.Get(s_15667, KG.k_maxHp)) ? _t20344 : ((V)2))) && R.SEq(R.Get(s_15667, KG.k_state), ((V)"normal"))))
 {
 #line 11131 "game"
 R.Set(c_15666, KG.k_fillStyle, ((V)"#ffd23a"));
@@ -82050,7 +82056,7 @@ R.Call(GL.c_star.v, V.Undef, c_15666, R.Add(R.Get(s_15667, KG.k_x), R.Mul(R.Call
 return V.Undef;
 }));
 #line 11133 "game"
-GL.c_gfxKillInfo.v = R.Ctor(R.Fn("gfxKillInfo", 3, (V th20346, V c_15671, V k_15672, V t_15673) => {
+GL.c_gfxKillInfo.v = R.Ctor(R.Fn("gfxKillInfo", 3, (V th20345, V c_15671, V k_15672, V t_15673) => {
 #line 11133 "game"
 if (R.Gt(R.Get(k_15672, KG.k_stun), ((V)0)))
 {
@@ -82073,8 +82079,8 @@ R.Call(GL.c_star.v, V.Undef, c_15671, R.Add(R.Get(k_15672, KG.k_x), R.Mul(R.Call
 return V.Undef;
 }));
 #line 11136 "game"
-GL.c_gfxPack.v = R.Ctor(R.Fn("gfxPack", 5, (V th20347, V V_15676, V vis_15677, V ents_15678, V kA_15679, V t_15680) => {
-V _t20348 = default, _t20349 = default, _t20354 = default, _t20357 = default, _t20359 = default, _t20360 = default, _t20362 = default, _t20363 = default, _t20364 = default, _t20365 = default, _t20366 = default, _t20367 = default, _t20371 = default, _t20372 = default, _t20374 = default;
+GL.c_gfxPack.v = R.Ctor(R.Fn("gfxPack", 5, (V th20346, V V_15676, V vis_15677, V ents_15678, V kA_15679, V t_15680) => {
+V _t20347 = default, _t20348 = default, _t20353 = default, _t20356 = default, _t20358 = default, _t20359 = default, _t20361 = default, _t20362 = default, _t20363 = default, _t20364 = default, _t20365 = default, _t20366 = default, _t20370 = default, _t20371 = default, _t20373 = default;
 V n0_15681 = default;
 V br_15682 = default;
 V sg_15683 = default;
@@ -82087,15 +82093,15 @@ n0_15681 = R.Get(GL.c_GFX.v, KG.k_n);
 #line 11137 "game"
 br_15682 = R.Get(R.Get(GL.c_S.v, KG.k_set), KG.k_bright);
 #line 11138 "game"
-R.CallN(GL.c_gfxP.v, V.Undef, ((V)1), R.Get(GL.c_GFX.v, KG.k_frame), R.Get(GL.c_GFX.v, KG.k_cx), R.Get(GL.c_GFX.v, KG.k_cy), R.Get(GL.c_GFX.v, KG.k_sc), R.Get(GL.c_cv.v, KG.k_width), R.Get(GL.c_cv.v, KG.k_height), GL.c_DPR.v, GL.c_VS.v, (R.SEq(R.Get(GL.c_G.v, KG.k_role), ((V)"k")) ? ((V)1) : ((V)0)), t_15680, br_15682, R.Get(GL.c_G.v, KG.k_outage), (R.T(R.Get(GL.c_G.v, KG.k_power)) ? ((V)1) : ((V)0)), GL.c_MW.v, GL.c_MH.v, GL.c_TS.v, R.Get(V_15676, KG.k_x), R.Get(V_15676, KG.k_y), R.Get(V_15676, KG.k_face), R.Get(vis_15677, KG.k_near), R.Get(vis_15677, KG.k_len), R.Get(vis_15677, KG.k_half), (R.SEq(R.Get(V_15676, KG.k_kind), ((V)"k")) ? ((V)1) : ((V)0)), ((R.SEq(R.Get(V_15676, KG.k_kind), ((V)"s")) && R.SEq(R.Get(V_15676, KG.k_hp), ((V)1))) ? ((V)1) : ((V)0)), (R.T(_t20348 = R.Get(GL.c_G.v, KG.k_shake)) ? _t20348 : ((V)0)), (R.T(_t20349 = R.Get(GL.c_G.v, KG.k_redFlash)) ? _t20349 : ((V)0)), R.Get(GL.c_GFX.v, KG.k_mapVer));
+R.CallN(GL.c_gfxP.v, V.Undef, ((V)1), R.Get(GL.c_GFX.v, KG.k_frame), R.Get(GL.c_GFX.v, KG.k_cx), R.Get(GL.c_GFX.v, KG.k_cy), R.Get(GL.c_GFX.v, KG.k_sc), R.Get(GL.c_cv.v, KG.k_width), R.Get(GL.c_cv.v, KG.k_height), GL.c_DPR.v, GL.c_VS.v, (R.SEq(R.Get(GL.c_G.v, KG.k_role), ((V)"k")) ? ((V)1) : ((V)0)), t_15680, br_15682, R.Get(GL.c_G.v, KG.k_outage), (R.T(R.Get(GL.c_G.v, KG.k_power)) ? ((V)1) : ((V)0)), GL.c_MW.v, GL.c_MH.v, GL.c_TS.v, R.Get(V_15676, KG.k_x), R.Get(V_15676, KG.k_y), R.Get(V_15676, KG.k_face), R.Get(vis_15677, KG.k_near), R.Get(vis_15677, KG.k_len), R.Get(vis_15677, KG.k_half), (R.SEq(R.Get(V_15676, KG.k_kind), ((V)"k")) ? ((V)1) : ((V)0)), ((R.SEq(R.Get(V_15676, KG.k_kind), ((V)"s")) && R.SEq(R.Get(V_15676, KG.k_hp), ((V)1))) ? ((V)1) : ((V)0)), (R.T(_t20347 = R.Get(GL.c_G.v, KG.k_shake)) ? _t20347 : ((V)0)), (R.T(_t20348 = R.Get(GL.c_G.v, KG.k_redFlash)) ? _t20348 : ((V)0)), R.Get(GL.c_GFX.v, KG.k_mapVer));
 #line 11140 "game"
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(GL.c_LAMPS.v, KG.k_length));
 #line 11140 "game"
 {
-foreach (V _it20350 in R.Iter(GL.c_LAMPS.v))
+foreach (V _it20349 in R.Iter(GL.c_LAMPS.v))
 {
 V l_15688 = default;
-l_15688 = _it20350;
+l_15688 = _it20349;
 {
 V n_15689 = default;
 #line 11140 "game"
@@ -82111,10 +82117,10 @@ sg_15683 = (R.Le(R.Get(GL.c_G.v, KG.k_outage), ((V)0)) ? GL.c_STATIC_GLOW.v : ((
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(sg_15683, KG.k_length));
 #line 11141 "game"
 {
-foreach (V _it20351 in R.Iter(sg_15683))
+foreach (V _it20350 in R.Iter(sg_15683))
 {
 V g_15690 = default;
-g_15690 = _it20351;
+g_15690 = _it20350;
 {
 #line 11141 "game"
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(g_15690, KG.k_x), R.Get(g_15690, KG.k_y), R.Get(g_15690, KG.k_r), R.Mul(R.Get(g_15690, KG.k_i), R.Add(((V)(0.8D)), R.Mul(((V)(0.2D)), R.CallM(GL.c_Math.Get(), KG.k_sin, R.Add(R.Mul(R.Get(GL.c_G.v, KG.k_t), ((V)7)), R.Get(g_15690, KG.k_x)))))));
@@ -82125,10 +82131,10 @@ R.Call(GL.c_gfxP.v, V.Undef, R.Get(g_15690, KG.k_x), R.Get(g_15690, KG.k_y), R.G
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(R.Get(GL.c_G.v, KG.k_gens), KG.k_length));
 #line 11142 "game"
 {
-foreach (V _it20352 in R.Iter(R.Get(GL.c_G.v, KG.k_gens)))
+foreach (V _it20351 in R.Iter(R.Get(GL.c_G.v, KG.k_gens)))
 {
 V g_15691 = default;
-g_15691 = _it20352;
+g_15691 = _it20351;
 {
 #line 11142 "game"
 R.CallN(GL.c_gfxP.v, V.Undef, R.Get(g_15691, KG.k_x), R.Get(g_15691, KG.k_y), R.Get(g_15691, KG.k_tx), R.Get(g_15691, KG.k_ty), R.Get(g_15691, KG.k_prog), (R.T(R.Get(g_15691, KG.k_done)) ? ((V)1) : ((V)0)), (R.Gt(R.Get(g_15691, KG.k_rep), ((V)0)) ? ((V)1) : ((V)0)));
@@ -82139,13 +82145,13 @@ R.CallN(GL.c_gfxP.v, V.Undef, R.Get(g_15691, KG.k_x), R.Get(g_15691, KG.k_y), R.
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(GL.c_DOORLIST.v, KG.k_length));
 #line 11143 "game"
 {
-foreach (V _it20353 in R.Iter(GL.c_DOORLIST.v))
+foreach (V _it20352 in R.Iter(GL.c_DOORLIST.v))
 {
 V d_15692 = default;
-d_15692 = _it20353;
+d_15692 = _it20352;
 {
 #line 11143 "game"
-R.CallN(GL.c_gfxP.v, V.Undef, R.Get(d_15692, KG.k_x), R.Get(d_15692, KG.k_y), (R.T(R.Get(d_15692, KG.k_vert)) ? ((V)1) : ((V)0)), R.Get(d_15692, KG.k_anim), (R.T(R.Get(d_15692, KG.k_broken)) ? ((V)1) : ((V)0)), R.Sub(R.Get(GL.c_G.v, KG.k_t), (R.T(_t20354 = R.Get(d_15692, KG.k_hitT)) ? _t20354 : ((V)(-9)))), (R.T(R.Get(d_15692, KG.k_open)) ? ((V)1) : ((V)0)));
+R.CallN(GL.c_gfxP.v, V.Undef, R.Get(d_15692, KG.k_x), R.Get(d_15692, KG.k_y), (R.T(R.Get(d_15692, KG.k_vert)) ? ((V)1) : ((V)0)), R.Get(d_15692, KG.k_anim), (R.T(R.Get(d_15692, KG.k_broken)) ? ((V)1) : ((V)0)), R.Sub(R.Get(GL.c_G.v, KG.k_t), (R.T(_t20353 = R.Get(d_15692, KG.k_hitT)) ? _t20353 : ((V)(-9)))), (R.T(R.Get(d_15692, KG.k_open)) ? ((V)1) : ((V)0)));
 }
 }
 }
@@ -82153,10 +82159,10 @@ R.CallN(GL.c_gfxP.v, V.Undef, R.Get(d_15692, KG.k_x), R.Get(d_15692, KG.k_y), (R
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(R.Get(GL.c_G.v, KG.k_hides), KG.k_length));
 #line 11144 "game"
 {
-foreach (V _it20355 in R.Iter(R.Get(GL.c_G.v, KG.k_hides)))
+foreach (V _it20354 in R.Iter(R.Get(GL.c_G.v, KG.k_hides)))
 {
 V h_15693 = default;
-h_15693 = _it20355;
+h_15693 = _it20354;
 {
 #line 11144 "game"
 R.Call(GL.c_gfxP.v, V.Undef, (R.SEq(R.Get(h_15693, KG.k_type), ((V)"locker")) ? ((V)1) : ((V)0)), R.Get(h_15693, KG.k_tx), R.Get(h_15693, KG.k_ty), (R.Gt(R.Get(h_15693, KG.k_shake), ((V)0)) ? ((V)1) : ((V)0)));
@@ -82167,20 +82173,20 @@ R.Call(GL.c_gfxP.v, V.Undef, (R.SEq(R.Get(h_15693, KG.k_type), ((V)"locker")) ? 
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(R.Get(GL.c_G.v, KG.k_gates), KG.k_length));
 #line 11145 "game"
 {
-foreach (V _it20356 in R.Iter(R.Get(GL.c_G.v, KG.k_gates)))
+foreach (V _it20355 in R.Iter(R.Get(GL.c_G.v, KG.k_gates)))
 {
 V g_15694 = default;
-g_15694 = _it20356;
+g_15694 = _it20355;
 {
 V tx_15695 = default;
 V ty_15696 = default;
 #line 11145 "game"
-_t20357 = R.GetI(R.Get(R.Get(g_15694, KG.k_def), KG.k_tiles), ((V)0));
-var _a20358 = R.ToArr(_t20357);
-_t20359 = _a20358.At(0);
-tx_15695 = _t20359;
-_t20360 = _a20358.At(1);
-ty_15696 = _t20360;
+_t20356 = R.GetI(R.Get(R.Get(g_15694, KG.k_def), KG.k_tiles), ((V)0));
+var _a20357 = R.ToArr(_t20356);
+_t20358 = _a20357.At(0);
+tx_15695 = _t20358;
+_t20359 = _a20357.At(1);
+ty_15696 = _t20359;
 #line 11145 "game"
 R.CallN(GL.c_gfxP.v, V.Undef, tx_15695, ty_15696, R.Get(g_15694, KG.k_side), R.Get(g_15694, KG.k_anim), (R.T(R.Get(g_15694, KG.k_open)) ? ((V)1) : ((V)0)), R.Get(g_15694, KG.k_lx), R.Get(g_15694, KG.k_ly), R.Get(g_15694, KG.k_prog));
 }
@@ -82194,10 +82200,10 @@ at_15685 = R.Get(GL.c_GFX.v, KG.k_n);
 R.Call(GL.c_gfxP.v, V.Undef, ((V)0));
 #line 11148 "game"
 {
-foreach (V _it20361 in R.Iter(ents_15678))
+foreach (V _it20360 in R.Iter(ents_15678))
 {
 V e_15697 = default;
-e_15697 = _it20361;
+e_15697 = _it20360;
 {
 #line 11148 "game"
 if (!R.T(R.Call(GL.c_gfxOwns.v, V.Undef, e_15697)))
@@ -82211,7 +82217,7 @@ R.PostInc(ref ne_15684, 1);
 if (R.SEq(R.Get(e_15697, KG.k_kind), ((V)"s")))
 {
 #line 11149 "game"
-R.CallN(GL.c_gfxP.v, V.Undef, ((V)0), R.Call(GL.c_gfxS.v, V.Undef, R.Call(GL.c_gfxArtKey.v, V.Undef, R.Get(e_15697, KG.k_ch))), R.Get(e_15697, KG.k_x), R.Get(e_15697, KG.k_y), R.Get(e_15697, KG.k_face), (R.T(_t20362 = R.GetI(GL.c_GFX_SST.v, R.Get(e_15697, KG.k_state))) ? _t20362 : ((V)0)), (R.T(R.Get(e_15697, KG.k_moving)) ? ((V)1) : ((V)0)), (R.T(R.Get(e_15697, KG.k_sprint)) ? ((V)1) : ((V)0)), R.Get(e_15697, KG.k_hp), (R.Gt(R.Get(e_15697, KG.k_invis), ((V)0)) ? ((V)(0.4D)) : ((V)1)), ((R.T(R.Get(e_15697, KG.k_repairing)) || R.T(R.Get(e_15697, KG.k_act))) ? ((V)1) : ((V)0)), (R.T(_t20363 = R.Get(e_15697, KG.k_burst)) ? _t20363 : ((V)0)), ((V)0), ((V)0), ((V)0), (R.SEq(e_15697, V_15676) ? ((V)1) : ((V)0)));
+R.CallN(GL.c_gfxP.v, V.Undef, ((V)0), R.Call(GL.c_gfxS.v, V.Undef, R.Call(GL.c_gfxArtKey.v, V.Undef, R.Get(e_15697, KG.k_ch))), R.Get(e_15697, KG.k_x), R.Get(e_15697, KG.k_y), R.Get(e_15697, KG.k_face), (R.T(_t20361 = R.GetI(GL.c_GFX_SST.v, R.Get(e_15697, KG.k_state))) ? _t20361 : ((V)0)), (R.T(R.Get(e_15697, KG.k_moving)) ? ((V)1) : ((V)0)), (R.T(R.Get(e_15697, KG.k_sprint)) ? ((V)1) : ((V)0)), R.Get(e_15697, KG.k_hp), (R.Gt(R.Get(e_15697, KG.k_invis), ((V)0)) ? ((V)(0.4D)) : ((V)1)), ((R.T(R.Get(e_15697, KG.k_repairing)) || R.T(R.Get(e_15697, KG.k_act))) ? ((V)1) : ((V)0)), (R.T(_t20362 = R.Get(e_15697, KG.k_burst)) ? _t20362 : ((V)0)), ((V)0), ((V)0), ((V)0), (R.SEq(e_15697, V_15676) ? ((V)1) : ((V)0)));
 }
 else
 {
@@ -82222,7 +82228,7 @@ ci_15698 = R.CallM(R.Get(GL.c_G.v, KG.k_killers), KG.k_indexOf, e_15697);
 #line 11150 "game"
 cs_15699 = (R.T(R.Get(e_15697, KG.k_carry)) ? R.CallM(R.Get(GL.c_G.v, KG.k_surv), KG.k_indexOf, R.Get(e_15697, KG.k_carry)) : ((V)(-1)));
 #line 11150 "game"
-R.CallN(GL.c_gfxP.v, V.Undef, ((V)1), R.Call(GL.c_gfxS.v, V.Undef, R.Call(GL.c_gfxArtKey.v, V.Undef, R.Get(e_15697, KG.k_ch))), R.Get(e_15697, KG.k_x), R.Get(e_15697, KG.k_y), R.Get(e_15697, KG.k_face), ((V)0), (R.T(R.Get(e_15697, KG.k_moving)) ? ((V)1) : ((V)0)), ((V)0), ((V)0), ((R.GetI(kA_15679, ci_15698)).IsUndef ? ((V)1) : R.GetI(kA_15679, ci_15698)), (R.T(_t20364 = R.Get(e_15697, KG.k_swing)) ? _t20364 : ((V)0)), (R.T(_t20365 = R.Get(e_15697, KG.k_lunge)) ? _t20365 : ((V)0)), (R.T(_t20366 = R.Get(e_15697, KG.k_wipe)) ? _t20366 : ((V)0)), (R.T(_t20367 = R.Get(e_15697, KG.k_stun)) ? _t20367 : ((V)0)), (R.SEq(e_15697, V_15676) ? ((V)1) : ((V)0)), cs_15699, (R.Ge(cs_15699, ((V)0)) ? R.Call(GL.c_gfxS.v, V.Undef, R.Get(R.Get(R.Get(e_15697, KG.k_carry), KG.k_ch), KG.k_id)) : ((V)(-1))), ((R.T(R.Get(e_15697, KG.k_carry)) && R.T(R.Call(GL.c_gfxOwns.v, V.Undef, R.Get(e_15697, KG.k_carry)))) ? ((V)1) : ((V)0)));
+R.CallN(GL.c_gfxP.v, V.Undef, ((V)1), R.Call(GL.c_gfxS.v, V.Undef, R.Call(GL.c_gfxArtKey.v, V.Undef, R.Get(e_15697, KG.k_ch))), R.Get(e_15697, KG.k_x), R.Get(e_15697, KG.k_y), R.Get(e_15697, KG.k_face), ((V)0), (R.T(R.Get(e_15697, KG.k_moving)) ? ((V)1) : ((V)0)), ((V)0), ((V)0), ((R.GetI(kA_15679, ci_15698)).IsUndef ? ((V)1) : R.GetI(kA_15679, ci_15698)), (R.T(_t20363 = R.Get(e_15697, KG.k_swing)) ? _t20363 : ((V)0)), (R.T(_t20364 = R.Get(e_15697, KG.k_lunge)) ? _t20364 : ((V)0)), (R.T(_t20365 = R.Get(e_15697, KG.k_wipe)) ? _t20365 : ((V)0)), (R.T(_t20366 = R.Get(e_15697, KG.k_stun)) ? _t20366 : ((V)0)), (R.SEq(e_15697, V_15676) ? ((V)1) : ((V)0)), cs_15699, (R.Ge(cs_15699, ((V)0)) ? R.Call(GL.c_gfxS.v, V.Undef, R.Get(R.Get(R.Get(e_15697, KG.k_carry), KG.k_ch), KG.k_id)) : ((V)(-1))), ((R.T(R.Get(e_15697, KG.k_carry)) && R.T(R.Call(GL.c_gfxOwns.v, V.Undef, R.Get(e_15697, KG.k_carry)))) ? ((V)1) : ((V)0)));
 }
 }
 }
@@ -82233,10 +82239,10 @@ R.SetI(R.Get(GL.c_GFX.v, KG.k_pk), at_15685, ne_15684);
 ol_15686 = ((V)R.Arr());
 #line 11153 "game"
 {
-foreach (V _it20368 in R.Iter(R.Get(GL.c_G.v, KG.k_surv)))
+foreach (V _it20367 in R.Iter(R.Get(GL.c_G.v, KG.k_surv)))
 {
 V o_15700 = default;
-o_15700 = _it20368;
+o_15700 = _it20367;
 {
 #line 11153 "game"
 if (((R.SEq(o_15700, V_15676) || R.SNe(R.Get(o_15700, KG.k_state), ((V)"normal"))) || (R.Gt(R.Get(o_15700, KG.k_invis), ((V)0)) && R.SEq(R.Get(GL.c_G.v, KG.k_role), ((V)"k")))))
@@ -82259,10 +82265,10 @@ R.CallM(ol_15686, KG.k_push, o_15700);
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(ol_15686, KG.k_length));
 #line 11154 "game"
 {
-foreach (V _it20369 in R.Iter(ol_15686))
+foreach (V _it20368 in R.Iter(ol_15686))
 {
 V o_15701 = default;
-o_15701 = _it20369;
+o_15701 = _it20368;
 {
 V p_15702 = default;
 #line 11154 "game"
@@ -82276,16 +82282,16 @@ R.Call(GL.c_gfxP.v, V.Undef, R.Get(o_15701, KG.k_x), R.Get(o_15701, KG.k_y), R.G
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(R.Get(GL.c_G.v, KG.k_fx), KG.k_length));
 #line 11156 "game"
 {
-foreach (V _it20370 in R.Iter(R.Get(GL.c_G.v, KG.k_fx)))
+foreach (V _it20369 in R.Iter(R.Get(GL.c_G.v, KG.k_fx)))
 {
 V f_15703 = default;
-f_15703 = _it20370;
+f_15703 = _it20369;
 {
 V ty_15704 = default;
 #line 11156 "game"
 ty_15704 = (R.SEq(R.Get(f_15703, KG.k_type), ((V)"flash")) ? ((V)1) : (R.SEq(R.Get(f_15703, KG.k_type), ((V)"cone")) ? ((V)2) : (R.SEq(R.Get(f_15703, KG.k_type), ((V)"hit")) ? ((V)3) : (R.SEq(R.Get(f_15703, KG.k_type), ((V)"puff")) ? ((V)4) : ((V)0)))));
 #line 11156 "game"
-R.CallN(GL.c_gfxP.v, V.Undef, ty_15704, R.Get(f_15703, KG.k_x), R.Get(f_15703, KG.k_y), R.Get(f_15703, KG.k_t), (R.T(_t20371 = R.Get(f_15703, KG.k_r)) ? _t20371 : ((V)0)), (R.T(_t20372 = R.Get(f_15703, KG.k_a)) ? _t20372 : ((V)0)));
+R.CallN(GL.c_gfxP.v, V.Undef, ty_15704, R.Get(f_15703, KG.k_x), R.Get(f_15703, KG.k_y), R.Get(f_15703, KG.k_t), (R.T(_t20370 = R.Get(f_15703, KG.k_r)) ? _t20370 : ((V)0)), (R.T(_t20371 = R.Get(f_15703, KG.k_a)) ? _t20371 : ((V)0)));
 }
 }
 }
@@ -82293,13 +82299,13 @@ R.CallN(GL.c_gfxP.v, V.Undef, ty_15704, R.Get(f_15703, KG.k_x), R.Get(f_15703, K
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(R.Get(GL.c_G.v, KG.k_surv), KG.k_length));
 #line 11158 "game"
 {
-foreach (V _it20373 in R.Iter(R.Get(GL.c_G.v, KG.k_surv)))
+foreach (V _it20372 in R.Iter(R.Get(GL.c_G.v, KG.k_surv)))
 {
 V s_15705 = default;
-s_15705 = _it20373;
+s_15705 = _it20372;
 {
 #line 11158 "game"
-R.Call(GL.c_gfxP.v, V.Undef, R.Get(s_15705, KG.k_x), R.Get(s_15705, KG.k_y), (R.T(_t20374 = R.GetI(GL.c_GFX_SST.v, R.Get(s_15705, KG.k_state))) ? _t20374 : ((V)0)), R.Get(s_15705, KG.k_hp), (R.T(R.Get(s_15705, KG.k_moving)) ? ((V)1) : ((V)0)));
+R.Call(GL.c_gfxP.v, V.Undef, R.Get(s_15705, KG.k_x), R.Get(s_15705, KG.k_y), (R.T(_t20373 = R.GetI(GL.c_GFX_SST.v, R.Get(s_15705, KG.k_state))) ? _t20373 : ((V)0)), R.Get(s_15705, KG.k_hp), (R.T(R.Get(s_15705, KG.k_moving)) ? ((V)1) : ((V)0)));
 }
 }
 }
@@ -82309,10 +82315,10 @@ cl_15687 = R.Call(GL.c_crossList.v, V.Undef);
 R.Call(GL.c_gfxP.v, V.Undef, R.Get(cl_15687, KG.k_length));
 #line 11160 "game"
 {
-foreach (V _it20375 in R.Iter(cl_15687))
+foreach (V _it20374 in R.Iter(cl_15687))
 {
 V cr_15706 = default;
-cr_15706 = _it20375;
+cr_15706 = _it20374;
 {
 V hit_15707 = default;
 #line 11160 "game"
@@ -82338,11 +82344,12 @@ return R.Sub(R.Get(GL.c_GFX.v, KG.k_n), n0_15681);
 return V.Undef;
 }));
 #line 11165 "game"
-GL.c_gfxMap.v = R.Ctor(R.Fn("gfxMap", 0, (V th20376) => {
+GL.c_gfxMap.v = R.Ctor(R.Fn("gfxMap", 0, (V th20375) => {
 V _t20379 = default;
 #line 11165 "game"
-return ((V)JsObject.New().P(KG.k_id, GL.c_CUR_MAP.v).P(KG.k_full, (R.T(R.Call(GL.c_gfxFullMap.v, V.Undef)) ? ((V)1) : ((V)0))).P(KG.k_MW, GL.c_MW.v).P(KG.k_MH, GL.c_MH.v).P(KG.k_TS, GL.c_TS.v).P(KG.k_tiles, GL.c_tiles.v).P(KG.k_objAt, GL.c_objAt.v).P(KG.k_roomOf, GL.c_roomOf.v).P(KG.k_rooms, R.CallM(R.CallM(GL.c_ROOMS.v, KG.k_map, ((V)R.Fn("", 1, (V _ath20377, V r_15709) => {
-return R.CallM(((V)R.Arr(R.Get(r_15709, KG.k_id), R.Get(r_15709, KG.k_x), R.Get(r_15709, KG.k_y), R.Get(r_15709, KG.k_w), R.Get(r_15709, KG.k_h), R.Get(r_15709, KG.k_floor), R.Get(r_15709, KG.k_wall), R.Call(GL.c_gfxRoomOut.v, V.Undef, r_15709), (R.T(R.Get(r_15709, KG.k_hedge)) ? ((V)1) : ((V)0)))), KG.k_join, ((V)"|"));
+return ((V)JsObject.New().P(KG.k_id, GL.c_CUR_MAP.v).P(KG.k_full, (R.T(R.Call(GL.c_gfxFullMap.v, V.Undef)) ? ((V)1) : ((V)0))).P(KG.k_MW, GL.c_MW.v).P(KG.k_MH, GL.c_MH.v).P(KG.k_TS, GL.c_TS.v).P(KG.k_tiles, GL.c_tiles.v).P(KG.k_objAt, GL.c_objAt.v).P(KG.k_roomOf, GL.c_roomOf.v).P(KG.k_rooms, R.CallM(R.CallM(GL.c_ROOMS.v, KG.k_map, ((V)R.Fn("", 1, (V _ath20376, V r_15709) => {
+V _t20377 = default;
+return R.CallM(((V)R.Arr(R.Get(r_15709, KG.k_id), R.Get(r_15709, KG.k_x), R.Get(r_15709, KG.k_y), R.Get(r_15709, KG.k_w), R.Get(r_15709, KG.k_h), R.Get(r_15709, KG.k_floor), R.Get(r_15709, KG.k_wall), R.Call(GL.c_gfxRoomOut.v, V.Undef, r_15709), (R.T(R.Get(r_15709, KG.k_hedge)) ? ((V)1) : ((V)0)), (R.T(_t20377 = R.Get(r_15709, KG.k_wk)) ? _t20377 : ((V)"")))), KG.k_join, ((V)"|"));
 }))), KG.k_join, ((V)";"))).P(KG.k_stage, ((V)R.Arr(R.Get(GL.c_STAGE_Z.v, KG.k_x0), R.Get(GL.c_STAGE_Z.v, KG.k_y0), R.Get(GL.c_STAGE_Z.v, KG.k_x1), R.Get(GL.c_STAGE_Z.v, KG.k_y1)))).P(KG.k_slots, R.CallM(GL.c_STAGE_SLOTS.v, KG.k_flat)).P(KG.k_curtain, ((V)R.Arr(R.Get(R.Get(GL.c_MAPDEF.v, KG.k_curtain), KG.k_x0), R.Get(R.Get(GL.c_MAPDEF.v, KG.k_curtain), KG.k_x1), R.Get(R.Get(GL.c_MAPDEF.v, KG.k_curtain), KG.k_y)))).P(KG.k_grates, R.CallM(GL.c_GRATE_T.v, KG.k_flat)).P(KG.k_speakers, R.CallM(GL.c_SPEAKER_T.v, KG.k_flat)).P(KG.k_gatesDef, R.CallM(R.CallM(GL.c_GATE_DEF.v, KG.k_map, ((V)R.Fn("", 1, (V _ath20378, V g_15710) => {
 return ((V)R.Arr(R.GetI(R.GetI(R.Get(g_15710, KG.k_tiles), ((V)0)), ((V)0)), R.GetI(R.GetI(R.Get(g_15710, KG.k_tiles), ((V)0)), ((V)1)), R.Get(g_15710, KG.k_side)));
 }))), KG.k_flat)).P(KG.k_vents, R.CallM((R.T(_t20379 = R.Get(GL.c_MAPDEF.v, KG.k_VENT_PAIRS)) ? _t20379 : ((V)R.Arr())), KG.k_flat, ((V)2))));

@@ -51,7 +51,7 @@ namespace WW
             var sh = Resources.Load<Shader>("WWComposite"); mat = new Material(sh);
             var cam = Camera.main; if (cam != null) { cam.clearFlags = CameraClearFlags.SolidColor; cam.backgroundColor = new Color32(8, 4, 10, 255); }
             BuildOverlay();
-            WW.Gfx.GfxWorld.Enabled = !Has("-nogfx"); WW.Gfx.GfxWorld.Art = Arg("-gfxart") ?? WW.Gfx.GfxWorld.DiscoverArt(); WW.Gfx.GfxWorld.Maps = Arg("-gfxmaps") ?? "pizza,castle,park"; WW.Gfx.GfxQuality.Parse(Arg("-gfxq"));
+            WW.Gfx.GfxWorld.Enabled = !Has("-nogfx"); WW.Gfx.GfxWorld.Art = Arg("-gfxart") ?? WW.Gfx.GfxWorld.DiscoverArt(); WW.Gfx.GfxWorld.Maps = Arg("-gfxmaps") ?? "pizza,castle,park,winslow,aqua,anime"; WW.Gfx.GfxQuality.Parse(Arg("-gfxq"));
             WW.Gfx.GfxWorld.Create(cam);
             WWAudio.Rate = AudioSettings.outputSampleRate > 0 ? AudioSettings.outputSampleRate : 48000;
             var al = FindObjectOfType<AudioListener>(); if (al == null) (cam != null ? cam.gameObject : gameObject).AddComponent<AudioListener>();
