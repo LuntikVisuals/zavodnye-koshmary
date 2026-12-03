@@ -36,7 +36,7 @@ function c52UpdateCups(dt){const C=WW52.CHICA,E=c52();
  for(const c of E.cups){c.t=Math.max(0,c.t-(c.st==='cling'?dt:0));c.jumpT=Math.max(0,c.jumpT-dt);
   if(c.st==='fly'){const r=c52Fly(c,dt,C.cupSpd,C.cupRange,C.cupHitR,s=>!c52CupOn(s));if(r)c52CupLand(c,r);continue}
   if(c.st==='cling'){const s=c.on;if(!c52Free(s)){c.st='wander';c.on=null;c.t=0;continue}c.x=s.x;c.y=s.y;s.revealT=Math.max(s.revealT,0.25);
-   if(c.jumpT<=0){const o=nearestBy(G.surv,s,C.jumpR,x=>x!==s&&c52Free(x)&&!c52CupOn(x));if(o){c52Cling(c,o);c.t=Math.max(c.t,0.01);continue}}
+   if(c.jumpT<=0){const o=nearestBy(G.surv,s,C.jumpR,x=>x!==s&&c52Free(x)&&!c52CupOn(x));if(o){const rem=c.t;c52Cling(c,o);c.t=Math.max(rem,0.01);continue}}
    if(c.t<=0){c.st='wander';c.on=null;c.jumpT=C.jumpGap;c.x=s.x+Math.cos(c.wa)*20;c.y=s.y+Math.sin(c.wa)*20;if(solidT(Math.floor(c.x/TS),Math.floor(c.y/TS))){c.x=s.x;c.y=s.y}}continue}
   if(c.st==='wander'){c.wt=(c.wt||0)-dt;if(c.wt<=0){c.wt=1+Math.random()*2;c.wa=Math.random()*TAU}
    const nx=c.x+Math.cos(c.wa)*C.wanderSpd*dt,ny=c.y+Math.sin(c.wa)*C.wanderSpd*dt;
