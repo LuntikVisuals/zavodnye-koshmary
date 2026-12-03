@@ -13,6 +13,9 @@ namespace WW.Gfx
         public int[] stage, slots, curtain, grates, speakers, gates, vents;
         public Transform root;
         public const int O_LOCKER = 1, O_GEN = 2, O_TABLE = 3, O_ARCADE = 4, O_COUNTER = 5, O_CRATE = 6, O_VENT = 7, O_DESK = 8, O_BOILER = 9, O_RACK = 10, O_PRIZE = 11;
+        public const int O_CAR = 13, O_BOOTH = 14, O_STAND = 15, O_TREE = 16;
+        public const int O_WATER = 17, O_RAMEN = 18, O_POST = 19, O_SAKURA = 20, O_LANTERN = 21, O_SHIP = 22, O_HAY = 23, O_FENCE = 24, O_FIRE = 25, O_RUBBLE = 26, O_BANNER = 27, O_SWORDS = 28, O_BARREL = 29, O_STOOL = 30;
+        public const int O_BED = 31, O_SHELF = 32, O_FIREPL = 33, O_SOFA = 34, O_PIANO = 35, O_BATH = 36, O_DOLLS = 37, O_COVER = 38, O_BENCH = 39, O_LOCKD = 40, O_STOVE = 41, O_CLOCK = 42;
         public int T(int x, int y) => x < 0 || y < 0 || x >= MW || y >= MH ? 1 : tiles[y * MW + x];
         public Room RoomAt(int x, int y) { if (x < 0 || y < 0 || x >= MW || y >= MH) return null; int r = roomOf[y * MW + x]; return r >= 0 && r < rooms.Length ? rooms[r] : null; }
 
@@ -100,6 +103,31 @@ namespace WW.Gfx
             return HedgeRoom(RoomAt(x - 1, y)) || HedgeRoom(RoomAt(x + 1, y)) || HedgeRoom(RoomAt(x, y - 1)) || HedgeRoom(RoomAt(x, y + 1));
         }
 
+        // 5.1 castle walls that the original draws as overlay props (floor shows through; no stone cap).
+        public bool CastlePropWall(int x, int y)
+        {
+            if (id != "castle" || T(x, y) != 1) return false;
+            if (y == 24 && (x == 31 || x == 32)) return true;                           // throne
+            if ((x >= 23 && x <= 24 || x >= 39 && x <= 40) && (y >= 16 && y <= 17 || y >= 21 && y <= 22)) return true; // pillars
+            if (x >= 59 && x <= 60 && y >= 17 && y <= 18) return true;                  // well
+            if (x >= 51 && x <= 52 && y >= 5 && y <= 6) return true;                    // armor stand
+            return false;
+        }
+        public bool StallTile(int x, int y)
+        {
+            if (id != "castle" || T(x, y) != 1) return false;
+            if (x == 50 && y >= 30 && y <= 32) return true;
+            if (x == 53 && y >= 30 && y <= 32) return true;
+            if (x == 59 && y >= 30 && y <= 32) return true;
+            if (y == 35 && x >= 51 && x <= 54) return true;
+            if (x == 51 && (y == 36 || y == 37)) return true;
+            if (y == 37 && x >= 57 && x <= 60) return true;
+            if (x == 60 && (y == 35 || y == 36)) return true;
+            return false;
+        }
+        public bool CastleMoat(int x, int y) => id == "castle" && y >= 33 && y <= 34 && x >= 32 && x <= 45 && x != 38 && x != 39;
+        public bool CastlePrincessBed(int x, int y) => id == "castle" && x >= 2 && x <= 3 && y >= 2 && y <= 3;
+
         public void Build(Transform parent)
         {
             var go = new GameObject("map_" + id); go.transform.SetParent(parent, false); root = go.transform;
@@ -107,7 +135,7 @@ namespace WW.Gfx
             var fl = new Dictionary<string, MB>();
             for (int y = 0; y < MH; y++) for (int x = 0; x < MW; x++)
                 {
-                    if (T(x, y) == 1) continue; var r = RoomAt(x, y); var lk = FloorLook(r != null ? r.floor : "hall");
+                    if (T(x, y) == 1 && !CastlePropWall(x, y)) continue; var r = RoomAt(x, y); var lk = FloorLook(r != null ? r.floor : "hall");
                     if (!fl.TryGetValue(lk.set, out var mb)) fl[lk.set] = mb = new MB();
                     // per-tile brightness variation (old, uneven floors)
                     float k = 0.95f + 0.1f * Hash(x, y); mb.QuadW(x * TS, y * TS, (x + 1) * TS, (y + 1) * TS, lk.rep, lk.tint * k);
@@ -140,6 +168,7 @@ namespace WW.Gfx
             for (int y = 0; y < MH; y++) for (int x = 0; x < MW; x++)
                 {
                     if (T(x, y) != 1) continue;
+                    if (CastlePropWall(x, y) || StallTile(x, y)) continue;
                     float px = x * TS, py = y * TS;
                     if (HedgeTile(x, y))
                     {

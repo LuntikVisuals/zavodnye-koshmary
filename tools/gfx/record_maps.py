@@ -19,10 +19,13 @@ TS = 32
 # (map, room_id, filename_tag, role, killer, cx_tiles, cy_tiles)
 SHOTS = [
     ('castle',  'garden', 'garden',  'k', 'knight',  1+7.5,  13+6.5),
+    ('castle',  'throne', 'throne',  'k', 'knight',  20+12,  13+6.5),
     ('park',    'plaza',  'plaza',   's', 'chorist', 20+12,  15+5.5),
+    ('park',    'wheel',  'wheel',   's', 'chorist', 1+9,    1+5),
     ('winslow', 'hall',   'hall',    's', 'chorist', 26+6,   29+5),
     ('aqua',    'dine',   'pool',    's', 'chorist', 20+12,  13+6.5),
     ('anime',   'garden', 'garden',  's', 'chorist', 20+12,  15+5.5),
+    ('anime',   'dock',   'dock',    's', 'chorist', 52,     3.5),
     ('pizza',   'dine',   'dine',    's', 'chorist', 20+12,  13+6.5),
 ]
 

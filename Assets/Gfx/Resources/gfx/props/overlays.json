@@ -1,0 +1,228 @@
+{
+  "places": [
+    {
+      "name": "ferris",
+      "map": "park",
+      "x": 180,
+      "y": 8,
+      "w": 280,
+      "h": 280
+    },
+    {
+      "name": "park_sign",
+      "map": "park",
+      "x": 668,
+      "y": 334,
+      "w": 200,
+      "h": 22
+    },
+    {
+      "name": "gallery",
+      "map": "park",
+      "x": 1080,
+      "y": 962,
+      "w": 368,
+      "h": 28
+    },
+    {
+      "name": "rink_rail",
+      "map": "park",
+      "x": 1466,
+      "y": 26,
+      "w": 524,
+      "h": 300
+    },
+    {
+      "name": "park_pipes",
+      "map": "park",
+      "x": 24,
+      "y": 956,
+      "w": 416,
+      "h": 296
+    },
+    {
+      "name": "park_001",
+      "map": "park",
+      "x": 1208,
+      "y": 492,
+      "w": 48,
+      "h": 64
+    },
+    {
+      "name": "carousel",
+      "map": "park",
+      "x": 928,
+      "y": 544,
+      "w": 192,
+      "h": 200
+    },
+    {
+      "name": "park_gate_w",
+      "map": "park",
+      "x": -2,
+      "y": 572,
+      "w": 96,
+      "h": 20
+    },
+    {
+      "name": "park_gate_e",
+      "map": "park",
+      "x": 1954,
+      "y": 572,
+      "w": 96,
+      "h": 20
+    },
+    {
+      "name": "longship",
+      "map": "anime",
+      "x": 1528,
+      "y": 40,
+      "w": 336,
+      "h": 112
+    },
+    {
+      "name": "moat",
+      "map": "castle",
+      "x": 1016,
+      "y": 1012,
+      "w": 464,
+      "h": 122
+    },
+    {
+      "name": "winch",
+      "map": "castle",
+      "x": 1116,
+      "y": 988,
+      "w": 40,
+      "h": 40
+    },
+    {
+      "name": "throne",
+      "map": "castle",
+      "x": 974,
+      "y": 748,
+      "w": 100,
+      "h": 56
+    },
+    {
+      "name": "pillar",
+      "map": "castle",
+      "x": 724,
+      "y": 500,
+      "w": 88,
+      "h": 92
+    },
+    {
+      "name": "pillar",
+      "map": "castle",
+      "x": 1236,
+      "y": 500,
+      "w": 88,
+      "h": 92
+    },
+    {
+      "name": "pillar",
+      "map": "castle",
+      "x": 724,
+      "y": 660,
+      "w": 88,
+      "h": 92
+    },
+    {
+      "name": "pillar",
+      "map": "castle",
+      "x": 1236,
+      "y": 660,
+      "w": 88,
+      "h": 92
+    },
+    {
+      "name": "well",
+      "map": "castle",
+      "x": 1880,
+      "y": 536,
+      "w": 80,
+      "h": 80
+    },
+    {
+      "name": "princess_bed",
+      "map": "castle",
+      "x": 58,
+      "y": 58,
+      "w": 76,
+      "h": 76
+    },
+    {
+      "name": "spiral_stair",
+      "map": "castle",
+      "x": 446,
+      "y": 158,
+      "w": 68,
+      "h": 68
+    },
+    {
+      "name": "armor",
+      "map": "castle",
+      "x": 1628,
+      "y": 156,
+      "w": 72,
+      "h": 72
+    },
+    {
+      "name": "castle_hay",
+      "map": "castle",
+      "x": 1528,
+      "y": 1048,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "castle_hay",
+      "map": "castle",
+      "x": 1944,
+      "y": 1080,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "castle_hay",
+      "map": "castle",
+      "x": 1816,
+      "y": 984,
+      "w": 48,
+      "h": 48
+    },
+    {
+      "name": "bed_v",
+      "map": "winslow",
+      "x": 124,
+      "y": 476,
+      "w": 40,
+      "h": 72
+    },
+    {
+      "name": "bed_v",
+      "map": "winslow",
+      "x": 860,
+      "y": 476,
+      "w": 40,
+      "h": 72
+    },
+    {
+      "name": "bed_v",
+      "map": "winslow",
+      "x": 1500,
+      "y": 444,
+      "w": 40,
+      "h": 72
+    },
+    {
+      "name": "bed_v",
+      "map": "winslow",
+      "x": 1820,
+      "y": 444,
+      "w": 40,
+      "h": 72
+    }
+  ]
+}

@@ -1,57 +1,80 @@
 #!/usr/bin/env python3
-"""Bakes prop sprites from the ORIGINAL 4.0.1 drawing code (drawObj/drawLocker/drawDoor/drawGen/drawGate) at high resolution,
-without the hard drop shadows (the engine adds soft ones). Output: art/props/raw/<name>.png (+ props.json with window sizes)."""
+"""Bakes prop sprites from the ORIGINAL canvas drawings:
+  - v4.0.1 drawObj / drawLocker / drawDoor / drawGen / drawGate (types 1–11 plus doors/gen/gate)
+  - v4.0.1 drawObj ids 13–42 (park CAR/BOOTH/STAND/TREE, anime 17–30, winslow 31–42)
+  - v4.0.1 decoratePark / decorateParkTop (ferris, carousel, rails, signs, pipes, gates)
+  - v4.0.1 anDecor longship and whBed
+  - patch 5.1 c51Props + stall wall tiles (throne, pillars, armor, princess bed, moat, drawbridge, well, winch, hay, spiral stair)
+without the hard drop shadows (the engine adds soft ones).
+Output: art/props/raw/<name>.png, art/props/raw/props.json, Assets/Gfx/Resources/gfx/props/overlays.json.
+No invented art — every sprite is a crop or window of the original drawing functions."""
 import os, json, base64
 from playwright.sync_api import sync_playwright
-R=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT=R+'/art/props/raw'; os.makedirs(OUT,exist_ok=True)
-SC=12
-JS=r'''
-(args)=>{
- const [SC]=args; const out={};
- let seed=7; const rnd0=Math.random;
- const shot=(name,W,H,fn,sd)=>{
-  const cv=document.createElement('canvas');cv.width=W*SC;cv.height=H*SC;const c=cv.getContext('2d');
-  const fill0=c.fill.bind(c), fr0=c.fillRect.bind(c);
-  const skip=()=>{const f=String(c.fillStyle);return f==='rgba(0, 0, 0, 0.4)'||f==='rgba(0, 0, 0, 0.45)'||f==='rgba(0, 0, 0, 0.3)'};
-  c.fill=(...a)=>{if(skip())return;return fill0(...a)}; c.fillRect=(...a)=>{if(skip())return;return fr0(...a)};
-  seed=sd||7; Math.random=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646};
-  c.setTransform(SC,0,0,SC,0,0);
-  try{fn(c)}catch(e){out[name]='ERR '+e.message;Math.random=rnd0;return}
-  Math.random=rnd0; out[name]={W,H,png:cv.toDataURL('image/png')};
- };
- const Rf=(v)=>{const a=v.slice();let i=0;return ()=>a[(i++)%a.length]};
- // object tiles are drawn at tile (1,1) inside a 3x3-tile window then cropped to 48x48 around the tile centre
- const obj=(name,o,R,sd)=>shot(name,48,48,(c)=>{c.translate(-24,-24);drawObj(c,o,1,1,R)},sd);
- obj('table',O.TABLE,Rf([0.62,0.9]),3);
- for(let k=0;k<4;k++){shot('arcade'+k,48,48,(c)=>{c.translate(-24,-24);drawObj(c,O.ARCADE,1,1,Math.random)},[1000,90000000,76665,150000000][k])}
- obj('counter',O.COUNTER,Rf([0.3]));
- obj('crate',O.CRATE,Rf([0.5]));
- obj('vent',O.VENT,Rf([0.5]));
- obj('desk',O.DESK,Rf([0.5]));
- obj('boiler',O.BOILER,Rf([0.5]));
- obj('rack',O.RACK,Rf([0.5]),11);
- obj('prize',O.PRIZE,Rf([0.5]),5);
- shot('locker',48,48,(c)=>{c.translate(-24,-24);drawLocker(c,32,32,false)});
- shot('door',32,8,(c)=>{drawDoor(c,{vert:false,anim:0,broken:false},0,-12)});
- shot('door_broken',32,32,(c)=>{drawDoor(c,{broken:true},0,0)});
- const GG=window.G; window.G={t:0,power:false};
- try{
-  shot('gen',48,48,(c)=>{c.translate(-24,-24);drawGen(c,{tx:1,ty:1,prog:0,done:false,rep:0},0,false)});
- }finally{window.G=GG}
- // floor fixtures drawn on the map canvas (same code as the original's map pass), centred in a 32x32 window
- shot('speaker',32,32,(c)=>{const px=16,py=16;c.fillStyle='#111';c.fillRect(px-7,py-9,14,18);c.fillStyle='#333';c.beginPath();c.arc(px,py-3,4.5,0,TAU);c.fill();c.beginPath();c.arc(px,py+5,2.5,0,TAU);c.fill();c.strokeStyle='#555';c.strokeRect(px-7,py-9,14,18)});
- shot('grate',32,32,(c)=>{const px=16,py=16;c.fillStyle='#0b0b0c';c.fillRect(px-11,py-8,22,16);c.strokeStyle='#5d5f62';c.lineWidth=1.6;c.strokeRect(px-11,py-8,22,16);c.fillStyle='#46484b';for(let k=-5;k<=5;k+=3.4)c.fillRect(px-9,py+k-0.7,18,1.6);c.fillStyle='#777';[[-9,-6],[9,-6],[-9,6],[9,6]].forEach(([a,b])=>{c.beginPath();c.arc(px+a,py+b,1,0,TAU);c.fill()})});
- // shutter gate (closed), as drawGate draws its panel
- shot('gate',32,64,(c)=>{const px=0,py=0,h=64;c.fillStyle='#3a3a3a';c.fillRect(px,py,32,h);for(let y=py;y<py+h;y+=8){c.fillStyle=((y-py)/8)%2?'#d4a52a':'#1a1a1a';c.fillRect(px+2,y,28,4)}});
- return out;
-}'''
-with sync_playwright() as pw:
-    b=pw.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    pg=b.new_page(); pg.goto('file:///workspace/ww-unity/web/orig/game.html'); pg.wait_for_timeout(1500)
-    res=pg.evaluate(JS,[SC]); meta={}
-    for k,v in res.items():
-        if isinstance(v,str): print(k,v); continue
-        open(OUT+'/'+k+'.png','wb').write(base64.b64decode(v['png'].split(',')[1])); meta[k]={'w':v['W'],'h':v['H'],'scale':SC}
-    json.dump(meta,open(OUT+'/props.json','w'),indent=1); print(sorted(meta))
-    b.close()
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+OUT = R + '/art/props/raw'
+os.makedirs(OUT, exist_ok=True)
+SC = 12
+ORIG = 'file:///workspace/ww-unity/web/orig/game.html'
+CASTLE = R + '/tools/web/zz_p51_castle.js'
+CASTLEART = R + '/tools/web/zz_p51_castleart.js'
+PAGEJS = os.path.dirname(os.path.abspath(__file__)) + '/bake_props_page.js'
+OVERLAYS = R + '/Assets/Gfx/Resources/gfx/props/overlays.json'
+
+def main():
+    with sync_playwright() as p:
+        br = p.chromium.launch(
+            executable_path='/usr/bin/google-chrome',
+            args=['--allow-file-access-from-files', '--disable-web-security', '--no-sandbox', '--disable-gpu'])
+        pg = br.new_page(viewport={'width': 400, 'height': 400})
+        pg.goto(ORIG, wait_until='domcontentloaded', timeout=120000)
+        pg.wait_for_function('typeof drawObj==="function" && typeof MAPS==="object" && MAPS.pizza', timeout=60000)
+        # Patch 5.1 castle map + overlay art (not in the v4.0.1 bundle).
+        for path in (CASTLE, CASTLEART, PAGEJS):
+            pg.add_script_tag(path=path)
+        pg.wait_for_function('typeof window.__bakeProps==="function"', timeout=15000)
+        raw = pg.evaluate('sc => window.__bakeProps(sc)', SC)
+        br.close()
+
+    places = raw.pop('_places', []) if isinstance(raw, dict) else []
+    errs = raw.pop('_errs', []) if isinstance(raw, dict) else []
+    okc = raw.pop('_ok', 0) if isinstance(raw, dict) else 0
+    castle = raw.pop('_castle', None) if isinstance(raw, dict) else None
+    if castle:
+        print(castle)
+    meta = {}
+    failed = []
+    for k, v in raw.items():
+        if k.startswith('_'):
+            continue
+        if not isinstance(v, dict) or 'png' not in v:
+            failed.append(f'{k}: {v}')
+            print('FAIL', k, v)
+            continue
+        png = base64.b64decode(v['png'].split(',', 1)[1])
+        open(f'{OUT}/{k}.png', 'wb').write(png)
+        rec = {kk: v[kk] for kk in ('w', 'h', 'x', 'y', 'sc', 'map') if kk in v}
+        meta[k] = rec
+        print(k, rec.get('w'), rec.get('h'), len(png), rec.get('map', ''))
+    prev = {}
+    if os.path.exists(OUT + '/props.json'):
+        prev = json.load(open(OUT + '/props.json'))
+    prev.update(meta)
+    json.dump(prev, open(OUT + '/props.json', 'w'), indent=2)
+    meta = prev
+    os.makedirs(os.path.dirname(OVERLAYS), exist_ok=True)
+    json.dump({"places": places}, open(OVERLAYS, 'w'), indent=2)
+    print('baked', len(meta), 'props, places', len(places), 'ok', okc)
+    if errs:
+        print('errs', errs)
+    if failed:
+        raise SystemExit('bake failed: ' + '; '.join(failed[:8]))
+    need = ['car', 'booth', 'stand', 'tree', 'water', 'ramen', 'sakura', 'longship',
+            'shelf', 'sofa', 'piano', 'bed_v', 'ferris', 'carousel', 'rink_rail',
+            'park_sign', 'park_001', 'park_gate_w', 'throne', 'pillar', 'armor',
+            'princess_bed', 'moat', 'well', 'castle_hay', 'stall_h', 'stall_v']
+    missing = [n for n in need if n not in meta]
+    if missing:
+        raise SystemExit('missing required props: ' + ', '.join(missing))
+
+if __name__ == '__main__':
+    main()

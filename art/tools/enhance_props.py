@@ -16,7 +16,7 @@ WOOD=['#7a5530','#4a3018','#6a4026','#3a2214','#4a3020','#5e3c28','#8a5a30','#3a
 METAL=['#0b0b0c','#5d5f62','#46484b','#777','#3a3a3a','#1a1a1a','#5a6266','#9aa6aa','#3d4c58','#55697a','#222c33','#1a2228','#aab','#4a4436','#2e4a32','#222','#555','#666','#111','#333','#d4a52a']
 PLAST=['#24124a','#3a1f7a','#3a2a50','#6a5a90']
 CLOTH=['#c22','#eee']
-EMIS={'arcade':['#3f8','#f4a','#4cf','#fc4'],'desk':['#2a6a6a']}
+EMIS={'arcade':['#3f8','#f4a','#4cf','#fc4'],'desk':['#2a6a6a'],'lantern':['#ffcc70'],'fire':['#ff7a1a','#ffd04a'],'firepl':['#ff7a1a','#ffd04a']}
 def mask(rgb,solid,hs,tol=0.05): 
     m=np.zeros(solid.shape,bool)
     for h in hs: m|=(np.abs(rgb-hexc(h)[None,None,:]).max(2)<tol)
@@ -26,15 +26,19 @@ def enhance(name,img,seed):
     # recolour (generator done variant shares the drawing)
     q=(rgb*31).astype(np.int32); key=q[...,0]*1024+q[...,1]*32+q[...,2]; key[~solid]=-1
     height=np.zeros((H,W),np.float32); edge=np.zeros((H,W),np.float32)
-    for k in np.unique(key):
-        if k<0: continue
-        lab,n=nd.label(key==k)
-        for i in range(1,n+1):
-            r=lab==i
-            if r.sum()<30: continue
-            d=nd.distance_transform_edt(r); dm=max(1.0,d.max())
-            height=np.maximum(height,np.clip(d/min(dm,10.0),0,1)*min(1.0,0.4+dm/60))   # bevelled plateaus
-            edge=np.maximum(edge,np.where(r,np.exp(-d/3),0))
+    # per-island bevel is O(colours × pixels); skip it on large overlay sheets (moat, ferris, rails)
+    if H*W <= 1_200_000:
+        for k in np.unique(key):
+            if k<0: continue
+            lab,n=nd.label(key==k)
+            for i in range(1,n+1):
+                r=lab==i
+                if r.sum()<30: continue
+                d=nd.distance_transform_edt(r); dm=max(1.0,d.max())
+                height=np.maximum(height,np.clip(d/min(dm,10.0),0,1)*min(1.0,0.4+dm/60))   # bevelled plateaus
+                edge=np.maximum(edge,np.where(r,np.exp(-d/3),0))
+    else:
+        d=nd.distance_transform_edt(solid); height=np.clip(d/14,0,1); edge=np.where(solid,np.exp(-d/3),0)
     gd=nd.distance_transform_edt(solid); height=height*0.5+np.clip(gd/14,0,1)*0.7
     det=np.ones((H,W),np.float32); bump=np.zeros((H,W),np.float32)
     wood=mask(rgb,solid,WOOD,0.04); metal=mask(rgb,solid,METAL,0.04); plast=mask(rgb,solid,PLAST,0.04); cloth=mask(rgb,solid,CLOTH,0.08)
@@ -92,16 +96,22 @@ def enhance(name,img,seed):
     return rs((np.dstack([np.clip(C,0,1),A])*255).astype(np.uint8)), rs((nrm*255).astype(np.uint8)), rs((np.clip(emis,0,1)*255).astype(np.uint8))
 raw={}
 for k in meta:
-    im=Image.open(f'{RAW}/{k}.png').convert('RGBA'); raw[k]=im.resize((meta[k]['w']*8,meta[k]['h']*8),Image.LANCZOS)
+    im=Image.open(f'{RAW}/{k}.png').convert('RGBA')
+    scale=4 if meta[k]['w']*meta[k]['h']>200*200 else 8
+    raw[k]=im.resize((meta[k]['w']*scale,meta[k]['h']*scale),Image.LANCZOS)
 # generator 'done' variant: the original only swaps the body colour
 if 'gen_done' not in raw:  # 5.1 bakes gen_done itself (tools/p51/bake_gen.py)
     g=np.asarray(raw['gen']).copy(); m=(np.abs(g[...,:3].astype(int)-[0x4a,0x44,0x36]).max(2)<4); g[m,:3]=[0x2e,0x4a,0x32]
     raw['gen_done']=Image.fromarray(g); meta['gen_done']=meta['gen']
 for i,(k,img) in enumerate(sorted(raw.items())):
+    dest=f'{OUT}/{k}_c.png'
+    src=f'{RAW}/{k}.png'
+    if os.path.exists(dest) and os.path.getmtime(dest)>=os.path.getmtime(src):
+        print(k,'skip'); continue
     c,n_,e=enhance(k,img,i*13+1)
-    Image.fromarray(c,'RGBA').save(f'{OUT}/{k}_c.png'); Image.fromarray(n_).save(f'{OUT}/{k}_n.png')
+    Image.fromarray(c,'RGBA').save(dest); Image.fromarray(n_).save(f'{OUT}/{k}_n.png')
     if e.max()>8: Image.fromarray(e).save(f'{OUT}/{k}_e.png')
-    print(k,c.shape,'emis' if e.max()>8 else '')
+    print(k,c.shape,'emis' if e.max()>8 else '', flush=True)
 # generator lamp: a small glass dome; colour comes from _EmisColor at runtime
 S=64; y,x=np.mgrid[:S,:S]; r=np.sqrt((x-S/2+.5)**2+(y-S/2+.5)**2)/(S/2); d=np.clip(1-r,0,1)
 al=np.clip((1-r)*8,0,1); hgt=np.sqrt(np.clip(1-r*r,0,1)); gy,gx=np.gradient(hgt); n=np.dstack([-gx*20,gy*20,np.ones_like(hgt)]); n/=np.linalg.norm(n,axis=2,keepdims=True)

@@ -25,22 +25,62 @@ namespace WW.Gfx
                 {
                     int o = m.objAt[y * m.MW + x]; if (o == 0 || o == GfxMap.O_GEN) continue;
                     if (o == GfxMap.O_LOCKER) { lockers[y * 1000 + x] = Sprite("locker", x * TS + 16, y * TS + 16, 48, 48, 20 + y, 0).transform; continue; }
+                    if (o == GfxMap.O_SHIP || o == GfxMap.O_BED) continue; // drawn as map overlays (longship / winslow beds)
+                    if (o == GfxMap.O_COUNTER && (m.CastleMoat(x, y) || m.CastlePrincessBed(x, y))) continue;
                     string s = PropSprite(o, x, y); if (s == null) continue;
-                    Sprite(s, x * TS + 16, y * TS + 16, PropSize(o), PropSize(o), 12 + (o == GfxMap.O_TABLE ? 1 : 0), 0);
+                    float sz = PropSize(o);
+                    Sprite(s, x * TS + 16, y * TS + 16, sz, sz, 12 + (o == GfxMap.O_TABLE ? 1 : 0), 0);
                     if (o == GfxMap.O_ARCADE) glowCol[(long)(y * TS + 14) * 100000 + x * TS + 16] = ArcadeCol(x, y);
                 }
             for (int i = 0; i + 1 < m.grates.Length; i += 2) Sprite("grate", m.grates[i] * TS + 16, m.grates[i + 1] * TS + 16, 32, 32, 9, 0);
             for (int i = 0; i + 1 < m.speakers.Length; i += 2) Sprite("speaker", m.speakers[i] * TS + 16, m.speakers[i + 1] * TS + 16, 32, 32, 11, 0);
+            PlaceOverlays(m);
         }
-        static float PropSize(int o) => 48;   // baked prop windows are 48x48 game px around the tile centre
+        static float PropSize(int o)
+        {
+            // 64px windows (16px pad) for props that overflow a tile; others use the 48px window around the tile centre
+            if (o == GfxMap.O_TREE || o == GfxMap.O_SAKURA || o == GfxMap.O_LANTERN || o == GfxMap.O_BANNER) return 64;
+            return 48;
+        }
         string PropSprite(int o, int x, int y)
         {
             switch (o)
             {
                 case GfxMap.O_TABLE: return "table"; case GfxMap.O_ARCADE: return "arcade" + (int)(GfxMap.Hash(x, y) * 3.99f); case GfxMap.O_COUNTER: return "counter"; case GfxMap.O_CRATE: return "crate";
                 case GfxMap.O_VENT: return "vent"; case GfxMap.O_DESK: return "desk"; case GfxMap.O_BOILER: return "boiler"; case GfxMap.O_RACK: return "rack"; case GfxMap.O_PRIZE: return "prize";
+                case GfxMap.O_CAR: return "car"; case GfxMap.O_BOOTH: return "booth"; case GfxMap.O_STAND: return "stand"; case GfxMap.O_TREE: return "tree";
+                case GfxMap.O_WATER: return "water"; case GfxMap.O_RAMEN: return "ramen"; case GfxMap.O_POST: return "post"; case GfxMap.O_SAKURA: return "sakura";
+                case GfxMap.O_LANTERN: return "lantern"; case GfxMap.O_HAY: return "hay"; case GfxMap.O_FENCE: return "fence"; case GfxMap.O_FIRE: return "fire";
+                case GfxMap.O_RUBBLE: return "rubble"; case GfxMap.O_BANNER: return "banner"; case GfxMap.O_SWORDS: return "swords"; case GfxMap.O_BARREL: return "barrel"; case GfxMap.O_STOOL: return "stool";
+                case GfxMap.O_SHELF: return "shelf"; case GfxMap.O_FIREPL: return "firepl"; case GfxMap.O_SOFA: return "sofa"; case GfxMap.O_PIANO: return "piano";
+                case GfxMap.O_BATH: return "bath"; case GfxMap.O_DOLLS: return "dolls"; case GfxMap.O_COVER: return "cover"; case GfxMap.O_BENCH: return "bench";
+                case GfxMap.O_LOCKD: return "lockd"; case GfxMap.O_STOVE: return "stove"; case GfxMap.O_CLOCK: return "clock";
             }
             return null;
+        }
+        [System.Serializable] class OverlayPlace { public string name, map; public float x, y, w, h; }
+        [System.Serializable] class OverlayFile { public OverlayPlace[] places; }
+        void PlaceOverlays(GfxMap m)
+        {
+            var ta = Resources.Load<TextAsset>("gfx/props/overlays");
+            if (ta != null)
+            {
+                var file = JsonUtility.FromJson<OverlayFile>(ta.text);
+                if (file != null && file.places != null)
+                    foreach (var p in file.places)
+                    {
+                        if (p.map != m.id || string.IsNullOrEmpty(p.name)) continue;
+                        int order = (p.name == "moat" || p.name == "rink_rail" || p.name == "park_pipes" || p.name == "water") ? 8 : 13;
+                        Sprite(p.name, p.x + p.w / 2f, p.y + p.h / 2f, p.w, p.h, order, 0);
+                    }
+            }
+            // stable stalls: the original paints every stall tile with the same vertical-plank wall (drawWallTile)
+            if (m.id == "castle")
+            {
+                int TS = m.TS;
+                for (int y = 0; y < m.MH; y++) for (int x = 0; x < m.MW; x++)
+                    if (m.StallTile(x, y)) Sprite("stall_v", x * TS + 16, y * TS + 16, 32, 32, 11, 0);
+            }
         }
         static Color ArcadeCol(int x, int y) { var c = new[] { new Color(0.25f, 1f, 0.55f), new Color(1f, 0.3f, 0.65f), new Color(0.3f, 0.8f, 1f), new Color(1f, 0.8f, 0.3f) }; return c[(int)(GfxMap.Hash(x, y) * 3.99f)]; }
         public Color GlowColor(float x, float y) => glowCol.TryGetValue((long)y * 100000 + (long)x, out var c) ? c : new Color(1f, 0.85f, 0.6f);
