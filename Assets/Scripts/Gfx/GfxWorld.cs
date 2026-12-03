@@ -38,10 +38,10 @@ namespace WW.Gfx
             var vgo = new GameObject("pp"); vgo.transform.SetParent(transform, false);
             vol = vgo.AddComponent<Volume>(); vol.isGlobal = true; vol.priority = 1;
             var p = ScriptableObject.CreateInstance<VolumeProfile>();
-            bloom = p.Add<Bloom>(true); bloom.threshold.Override(0.72f); bloom.intensity.Override(0.9f); bloom.scatter.Override(0.65f); bloom.highQualityFiltering.Override(false);
+            bloom = p.Add<Bloom>(true); bloom.threshold.Override(0.88f); bloom.intensity.Override(0.38f); bloom.scatter.Override(0.50f); bloom.highQualityFiltering.Override(false);
             vig = p.Add<Vignette>(true); vig.intensity.Override(0.42f); vig.smoothness.Override(0.55f); vig.color.Override(Color.black); vig.rounded.Override(false);
             grain = p.Add<FilmGrain>(true); grain.type.Override(FilmGrainLookup.Medium3); grain.intensity.Override(0.32f); grain.response.Override(0.75f);
-            cadj = p.Add<ColorAdjustments>(true); cadj.contrast.Override(14f); cadj.saturation.Override(-14f); cadj.postExposure.Override(0f); cadj.colorFilter.Override(new Color(1f, 0.97f, 0.93f));
+            cadj = p.Add<ColorAdjustments>(true); cadj.contrast.Override(8f); cadj.saturation.Override(-14f); cadj.postExposure.Override(0f); cadj.colorFilter.Override(new Color(1f, 0.97f, 0.93f));
             chrom = p.Add<ChromaticAberration>(true); chrom.intensity.Override(0.12f);
             bloom.active = GfxQuality.Bloom; grain.active = GfxQuality.Grain; chrom.active = GfxQuality.Chroma;
             vol.profile = p; vol.enabled = false;
@@ -130,15 +130,35 @@ namespace WW.Gfx
             float bas = Mathf.Clamp(0.975f - (br - 1) * 0.16f, 0.82f, 0.995f);
             L.Begin();
             float amb = (1 - bas) * 1.4f; L.ambient = roleK ? new Color(amb * 1.3f, amb * 0.7f, amb * 0.75f) : new Color(amb * 0.8f, amb * 0.85f, amb * 1.1f);
-            float ek = (0.10f + 0.06f * br) * 1.1f; L.expColor = roleK ? new Color(1f, 0.75f, 0.75f, ek) : new Color(0.8f, 0.86f, 1f, ek);
+            float ek = (0.10f + 0.06f * br) * 1.1f;
+            // moonlight in outdoor rooms (castle/anime/park): floors and hedges stay readable in the rain, still night
+            if (map != null && map.rooms != null)
+            {
+                bool outdoorLit = false; float ts = map.TS;
+                for (int i = 0; i < map.rooms.Length; i++)
+                {
+                    var rm = map.rooms[i]; if (rm == null || !rm.outdoor) continue;
+                    float rx = (rm.x + rm.w * 0.5f) * ts, ry = (rm.y + rm.h * 0.5f) * ts;
+                    float rr = Mathf.Sqrt(rm.w * rm.w + rm.h * rm.h) * ts * 0.6f;
+                    if (Mathf.Abs(rx - cx) > cvW / sc / 2 + rr || Mathf.Abs(ry - cy) > cvH / sc / 2 + rr) continue;
+                    outdoorLit = true;
+                    L.Add(rx, ry, rr, roleK ? new Color(0.70f, 0.50f, 0.52f) : new Color(0.55f, 0.62f, 0.78f), 0.30f, 0, -1, 0, 1.15f);
+                }
+                if (outdoorLit)
+                {
+                    L.ambient += roleK ? new Color(0.09f, 0.055f, 0.06f) : new Color(0.08f, 0.09f, 0.13f);
+                    ek = Mathf.Max(ek * 1.85f, 0.28f);
+                }
+            }
+            L.expColor = roleK ? new Color(1f, 0.75f, 0.75f, ek) : new Color(0.8f, 0.86f, 1f, ek);
             UpdateExplored(g);
             // doors first (they block light)
             int dpos = pi; SkipTo(ref dpos, 3); // lamps, glows, gens precede doors
             { int q = dpos; int nd0 = (int)pk[q++]; for (int i = 0; i < nd0; i++) { int dx = (int)pk[q], dy = (int)pk[q + 1]; bool broken = pk[q + 4] > 0, open = pk[q + 6] > 0; L.SetDoor(dx, dy, !open && !broken); q += 7; } }
             // own vision: cone (flashlight / killer sight) + near circle, real shadows from walls and closed doors
             Color ownCol = vk ? new Color(1f, 0.86f, 0.86f) : new Color(1f, 0.93f, 0.8f);
-            L.Add(vx, vy, len, ownCol, 1.25f, vf, half, 1, 1.25f, 0.05f, 12f);
-            L.Add(vx, vy, near * 1.35f, vk ? new Color(1f, 0.85f, 0.85f) : new Color(0.95f, 0.92f, 0.88f), 0.85f, 0, -1, 1, 1.4f);
+            L.Add(vx, vy, len, ownCol, 0.92f, vf, half, 1, 1.45f, 0.08f, 12f);
+            L.Add(vx, vy, near * 1.25f, vk ? new Color(1f, 0.85f, 0.85f) : new Color(0.95f, 0.92f, 0.88f), 0.48f, 0, -1, 1, 1.7f);
             mainL = new Vector2(vx, -vy); mainR = len; mainK = 1;
             // lamps
             int nl = (int)N(); int lampN = 0;
@@ -146,7 +166,7 @@ namespace WW.Gfx
             {
                 float x = F(), y = F(), rr = F(), cur = F(); int colI = (int)N();
                 if (cur < 0.03f || lampN >= GfxQuality.MaxLamps || Mathf.Abs(x - cx) > cvW / sc / 2 + rr || Mathf.Abs(y - cy) > cvH / sc / 2 + rr) continue;
-                lampN++; L.Add(x, y, rr * 1.05f, Color.Lerp(Color.white, GfxRes.Int(colI), 0.55f), Mathf.Min(1f, cur * br * 0.78f) * 1.1f, 0, -1, 2, 1.5f);
+                lampN++; L.Add(x, y, rr * 1.05f, Color.Lerp(Color.white, GfxRes.Int(colI), 0.55f), Mathf.Min(0.85f, cur * br * 0.70f), 0, -1, 2, 1.65f);
             }
             int ng = (int)N();
             for (int i = 0; i < ng; i++) { float x = F(), y = F(), rr = F(), ii = F(); L.Add(x, y, rr, props.GlowColor(x, y), ii * 1.4f, 0, -1, 0, 1.8f); }
@@ -197,6 +217,8 @@ namespace WW.Gfx
         public static string Dbg = ""; bool dumpedL; 
         void DebugToggles()
         {
+            if (Dbg.Contains("qhigh")) GfxQuality.Parse("high"); else if (Dbg.Contains("qmed")) GfxQuality.Parse("medium"); else if (Dbg.Contains("qlow")) GfxQuality.Parse("low");
+            if (bloom != null) { bloom.active = GfxQuality.Bloom; grain.active = GfxQuality.Grain; chrom.active = GfxQuality.Chroma; }
             if (Dbg.Contains("fullbright")) L.ambient = Color.white;
             GfxLight.DebugTex = Dbg.Contains("lighttex"); if (Dbg.Contains("ldr")) GfxLight.ForceLDR = true; Shader.SetGlobalFloat("_WWLightDbg", Dbg.Contains("ld1") ? 1 : Dbg.Contains("ld2") ? 2 : Dbg.Contains("ld3") ? 3 : 0);
             if (Dbg.Contains("nopp")) camData.renderPostProcessing = false; else camData.renderPostProcessing = true;
