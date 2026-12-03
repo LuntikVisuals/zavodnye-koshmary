@@ -57,8 +57,8 @@ namespace WW.EditorTools
             PlayerSettings.allowedAutorotateToPortrait = false; PlayerSettings.allowedAutorotateToPortraitUpsideDown = false;
             PlayerSettings.allowedAutorotateToLandscapeLeft = true; PlayerSettings.allowedAutorotateToLandscapeRight = true;
             PlayerSettings.Android.renderOutsideSafeArea = true;
-            PlayerSettings.bundleVersion = "5.1.0";
-            PlayerSettings.Android.bundleVersionCode = 26;
+            PlayerSettings.bundleVersion = "5.2.0";
+            PlayerSettings.Android.bundleVersionCode = 27;
             PlayerSettings.SplashScreen.show = false; PlayerSettings.SplashScreen.showUnityLogo = false; // no "Made with Unity" splash (Максим)
             PlayerSettings.MTRendering = false; // GPU Skia shares Unity's GL context on the main thread
             PlayerSettings.SetMobileMTRendering(NamedBuildTarget.Android, false);
@@ -102,7 +102,7 @@ namespace WW.EditorTools
             EditorUserBuildSettings.buildAppBundle = false;
             bool signed = UseReleaseKey();
             BuildReport r;
-            try { r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = Scenes, locationPathName = "Builds/Android/WindupWonderland-5.1.0.apk", target = BuildTarget.Android, options = BuildOptions.None }); }
+            try { r = BuildPipeline.BuildPlayer(new BuildPlayerOptions { scenes = Scenes, locationPathName = "Builds/Android/WindupWonderland-5.2.0.apk", target = BuildTarget.Android, options = BuildOptions.None }); }
             finally { if (signed) ClearReleaseKey(); }
             Report(r);
         }
